@@ -102,18 +102,23 @@ h3 { font-size: 1.25rem; }
 .hero {
     display: grid;
     justify-items: center;
-    gap: 1.65rem;
+    gap: 1.35rem;
     max-inline-size: 48rem;
     margin-inline: auto;
-    padding-block: clamp(1rem, 4vw, 3.5rem);
     text-align: center;
 }
 .hero h1 { margin: 0; }
-.hero-intro p {
+.hero-subtitle {
     margin: .55rem 0 0;
-    color: var(--muted);
+    color: var(--accent);
     font-size: clamp(1.05rem, .9rem + .65vw, 1.45rem);
     text-wrap: balance;
+}
+.hero-description {
+    max-inline-size: 56ch;
+    margin: .9rem auto 0;
+    color: var(--muted);
+    text-wrap: pretty;
 }
 .portrait {
     display: block;
@@ -147,6 +152,7 @@ h3 { font-size: 1.25rem; }
 .article-list li { border-block-start: 1px solid var(--line); padding-block: 1.25rem; }
 .article-list li:last-child { border-block-end: 1px solid var(--line); }
 .article-list h2 { margin: .4rem 0; }
+.article-list h2 a { text-decoration: none; }
 .article-list p { margin: .45rem 0 0; color: var(--muted); text-wrap: pretty; }
 .has-featured-image { display: grid; align-items: start; gap: .9rem; }
 .featured-image {

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/blog.php';
+require_once __DIR__ . '/seo.php';
 require_once __DIR__ . '/site.php';
 
 function siteConfig(): array

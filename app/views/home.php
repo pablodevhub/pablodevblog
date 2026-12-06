@@ -3,7 +3,8 @@
     <img class="portrait" src="<?= $link('assets/profilo.webp') ?>" width="1024" height="1024" alt="Foto di profilo">
     <div class="hero-intro">
         <h1><?= escape($page['title']) ?></h1>
-        <p><?= escape($page['subtitle']) ?></p>
+        <p class="hero-subtitle"><?= escape($page['subtitle']) ?></p>
+        <p class="hero-description"><?= escape($page['intro']) ?></p>
     </div>
     <div class="hero-actions">
         <?php if ($config['email'] !== ''): ?>

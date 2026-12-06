@@ -2,7 +2,7 @@
 
 ## Anteprima e build
 
-L'anteprima WAMP è su [devblog_public.local:8002](http://devblog_public.local:8002/). Nel `.env` imposta `CONTACT_EMAIL` per attivare «Scrivimi». Usa `SITE_URL` solo se vuoi generare i canonical con l'URL pubblico, ad esempio `https://utente.github.io/repo`. Cambiando provider, aggiorna questo valore prima della build. I link interni sono relativi.
+L'anteprima WAMP è su [devblog_public.local:8002](http://devblog_public.local:8002/). Nel `.env` imposta `CONTACT_EMAIL` per attivare «Scrivimi». I link interni sono relativi.
 
 Dal Prompt dei comandi:
 
@@ -12,6 +12,14 @@ build.bat
 ```
 
 `build.bat` usa il PHP attivo in WAMP portable. Una build riuscita sostituisce `dist/` e rimuove le pagine generate in precedenza. Pubblica solo `dist/`. L'indirizzo inserito in `CONTACT_EMAIL` sarà visibile nell'HTML pubblico.
+
+## SEO e sitemap
+
+Prima di pubblicare, imposta `SITE_URL` nel `.env` con l'indirizzo pubblico completo, ad esempio `https://blog.esempio.it` oppure `https://utente.github.io/repo`. La build usa quel valore per i canonical, le anteprime social e gli URL assoluti di `dist/sitemap.xml`. Genera sempre `dist/robots.txt` e aggiunge il link alla sitemap quando `SITE_URL` è configurato.
+
+Su un dominio dedicato, `robots.txt` è raggiungibile alla radice del dominio. Su GitHub Pages sotto `/repo/`, il file pubblicato nella sottocartella non controlla il crawling dell'host. In quel caso invia la sitemap direttamente in Search Console. [Documentazione Google](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+
+Per modificare il titolo SEO o la descrizione di una pagina o di un articolo, usa `app/seo.php`. Per gli articoli nuovi, il catalogo in `app/blog.php` fornisce titolo e descrizione di base.
 
 ## Aggiungere un articolo
 
@@ -35,13 +43,15 @@ Le due procedure sono indipendenti. Scegline una e parti dalla build locale in `
 
 ### GitHub Pages
 
-Con il repository GitHub configurato come remoto `origin` e le credenziali Git attive, esegui dopo la build:
+Il remoto `origin` deve puntare a [pablodevhub/pablodevblog](https://github.com/pablodevhub/pablodevblog). Dal Prompt dei comandi, nella radice del progetto:
 
 ```bat
-deploy-github.bat
+build.bat && deploy-github.bat
 ```
 
-Al primo deploy, seleziona **Settings → Pages → Deploy from a branch → gh-pages → /(root)**. Lo script usa Node.js e sincronizza il branch `gh-pages` con `dist/`, incluso `.nojekyll` per disattivare Jekyll. Tieni i sorgenti sul branch principale. Per un dominio personalizzato nel branch, aggiungi `--cname dominio.example` al comando `npx` nello script. [Configurazione di GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Opzioni di gh-pages](https://github.com/tschaub/gh-pages#options)
+`build.bat` genera `dist/`. `deploy-github.bat` usa Node.js e sincronizza il branch `gh-pages` con i file statici, incluso `.nojekyll`. Lo script mantiene anche il file `CNAME` con `pablodevblog.pubcloud.net`. I sorgenti restano sul branch principale.
+
+La configurazione del repository si fa una volta sola in **Settings → Pages**. Scegli **Deploy from a branch**, poi `gh-pages` e **/(root)**. In **Custom domain**, salva `pablodevblog.pubcloud.net`. Il record DNS CNAME punta a `pablodevhub.github.io`. Quando GitHub prepara il certificato, attiva **Enforce HTTPS**. Se cambi dominio, aggiorna il DNS, **Custom domain**, `SITE_URL` nel `.env` e l'opzione `--cname` nel BAT. [Configurazione del dominio GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 
 ### Cloudflare Pages
 

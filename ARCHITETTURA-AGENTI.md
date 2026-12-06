@@ -4,9 +4,10 @@ Usare il Prompt dei comandi di Windows e la sintassi CMD/BAT per i comandi e gli
 
 ## Componenti
 
-- `app/bootstrap.php` carica e valida il `.env`. Aggiornare anche `.env.example` se cambiano le chiavi. Il progetto usa PHP 8.4+ con DOM e mbstring, senza Composer.
+- `app/bootstrap.php` carica e valida il `.env`. Aggiornare anche `.env.example` se cambiano le chiavi. Il progetto usa PHP 8.4+ con DOM, mbstring e XMLWriter, senza Composer.
 - `app/site.php` definisce le route e il rendering comune. I link creati da `$link()` dipendono dalla profondità della route per funzionare anche sotto il percorso di un repository GitHub Pages.
 - `app/blog.php` contiene catalogo, ordinamento, paginazione ed elaborazione dei frammenti HTML. I frammenti PHP in `content/articoli/` sono sorgenti fidati. Il parser assegna le ancore, genera l'indice e avvolge le tabelle per lo scorrimento.
+- `app/seo.php` contiene i metadati per vista e per slug. Gli articoli senza override usano titolo e descrizione del catalogo. I canonical e i tag Open Graph richiedono `SITE_URL`. La build genera `robots.txt` e, con `SITE_URL`, `sitemap.xml` dalle stesse route pubblicate.
 - Il campo facoltativo `featuredImage` del catalogo contiene `file` (nome dell'asset locale) e `alt`. `blogArticles()` assegna `cover-default.webp` se il campo è assente. I template Blog e articolo condividono `app/views/featured-image.php`.
 - `app/views/layout.php` contiene header, menu, footer e metadati. I template delle singole pagine vanno in `app/views/`. `public/assets/` contiene risorse con nomi semplici, in un solo livello. Il JavaScript è caricato sulle pagine articolo e aggiunge i controlli di copia ai blocchi `pre > code`.
 - `public/index.php` serve l'anteprima. Poiché WAMP usa la cartella del progetto come document root, `.htaccess` consente solo le route pubbliche e gli asset. `scripts/build.php` usa le stesse route e le scrive come `index.html` in `dist/`.

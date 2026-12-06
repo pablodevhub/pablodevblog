@@ -13,8 +13,8 @@ function sitePages(array $config): array
         '/' => [
             'view' => 'home',
             'title' => $config['author'],
-            'subtitle' => 'Programmatore web freelance e sviluppatore AI',
-            'description' => 'Sviluppo web freelance, intelligenza artificiale e articoli tecnici di programmazione.',
+            'subtitle' => 'Sviluppo web freelance e integrazione AI',
+            'intro' => 'Da circa 20 anni realizzo siti vetrina e web app su misura per imprenditori e piccoli professionisti. Offro anche integrazione e formazione sull’AI. Lavoro da Milano, anche a distanza.',
         ],
     ];
 
@@ -24,7 +24,6 @@ function sitePages(array $config): array
         $pages[blogPath($number)] = [
             'view' => 'blog',
             'title' => $number === 1 ? 'Blog' : "Blog · Pagina $number",
-            'description' => 'Articoli tecnici di programmazione e sviluppo web.',
             'articles' => array_slice($articles, ($number - 1) * $config['perPage'], $config['perPage']),
             'number' => $number,
             'lastPage' => $lastPage,
@@ -49,7 +48,7 @@ function renderPage(string $path, array $page, array $config): string
     $depth = substr_count($path, '/') - 1;
     $base = $page['view'] === 'not-found' ? '/' : str_repeat('../', $depth);
     $link = static fn(string $target): string => escape(($base . ltrim($target, '/')) ?: './');
-    $canonical = $config['url'] !== '' && $page['view'] !== 'not-found' ? $config['url'] . $path : '';
+    $seo = pageSeo($path, $page, $config);
     $year = (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Y');
 
     ob_start();

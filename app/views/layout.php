@@ -4,13 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
-    <title><?= escape($page['title']) ?> | <?= escape($config['name']) ?></title>
-    <?php if ($page['description'] !== ''): ?>
-        <meta name="description" content="<?= escape($page['description']) ?>">
+    <title><?= escape($seo['title']) ?></title>
+    <?php if ($seo['description'] !== ''): ?>
+        <meta name="description" content="<?= escape($seo['description']) ?>">
     <?php endif; ?>
-    <?php if ($canonical !== ''): ?>
-        <link rel="canonical" href="<?= escape($canonical) ?>">
+    <?php if ($seo['noindex']): ?>
+        <meta name="robots" content="noindex">
     <?php endif; ?>
+    <?php if ($seo['canonical'] !== null): ?>
+        <link rel="canonical" href="<?= escape($seo['canonical']) ?>">
+    <?php endif; ?>
+    <?php foreach ($seo['openGraph'] as $property => $value): ?>
+        <meta property="<?= escape($property) ?>" content="<?= escape($value) ?>">
+    <?php endforeach; ?>
     <link rel="stylesheet" href="<?= $link('assets/site.css') ?>">
     <?php if ($page['view'] === 'article'): ?>
         <script src="<?= $link('assets/copy-code.js') ?>" defer></script>
