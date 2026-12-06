@@ -15,8 +15,9 @@
             <meta property="og:url" content="https://pablodevblog.pubcloud.net/blog/layout-php-riutilizzabile/">
             <meta property="og:image" content="https://pablodevblog.pubcloud.net/assets/cover-default.webp">
             <meta property="article:published_time" content="2026-12-05T00:00:00+01:00">
-        <link rel="stylesheet" href="../../assets/site.css">
+        <link rel="stylesheet" href="../../assets/site.css?v=1796535543">
             <script src="../../assets/copy-code.js" defer></script>
+                <script src="../../assets/article-images.js" defer></script>
     </head>
 <body>
     <a class="skip-link" href="#main-content">Vai al contenuto</a>
@@ -50,6 +51,12 @@
                     </li>
                                     <li>
                         <a href="#riusa-lo-stesso-layout-per-il-sito-statico">Riusa lo stesso layout per il sito statico</a>
+                    </li>
+                                    <li>
+                        <a href="#documenta-il-risultato-con-immagini">Documenta il risultato con immagini</a>
+                    </li>
+                                    <li>
+                        <a href="#calcola-le-proporzioni-di-una-copertina">Calcola le proporzioni di una copertina</a>
                     </li>
                             </ul>
         </nav>
@@ -90,8 +97,58 @@ require __DIR__ . '/layout.php';</code></pre>
     <li>In locale, Apache esegue il codice PHP.</li>
     <li>Online, il servizio di hosting distribuisce i file HTML generati.</li>
 </ul>
+
+<h2 id="documenta-il-risultato-con-immagini">Documenta il risultato con immagini</h2>
+<p>Una schermata a tutta larghezza rende leggibili le opzioni del pannello. Aprila per vedere i dettagli.</p>
+<figure class="article-image">
+    <a href="../../assets/00001/github-pages-branch.webp">
+        <img src="../../assets/00001/github-pages-branch.webp" width="930" height="223" loading="lazy" alt="Impostazioni di pubblicazione di GitHub Pages con branch gh-pages e cartella root">
+    </a>
+    <figcaption>Impostazioni di pubblicazione di GitHub Pages.</figcaption>
+</figure>
+
+<div class="article-gallery" role="group" aria-label="Esempi di copertine per gli articoli">
+    <figure>
+        <a href="../../assets/00001/cover-github-pages.webp">
+            <img src="../../assets/00001/cover-github-pages.webp" width="1440" height="810" loading="lazy" alt="Un ramo Git collegato a una finestra del browser">
+        </a>
+        <figcaption>Copertina della guida a GitHub Pages.</figcaption>
+    </figure>
+    <figure>
+        <a href="../../assets/00001/cover-cloudflare-pages.webp">
+            <img src="../../assets/00001/cover-cloudflare-pages.webp" width="1440" height="810" loading="lazy" alt="Una finestra del browser con una nuvola e una freccia di caricamento">
+        </a>
+        <figcaption>Copertina della guida a Cloudflare Pages.</figcaption>
+    </figure>
+</div>
+
+<h2 id="calcola-le-proporzioni-di-una-copertina">Calcola le proporzioni di una copertina</h2>
+<p>Se una copertina è larga 1.440 pixel, puoi ricavare l’altezza per un formato 16:9.</p>
+<div class="math-display" tabindex="0" role="group" aria-label="Formula per l’altezza della copertina">
+    <math display="block">
+        <mi>h</mi><mo>=</mo><mn>1440</mn><mo>×</mo><mfrac><mn>9</mn><mn>16</mn></mfrac><mo>=</mo><mn>810</mn>
+    </math>
+</div>
+
+<details>
+    <summary>Come applicare la formula a una larghezza diversa</summary>
+    <p>Moltiplica la larghezza della nuova immagine per 9 e dividi il risultato per 16. Il valore ottenuto è l’altezza in pixel.</p>
+</details>
     </div>
-</article>
+            <dialog class="image-viewer" aria-label="Anteprima immagine" closedby="any">
+    <form method="dialog" class="image-viewer-close">
+        <button class="button" type="submit" autofocus>Chiudi</button>
+    </form>
+    <figure>
+        <figcaption hidden></figcaption>
+    </figure>
+    <div class="image-viewer-navigation" hidden>
+        <button class="button" type="button" data-image-step="-1">← Precedente</button>
+        <span role="status"></span>
+        <button class="button" type="button" data-image-step="1">Successiva →</button>
+    </div>
+</dialog>
+    </article>
     </main>
     <footer class="site-footer">
         <div class="shell footer-inner">&copy; 2026 Pablo Degradi. Tutti i diritti riservati.</div>

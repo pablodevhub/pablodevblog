@@ -13,11 +13,11 @@
             <meta property="og:title" content="Come pubblicare un sito statico su GitHub Pages">
             <meta property="og:description" content="Guida pratica per pubblicare un sito statico su GitHub Pages dal branch gh-pages, verificare il deploy e collegare un sottodominio con un CNAME.">
             <meta property="og:url" content="https://pablodevblog.pubcloud.net/blog/pubblicare-sito-github-pages/">
-            <meta property="og:image" content="https://pablodevblog.pubcloud.net/assets/cover-github-pages.webp">
+            <meta property="og:image" content="https://pablodevblog.pubcloud.net/assets/00002/cover-github-pages.webp">
             <meta property="article:published_time" content="2026-12-06T00:00:00+01:00">
-        <link rel="stylesheet" href="../../assets/site.css">
+        <link rel="stylesheet" href="../../assets/site.css?v=1796535543">
             <script src="../../assets/copy-code.js" defer></script>
-    </head>
+        </head>
 <body>
     <a class="skip-link" href="#main-content">Vai al contenuto</a>
     <header class="site-header">
@@ -37,7 +37,7 @@
         <time datetime="2026-12-06">06/12/2026</time>
     </header>
     <img class="featured-image"
-    src="../../assets/cover-github-pages.webp"
+    src="../../assets/00002/cover-github-pages.webp"
     alt="">
             <nav class="table-of-contents" aria-labelledby="article-toc">
             <p id="article-toc">In questo articolo</p>
@@ -79,27 +79,27 @@ npx.cmd --yes gh-pages -d dist --dotfiles -b gh-pages</code></pre>
     <li>Imposta il branch <code>gh-pages</code> e la cartella <strong>/ (root)</strong>, poi premi <strong>Save</strong>. Se questi valori sono già selezionati, puoi passare alla verifica del deploy.</li>
 </ol>
 <figure>
-    <a href="../../assets/github-pages-branch.webp"><img src="../../assets/github-pages-branch.webp" width="930" height="223" loading="lazy" alt="GitHub Pages con sorgente Deploy from a branch, branch gh-pages e cartella root."></a>
+    <a href="../../assets/00002/github-pages-branch.webp"><img src="../../assets/00002/github-pages-branch.webp" width="930" height="223" loading="lazy" alt="GitHub Pages con sorgente Deploy from a branch, branch gh-pages e cartella root."></a>
     <figcaption>La configurazione del branch in Settings → Pages.</figcaption>
 </figure>
 
 <h2 id="verifica-la-pubblicazione">Verifica la pubblicazione</h2>
 <p>In <strong>Actions</strong>, apri <strong>pages build and deployment</strong> e attendi che il job <strong>deploy</strong> riesca. Apri il link del job o usa <strong>Visit site</strong> in <strong>Settings → Pages</strong>. L’URL di un sito di progetto è del tipo <code>https://nomeutente.github.io/nome-repo/</code>. Controlla la home e almeno una pagina interna con i suoi asset.</p>
 <figure>
-    <a href="../../assets/github-pages-deploy.webp"><img src="../../assets/github-pages-deploy.webp" width="610" height="302" loading="lazy" alt="In GitHub Actions i job build, report-build-status e deploy sono completati."></a>
+    <a href="../../assets/00002/github-pages-deploy.webp"><img src="../../assets/00002/github-pages-deploy.webp" width="610" height="302" loading="lazy" alt="In GitHub Actions i job build, report-build-status e deploy sono completati."></a>
     <figcaption>Il job deploy completato. L’indirizzo del sito di prova è oscurato.</figcaption>
 </figure>
 
 <h2 id="collega-un-sottodominio">Collega un sottodominio</h2>
 <p>Per usare <code>blog.tuodominio.it</code>, aggiungilo in <strong>Settings → Pages → Custom domain</strong> e salva. Nel pannello DNS del tuo dominio, crea un record <code>CNAME</code> con nome <code>blog</code> e destinazione <code>nomeutente.github.io</code>. Usa il nome del proprietario del repository. La destinazione è solo il nome host, senza protocollo o percorso del repository.</p>
 <figure>
-    <a href="../../assets/github-pages-dominio.webp"><img src="../../assets/github-pages-dominio.webp" width="930" height="156" loading="lazy" alt="In GitHub Pages si vedono il campo Custom domain e l’opzione Enforce HTTPS."></a>
+    <a href="../../assets/00002/github-pages-dominio.webp"><img src="../../assets/00002/github-pages-dominio.webp" width="930" height="156" loading="lazy" alt="In GitHub Pages si vedono il campo Custom domain e l’opzione Enforce HTTPS."></a>
     <figcaption>Il campo del sottodominio e l’opzione HTTPS.</figcaption>
 </figure>
 <p>Quando il controllo DNS è passato e il certificato è pronto, attiva <strong>Enforce HTTPS</strong>. GitHub salva il dominio in un file <code>CNAME</code> nella radice del branch di pubblicazione. Conserva quel file nei deploy successivi. Se usi il comando <code>gh-pages</code> dell’esempio, aggiungi <code>--cname blog.tuodominio.it</code>.</p>
 <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Documentazione GitHub sulla sorgente di pubblicazione</a> · <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site">Documentazione GitHub sui domini personalizzati</a></p>
     </div>
-</article>
+    </article>
     </main>
     <footer class="site-footer">
         <div class="shell footer-inner">&copy; 2026 Pablo Degradi. Tutti i diritti riservati.</div>
