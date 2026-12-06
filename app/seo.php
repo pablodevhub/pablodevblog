@@ -15,6 +15,10 @@ function pageSeo(string $path, array $page, array $config): array
             'title' => "Blog di programmazione | $author",
             'description' => "Guide pratiche di $author su PHP, sviluppo web e pubblicazione di siti statici su GitHub Pages e Cloudflare Pages.",
         ],
+        'projects' => [
+            'title' => "Progetti di sviluppo software | $author",
+            'description' => 'ZampGUI, PixoGUI e Dev Utilities. Tre progetti per sviluppare in locale, convertire immagini e usare strumenti web nel browser.',
+        ],
     ];
     $articles = [
         'layout-php-riutilizzabile' => [

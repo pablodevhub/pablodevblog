@@ -13,8 +13,11 @@ function sitePages(array $config): array
         '/' => [
             'view' => 'home',
             'title' => $config['author'],
-            'subtitle' => 'Sviluppo web freelance e integrazione AI',
-            'intro' => 'Da circa 20 anni realizzo siti vetrina e web app su misura per imprenditori e piccoli professionisti. Offro anche integrazione e formazione sull’AI. Lavoro da Milano, anche a distanza.',
+        ],
+        '/progetti/' => [
+            'view' => 'projects',
+            'title' => 'Progetti',
+            'projects' => require __DIR__ . '/projects.php',
         ],
     ];
 

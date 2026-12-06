@@ -9,8 +9,8 @@
                     <article class="has-featured-image">
                         <?php require __DIR__ . '/featured-image.php'; ?>
                         <div>
-                            <time datetime="<?= escape($article['date']) ?>"><?= displayDate($article['date']) ?></time>
                             <h2><a href="<?= $link(articlePath($article['slug'])) ?>"><?= escape($article['title']) ?></a></h2>
+                            <time datetime="<?= escape($article['date']) ?>"><?= displayDate($article['date']) ?></time>
                             <p><?= escape($article['description']) ?></p>
                         </div>
                     </article>

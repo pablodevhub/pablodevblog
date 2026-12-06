@@ -33,6 +33,12 @@
             <nav aria-label="Menu principale">
                 <a href="<?= $link('/') ?>"<?= $page['view'] === 'home' ? ' aria-current="page"' : '' ?>>Home</a>
                 <a href="<?= $link(blogPath()) ?>"<?= $path === blogPath() ? ' aria-current="page"' : '' ?>>Blog</a>
+                <a href="<?= $link('/progetti/') ?>"<?= $page['view'] === 'projects' ? ' aria-current="page"' : '' ?>>Progetti</a>
+                <?php if ($config['externalLinks']['youtubeResources'] !== ''): ?>
+                    <a href="<?= escape($config['externalLinks']['youtubeResources']) ?>" target="_blank" rel="noopener noreferrer">Risorse Youtube</a>
+                <?php else: ?>
+                    <a role="link" aria-disabled="true">Risorse Youtube</a>
+                <?php endif; ?>
             </nav>
         </div>
     </header>

@@ -6,6 +6,7 @@ Usare il Prompt dei comandi di Windows e la sintassi CMD/BAT per i comandi e gli
 
 - `app/bootstrap.php` carica e valida il `.env`. Aggiornare anche `.env.example` se cambiano le chiavi. Il progetto usa PHP 8.4+ con DOM, mbstring e XMLWriter, senza Composer.
 - `app/site.php` definisce le route e il rendering comune. I link creati da `$link()` dipendono dalla profondità della route per funzionare anche sotto il percorso di un repository GitHub Pages.
+- Testi della Home, email e destinazioni social sono configurabili nel `.env`. Le card di `/progetti/` sono in `app/projects.php`, con immagini in `public/assets/`.
 - `app/blog.php` contiene catalogo, ordinamento, paginazione ed elaborazione dei frammenti HTML. I frammenti PHP in `content/articoli/` sono sorgenti fidati. Il parser assegna le ancore, genera l'indice e avvolge le tabelle per lo scorrimento.
 - `app/seo.php` contiene i metadati per vista e per slug. Gli articoli senza override usano titolo e descrizione del catalogo. I canonical e i tag Open Graph richiedono `SITE_URL`. La build genera `robots.txt` e, con `SITE_URL`, `sitemap.xml` dalle stesse route pubblicate.
 - Ogni voce del catalogo ha un `id` univoco a cinque cifre. `featuredImage.file` contiene il solo nome della copertina. `blogArticles()` lo risolve in `<id>/<file>` per il Blog, l’articolo e Open Graph. Senza copertina specifica usa `cover-default.webp` dalla radice degli asset.

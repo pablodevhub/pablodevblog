@@ -43,11 +43,25 @@ function siteConfig(): array
         throw new RuntimeException('Invalid SITE_URL in .env.');
     }
 
+    $externalLinks = [];
+    foreach (['linkedin' => 'LINKEDIN_URL', 'youtube' => 'YOUTUBE_URL', 'youtubeResources' => 'YOUTUBE_RESOURCES_URL'] as $name => $key) {
+        $target = trim($env[$key] ?? '');
+        if ($target !== '' && (!filter_var($target, FILTER_VALIDATE_URL) || !preg_match('~^https?://~i', $target))) {
+            throw new RuntimeException("Invalid $key in .env.");
+        }
+        $externalLinks[$name] = $target;
+    }
+
     return [
         'name' => trim($env['SITE_NAME'] ?? '') ?: 'Devblog',
         'author' => trim($env['SITE_AUTHOR'] ?? '') ?: 'Pablo Degradi',
         'url' => $url,
         'email' => $email,
+        'externalLinks' => $externalLinks,
+        'home' => [
+            'intro' => trim($env['HOME_INTRO'] ?? 'Sono un programmatore web. Realizzo strumenti che semplificano il lavoro di aziende e professionisti.'),
+            'services' => array_filter(array_map('trim', explode('|', $env['HOME_SERVICES'] ?? 'Siti web vetrina|App web su misura|Integrazione AI|Strumenti interni')), 'strlen'),
+        ],
         'perPage' => $perPage,
         'tocIncludesH3' => $tocIncludesH3,
     ];

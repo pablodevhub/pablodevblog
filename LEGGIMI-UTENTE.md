@@ -13,6 +13,12 @@ build.bat
 
 `build.bat` usa il PHP attivo in WAMP portable. Una build riuscita sostituisce `dist/` e rimuove le pagine generate in precedenza. Pubblica solo `dist/`. L'indirizzo inserito in `CONTACT_EMAIL` sarà visibile nell'HTML pubblico.
 
+## Home e progetti
+
+Nel `.env` usa `SITE_AUTHOR` per il nome, `HOME_INTRO` per la descrizione e `HOME_SERVICES` per i servizi. Separa i servizi con `|`. `CONTACT_EMAIL` imposta il pulsante email. Usa `LINKEDIN_URL`, `YOUTUBE_URL` e `YOUTUBE_RESOURCES_URL` per inserire i link esterni. Lascia una destinazione vuota per mostrare la relativa voce inattiva. Per cambiare il colore primario del sito modifica `--accent` in `public/assets/site.css`.
+
+Le card della pagina Progetti si modificano in `app/projects.php`. Salva le immagini delle card in `public/assets/`.
+
 ## SEO e sitemap
 
 Prima di pubblicare, imposta `SITE_URL` nel `.env` con l'indirizzo pubblico completo, ad esempio `https://blog.esempio.it` oppure `https://utente.github.io/repo`. La build usa quel valore per i canonical, le anteprime social e gli URL assoluti di `dist/sitemap.xml`. Genera sempre `dist/robots.txt` e aggiunge il link alla sitemap quando `SITE_URL` è configurato.
@@ -34,6 +40,10 @@ Per modificare il titolo SEO o la descrizione di una pagina o di un articolo, us
     'title' => 'Titolo dell’articolo',
     'description' => 'Breve descrizione per il Blog e la SEO.',
     'date' => 'YYYY-MM-DD',
+    'featuredImage' => [
+        'file' => 'cover.webp',
+        'alt' => '',
+    ],
 ],
 ```
 
