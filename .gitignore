@@ -1,0 +1,8 @@
+/.env
+/.env.*
+!/.env.example
+/.build.lock
+/.dist-*/
+/dist/
+/node_modules/
+/.wrangler/

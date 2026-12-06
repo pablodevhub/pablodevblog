@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pablodevblog.pubcloud.net/sitemap.xml

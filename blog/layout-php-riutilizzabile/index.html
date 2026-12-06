@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Layout riutilizzabile in PHP con header e footer condivisi</title>
+            <meta name="description" content="Come usare un template PHP comune per condividere header e footer, organizzare i contenuti e riusare lo stesso layout nella build statica.">
+                    <link rel="canonical" href="https://pablodevblog.pubcloud.net/blog/layout-php-riutilizzabile/">
+                <meta property="og:type" content="article">
+            <meta property="og:locale" content="it_IT">
+            <meta property="og:site_name" content="Devblog">
+            <meta property="og:title" content="Layout riutilizzabile in PHP con header e footer condivisi">
+            <meta property="og:description" content="Come usare un template PHP comune per condividere header e footer, organizzare i contenuti e riusare lo stesso layout nella build statica.">
+            <meta property="og:url" content="https://pablodevblog.pubcloud.net/blog/layout-php-riutilizzabile/">
+            <meta property="og:image" content="https://pablodevblog.pubcloud.net/assets/cover-default.webp">
+            <meta property="article:published_time" content="2026-12-05T00:00:00+01:00">
+        <link rel="stylesheet" href="../../assets/site.css">
+            <script src="../../assets/copy-code.js" defer></script>
+    </head>
+<body>
+    <a class="skip-link" href="#main-content">Vai al contenuto</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="../../"><span aria-hidden="true">&lt;/&gt;</span> Devblog</a>
+            <nav aria-label="Menu principale">
+                <a href="../../">Home</a>
+                <a href="../../blog/">Blog</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main-content" class="shell main-content">
+        <article class="reading-column">
+    <a class="back-link" href="../../blog/">← Torna al blog</a>
+    <header class="article-header">
+        <h1>Un layout riutilizzabile in PHP</h1>
+        <time datetime="2026-12-05">05/12/2026</time>
+    </header>
+    <img class="featured-image"
+    src="../../assets/cover-default.webp"
+    alt="">
+            <nav class="table-of-contents" aria-labelledby="article-toc">
+            <p id="article-toc">In questo articolo</p>
+            <ul>
+                                    <li>
+                        <a href="#separa-i-ruoli">Separa i ruoli</a>
+                    </li>
+                                    <li>
+                        <a href="#componi-la-pagina">Componi la pagina</a>
+                    </li>
+                                    <li>
+                        <a href="#riusa-lo-stesso-layout-per-il-sito-statico">Riusa lo stesso layout per il sito statico</a>
+                    </li>
+                            </ul>
+        </nav>
+        <div class="article-body">
+        <p>Quando più pagine condividono la stessa struttura, un <strong>layout comune</strong> permette di aggiornare menu e footer da un solo file.</p>
+
+<h2 id="separa-i-ruoli">Separa i ruoli</h2>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Responsabilità dei template"><table>
+    <caption>Responsabilità dei template</caption>
+    <thead>
+        <tr><th scope="col">File</th><th scope="col">Responsabilità</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row"><code>layout.php</code></th><td>Struttura HTML, navigazione e footer.</td></tr>
+        <tr><th scope="row"><code>home.php</code></th><td>Contenuto specifico della Home.</td></tr>
+    </tbody>
+</table></div>
+<blockquote>
+    <p>Un template di pagina dovrebbe contenere solo ciò che serve a quella pagina.</p>
+</blockquote>
+
+<h2 id="componi-la-pagina">Componi la pagina</h2>
+<ol>
+    <li>Prepara il titolo e il contenuto della pagina.</li>
+    <li>Passali al layout condiviso.</li>
+</ol>
+
+<h3 id="un-esempio-minimo">Un esempio minimo</h3>
+<pre><code class="language-php">&lt;?php
+$title = 'Home';
+$content = '&lt;h1&gt;Ciao, mondo!&lt;/h1&gt;';
+
+require __DIR__ . '/layout.php';</code></pre>
+
+<h2 id="riusa-lo-stesso-layout-per-il-sito-statico">Riusa lo stesso layout per il sito statico</h2>
+<p>La build PHP può salvare su disco lo stesso HTML che vedi durante lo sviluppo.</p>
+<ul>
+    <li>In locale, Apache esegue il codice PHP.</li>
+    <li>Online, il servizio di hosting distribuisce i file HTML generati.</li>
+</ul>
+    </div>
+</article>
+    </main>
+    <footer class="site-footer">
+        <div class="shell footer-inner">&copy; 2026 Pablo Degradi. Tutti i diritti riservati.</div>
+    </footer>
+</body>
+</html>
