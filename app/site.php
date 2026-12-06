@@ -1,0 +1,62 @@
+<?php
+
+declare(strict_types=1);
+
+function escape(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function sitePages(array $config): array
+{
+    $pages = [
+        '/' => [
+            'view' => 'home',
+            'title' => $config['author'],
+            'subtitle' => 'Programmatore web freelance e sviluppatore AI',
+            'description' => 'Sviluppo web freelance, intelligenza artificiale e articoli tecnici di programmazione.',
+        ],
+    ];
+
+    $articles = blogArticles();
+    $lastPage = max(1, (int) ceil(count($articles) / $config['perPage']));
+    for ($number = 1; $number <= $lastPage; $number++) {
+        $pages[blogPath($number)] = [
+            'view' => 'blog',
+            'title' => $number === 1 ? 'Blog' : "Blog · Pagina $number",
+            'description' => 'Articoli tecnici di programmazione e sviluppo web.',
+            'articles' => array_slice($articles, ($number - 1) * $config['perPage'], $config['perPage']),
+            'number' => $number,
+            'lastPage' => $lastPage,
+        ];
+    }
+
+    foreach ($articles as $article) {
+        $pages[articlePath($article['slug'])] = [
+            'view' => 'article',
+            'title' => $article['title'],
+            'description' => $article['description'],
+            'article' => $article,
+        ];
+    }
+
+    return $pages;
+}
+
+function renderPage(string $path, array $page, array $config): string
+{
+    // Relative links also work when GitHub Pages serves the site under a repository path.
+    $depth = substr_count($path, '/') - 1;
+    $base = $page['view'] === 'not-found' ? '/' : str_repeat('../', $depth);
+    $link = static fn(string $target): string => escape(($base . ltrim($target, '/')) ?: './');
+    $canonical = $config['url'] !== '' && $page['view'] !== 'not-found' ? $config['url'] . $path : '';
+    $year = (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Y');
+
+    ob_start();
+    try {
+        require __DIR__ . '/views/layout.php';
+        return ob_get_contents();
+    } finally {
+        ob_end_clean();
+    }
+}
