@@ -210,6 +210,71 @@ time { color: var(--muted); font: .875rem var(--mono); }
 .article-body img { max-inline-size: 100%; block-size: auto; }
 .article-body figure { margin: 1.5rem 0; }
 .article-body figcaption { color: var(--muted); font-size: .875rem; }
+.article-body .article-image img,
+.article-gallery img {
+    display: block;
+    inline-size: 100%;
+    border-radius: var(--radius);
+}
+.article-image a, .article-gallery a { display: block; border-radius: var(--radius); cursor: zoom-in; }
+.article-image figcaption, .article-gallery figcaption { margin-block-start: .4rem; }
+.article-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: .8rem;
+    margin-block: 1.5rem;
+}
+.article-body .article-gallery figure { min-inline-size: 0; margin: 0; }
+.article-gallery img { aspect-ratio: 16 / 9; object-fit: cover; }
+
+html:has(.image-viewer:modal) { overflow: hidden; }
+.image-viewer {
+    inline-size: min(72rem, calc(100% - .75rem));
+    max-inline-size: none;
+    max-block-size: calc(100dvb - .75rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: .75rem;
+    background: var(--surface);
+    color: var(--text);
+}
+.image-viewer::backdrop { background: rgb(0 0 0 / .8); }
+.image-viewer-close { display: flex; justify-content: flex-end; }
+.image-viewer .button { cursor: pointer; }
+.image-viewer figure { margin: .75rem -.35rem; text-align: center; }
+.image-viewer img { display: block; max-inline-size: 100%; max-block-size: 65dvh; margin-inline: auto; object-fit: contain; }
+.image-viewer figcaption { margin-block-start: .45rem; color: var(--muted); }
+.image-viewer-navigation:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .55rem;
+}
+.image-viewer-navigation [role="status"] { color: var(--muted); font-size: .875rem; }
+@media (max-width: 32rem) {
+    .image-viewer-navigation [role="status"] { order: -1; flex-basis: 100%; text-align: center; }
+}
+
+.math-display {
+    overflow: auto;
+    margin-block: 1rem;
+    padding: .8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.math-display math { min-inline-size: max-content; }
+.article-body details {
+    margin-block: 1rem;
+    padding: .65rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.article-body summary { color: var(--accent); font-weight: 600; cursor: pointer; }
 .article-body code { font: .9em var(--mono); }
 .article-body :not(pre) > code {
     border-radius: .25rem;

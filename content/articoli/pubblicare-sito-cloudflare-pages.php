@@ -13,7 +13,7 @@ npx.cmd --yes wrangler pages project create nome-progetto --production-branch ma
 <pre><code class="language-bat">npx.cmd --yes wrangler pages deploy dist --project-name nome-progetto --branch main</code></pre>
 <p>Il valore di <code>--branch</code> deve coincidere con il branch di produzione configurato per il progetto. Un branch diverso pubblica una preview. In <strong>Workers &amp; Pages → progetto → Deployments</strong> controlla che il nuovo deploy sia di produzione, poi apri l’indirizzo principale <code>nome-progetto.pages.dev</code>. Verifica la home, una pagina interna e i suoi asset.</p>
 <figure>
-    <a href="../../assets/cloudflare-pages-produzione.webp"><img src="../../assets/cloudflare-pages-produzione.webp" width="1115" height="194" loading="lazy" alt="La dashboard mostra un deploy Production riuscito dal branch main."></a>
+    <a href="../../assets/00003/cloudflare-pages-produzione.webp"><img src="../../assets/00003/cloudflare-pages-produzione.webp" width="1115" height="194" loading="lazy" alt="La dashboard mostra un deploy Production riuscito dal branch main."></a>
     <figcaption>Il deploy di produzione dopo la pubblicazione con Wrangler.</figcaption>
 </figure>
 <p>Puoi consultare l’elenco dei deploy di produzione anche dalla console.</p>
@@ -27,7 +27,7 @@ npx.cmd --yes wrangler pages project create nome-progetto --production-branch ma
     <li>Attendi la verifica del dominio e del certificato. Poi apri <code>https://blog.tuodominio.it</code> per controllare che il sito risponda.</li>
 </ol>
 <figure>
-    <a href="../../assets/cloudflare-pages-dominio.webp"><img src="../../assets/cloudflare-pages-dominio.webp" width="1060" height="217" loading="lazy" alt="Nella scheda Custom domains è disponibile il pulsante Set up a custom domain."></a>
+    <a href="../../assets/00003/cloudflare-pages-dominio.webp"><img src="../../assets/00003/cloudflare-pages-dominio.webp" width="1060" height="217" loading="lazy" alt="Nella scheda Custom domains è disponibile il pulsante Set up a custom domain."></a>
     <figcaption>Il pulsante da cui avviare la configurazione del sottodominio.</figcaption>
 </figure>
 <p><a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Documentazione Cloudflare su Direct Upload</a> · <a href="https://developers.cloudflare.com/pages/configuration/custom-domains/">Documentazione Cloudflare sui domini personalizzati</a></p>

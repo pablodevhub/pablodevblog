@@ -34,3 +34,40 @@ require __DIR__ . '/layout.php';</code></pre>
     <li>In locale, Apache esegue il codice PHP.</li>
     <li>Online, il servizio di hosting distribuisce i file HTML generati.</li>
 </ul>
+
+<h2>Documenta il risultato con immagini</h2>
+<p>Una schermata a tutta larghezza rende leggibili le opzioni del pannello. Aprila per vedere i dettagli.</p>
+<figure class="article-image">
+    <a href="../../assets/00001/github-pages-branch.webp">
+        <img src="../../assets/00001/github-pages-branch.webp" width="930" height="223" loading="lazy" alt="Impostazioni di pubblicazione di GitHub Pages con branch gh-pages e cartella root">
+    </a>
+    <figcaption>Impostazioni di pubblicazione di GitHub Pages.</figcaption>
+</figure>
+
+<div class="article-gallery" role="group" aria-label="Esempi di copertine per gli articoli">
+    <figure>
+        <a href="../../assets/00001/cover-github-pages.webp">
+            <img src="../../assets/00001/cover-github-pages.webp" width="1440" height="810" loading="lazy" alt="Un ramo Git collegato a una finestra del browser">
+        </a>
+        <figcaption>Copertina della guida a GitHub Pages.</figcaption>
+    </figure>
+    <figure>
+        <a href="../../assets/00001/cover-cloudflare-pages.webp">
+            <img src="../../assets/00001/cover-cloudflare-pages.webp" width="1440" height="810" loading="lazy" alt="Una finestra del browser con una nuvola e una freccia di caricamento">
+        </a>
+        <figcaption>Copertina della guida a Cloudflare Pages.</figcaption>
+    </figure>
+</div>
+
+<h2>Calcola le proporzioni di una copertina</h2>
+<p>Se una copertina è larga 1.440 pixel, puoi ricavare l’altezza per un formato 16:9.</p>
+<div class="math-display" tabindex="0" role="group" aria-label="Formula per l’altezza della copertina">
+    <math display="block">
+        <mi>h</mi><mo>=</mo><mn>1440</mn><mo>×</mo><mfrac><mn>9</mn><mn>16</mn></mfrac><mo>=</mo><mn>810</mn>
+    </math>
+</div>
+
+<details>
+    <summary>Come applicare la formula a una larghezza diversa</summary>
+    <p>Moltiplica la larghezza della nuova immagine per 9 e dividi il risultato per 16. Il valore ottenuto è l’altezza in pixel.</p>
+</details>

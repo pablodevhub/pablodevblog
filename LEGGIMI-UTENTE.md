@@ -23,19 +23,73 @@ Per modificare il titolo SEO o la descrizione di una pagina o di un articolo, us
 
 ## Aggiungere un articolo
 
-1. Crea `content/articoli/nuovo-articolo.php` in UTF-8. Usa un frammento HTML con sezioni `<h2>` e sottosezioni `<h3>`. Il template stampa l'`h1`. Per il codice usa `<pre><code>…</code></pre>` ed esegui l'escape di `&`, `<` e `>`.
-2. Aggiungi la chiave `nuovo-articolo` al catalogo in `app/blog.php`, con `title`, `description` e `date` nel formato `YYYY-MM-DD`. La data ordina il blog dal più recente. Mantieni lo slug per conservare l'URL pubblico.
-3. Controlla `/blog/nuovo-articolo/` e rigenera `dist/`. Assegna un `id` esplicito a un titolo se vuoi conservarne il link anche quando cambi il testo. `BLOG_TOC_INCLUDE_H3=true` include gli `h3` nell'indice. `BLOG_PER_PAGE` controlla la paginazione.
+1. Salva il corpo come `content/articoli/nuovo-articolo.php` in UTF-8, come frammento HTML. Il sito genera il titolo `h1`, l'indice dagli `h2` (anche dagli `h3` se abilitati nel `.env`) e il pulsante di copia sui blocchi `<pre><code>`.
+2. Nel `$catalog` di `app/blog.php` aggiungi il record qui sotto. Usa come `id` il prossimo numero libero a cinque cifre, con gli zeri iniziali. Lo slug deve coincidere con il nome del file senza estensione e può usare solo lettere minuscole ASCII, numeri e trattini tra le parole. La data determina l'ordine del blog. Per un titolo o una descrizione SEO dedicati, usa lo stesso slug in `app/seo.php`.
+3. Apri [l'anteprima locale dell'articolo](http://devblog_public.local:8002/blog/nuovo-articolo/) sostituendo `nuovo-articolo` con lo slug effettivo. Controlla indice, immagini, link e copia del codice.
+4. Dal Prompt dei comandi, nella radice del progetto, committa i sorgenti, fai il push e poi pubblica. Il deploy parte quando la build riesce.
 
-Per risorse usate negli articoli, metti i file in `public/assets/` e usa percorsi come `../../assets/schema.webp`. Per cambiare la foto della Home, aggiorna `public/assets/profilo.webp` e, se cambiano le dimensioni, gli attributi dell'immagine in `app/views/home.php`.
+```php
+'nuovo-articolo' => [
+    'id' => '00005',
+    'title' => 'Titolo dell’articolo',
+    'description' => 'Breve descrizione per il Blog e la SEO.',
+    'date' => 'YYYY-MM-DD',
+],
+```
 
-Per una copertina, salva un'immagine preferibilmente 16:9 in `public/assets/` e aggiungi al record del catalogo:
+```bat
+git add .
+git commit -m "Aggiunge nuovo articolo"
+git push
+build.bat && deploy-github.bat
+```
+
+Per un articolo con ID `00005`, salva immagini e altri asset in `public/assets/00005/`. Nel corpo HTML usa `../../assets/00005/schema.webp` sia in `src` sia nel link `href` che apre l’immagine. Mantieni lo stesso ID quando aggiorni l'articolo. Per conservare il link a una sezione anche se cambi il testo del titolo, assegna un attributo HTML `id` esplicito al titolo.
+
+Per una copertina, salva un'immagine preferibilmente 16:9 nella cartella numerata dell'articolo. Nel catalogo indica solo il nome del file:
 
 ```php
 'featuredImage' => ['file' => 'copertina.webp', 'alt' => 'Descrizione della copertina'],
 ```
 
 Il blog e l'articolo mostrano la copertina in un riquadro 16:9. Se ometti la chiave, viene usata `public/assets/cover-default.webp`. Usa `'alt' => ''` per un'immagine puramente decorativa.
+
+Per cambiare la foto della Home, aggiorna `public/assets/profilo.webp` e, se cambiano le dimensioni, gli attributi dell'immagine in `app/views/home.php`.
+
+### Prompt per scrivere un articolo con un LLM
+
+```text
+Trasforma il problema tecnico risolto in questa conversazione 
+...
+in un articolo pratico in italiano. 
+Mantieni un approccio pratico e anonimizza eventuali credenziali, indirizzi privati e dati personali.
+
+
+Restituisci due blocchi separati:
+1. Una voce per il catalogo PHP nel formato:
+   'slug-articolo' => [
+       'id' => 'ID_ARTICOLO',
+       'title' => 'Titolo dell’articolo',
+       'description' => 'Breve descrizione per il blog e i motori di ricerca.',
+       'date' => 'YYYY-MM-DD',
+       'featuredImage' => [
+            'file' => 'cover.webp',
+            'alt' => '',
+        ],
+   ],
+   Usa uno slug con lettere minuscole ASCII, numeri e trattini. Usa l’ID di cinque cifre fornito, per esempio 00005, al posto di ID_ARTICOLO. Se l’ID non è fornito, lascia ID_ARTICOLO nel catalogo e nei percorsi degli asset. Se la data non è fornita, lascia YYYY-MM-DD.
+2. un prompt in inglese che utilizzerò per creare la cover per l'articolo. La cover sarà in 16:9 (non specificare aspect ratio nel prompt) e scrivi il prompt in inglese. L'immagine avrà uno stile minimale e vettoriale
+3. Il corpo dell’articolo come frammento HTML. Ometti h1, indice, html, head, body, PHP eseguibile, JavaScript e CSS.
+
+Tag ammessi per la pubblicazione:
+- Testo e struttura: p, div, span, h2, h3, strong, em, b, i, mark, small, sub, sup, br, hr, a, blockquote.
+- Liste: ul, ol, li, dl, dt, dd.
+- Tabelle: table, caption, thead, tbody, tfoot, tr, th, td. Usa scope="col" o scope="row" per le intestazioni.
+- Codice: pre, code, kbd, samp. Usa <pre><code>…</code></pre> per i blocchi copiabili. Scrivi &, < e > nel codice come &amp;, &lt; e &gt;.
+- Immagini: figure, figcaption, img, a, div. Usa immagini disponibili in public/assets/ID_ARTICOLO/, con URL ../../assets/ID_ARTICOLO/nome.webp, alt e dimensioni originali. Per una singola immagine a tutta larghezza con modale, usa <figure class="article-image"><a href="../../assets/ID_ARTICOLO/nome.webp"><img src="../../assets/ID_ARTICOLO/nome.webp" width="..." height="..." alt="..."></a><figcaption>...</figcaption></figure>. Per una galleria, inserisci più figure con lo stesso schema (senza la classe article-image) dentro <div class="article-gallery" role="group" aria-label="...">. Il sito crea i controlli della modale.
+- Formule MathML: math, mrow, mi, mn, mo, mtext, mfrac, msqrt, mroot, msup, msub, msubsup, munder, mover, munderover, mtable, mtr, mtd. Per le formule in linea usa <math>. Per le formule in blocco usa <div class="math-display" tabindex="0" role="group" aria-label="Formula"><math display="block">…</math></div>.
+- Sezioni espandibili: details, summary. Esempio: <details><summary>Testo della sezione</summary><p>Contenuto.</p></details>. Aggiungi open a details solo se la sezione deve partire aperta.
+```
 
 ## Pubblicazione
 

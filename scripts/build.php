@@ -24,6 +24,26 @@ function writeBuildFile(string $path, string $content): void
     }
 }
 
+function copyBuildAssets(string $source, string $target, bool $includeArticleFolders = true): void
+{
+    makeBuildDirectory($target);
+    foreach (new FilesystemIterator($source) as $asset) {
+        if ($asset->isLink()) {
+            continue;
+        }
+        $name = $asset->getFilename();
+        if ($includeArticleFolders && $asset->isDir() && preg_match('/^(?!00000$)[0-9]{5}$/D', $name)) {
+            copyBuildAssets($asset->getPathname(), $target . '/' . $name, false);
+        }
+        if ($asset->isFile()
+            && preg_match('/^[a-zA-Z0-9._-]+\.(?:avif|css|gif|ico|jpe?g|js|png|svg|webp|woff2)$/D', $name)
+            && !copy($asset->getPathname(), $target . '/' . $name)
+        ) {
+            throw new RuntimeException("Could not copy {$asset->getPathname()}.");
+        }
+    }
+}
+
 function removeBuildDirectory(string $path, string $root): void
 {
     $resolved = realpath($path);
@@ -70,15 +90,7 @@ function buildSite(string $root): void
             writeBuildFile($staged . '/sitemap.xml', sitemapXml($config['url'], array_keys($pages)));
         }
 
-        makeBuildDirectory($staged . '/assets');
-        foreach (new FilesystemIterator($root . '/public/assets') as $asset) {
-            if ($asset->isFile() && !$asset->isLink()
-                && preg_match('/^[a-zA-Z0-9._-]+\.(?:avif|css|gif|ico|jpe?g|js|png|svg|webp|woff2)$/D', $asset->getFilename())
-                && !copy($asset->getPathname(), $staged . '/assets/' . $asset->getFilename())
-            ) {
-                throw new RuntimeException("Could not copy {$asset->getFilename()}.");
-            }
-        }
+        copyBuildAssets($root . '/public/assets', $staged . '/assets');
         writeBuildFile($staged . '/.nojekyll', $marker);
 
         // Keep the last complete export until all pages and assets have been written.

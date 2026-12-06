@@ -1,7 +1,4 @@
-<?php
-$article = $page['article'];
-$markup = articleMarkup($article['file'], $config);
-?>
+<?php $article = $page['article']; ?>
 <article class="reading-column">
     <a class="back-link" href="<?= $link(blogPath()) ?>">← Torna al blog</a>
     <header class="article-header">
@@ -24,4 +21,7 @@ $markup = articleMarkup($article['file'], $config);
     <div class="article-body">
         <?= $markup['html'] ?>
     </div>
+    <?php if ($markup['hasImageViewer']): ?>
+        <?php require __DIR__ . '/image-viewer.php'; ?>
+    <?php endif; ?>
 </article>

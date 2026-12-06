@@ -17,9 +17,12 @@
     <?php foreach ($seo['openGraph'] as $property => $value): ?>
         <meta property="<?= escape($property) ?>" content="<?= escape($value) ?>">
     <?php endforeach; ?>
-    <link rel="stylesheet" href="<?= $link('assets/site.css') ?>">
+    <link rel="stylesheet" href="<?= $link('assets/site.css?v=' . filemtime(dirname(__DIR__, 2) . '/public/assets/site.css')) ?>">
     <?php if ($page['view'] === 'article'): ?>
         <script src="<?= $link('assets/copy-code.js') ?>" defer></script>
+    <?php endif; ?>
+    <?php if ($markup['hasImageViewer'] ?? false): ?>
+        <script src="<?= $link('assets/article-images.js') ?>" defer></script>
     <?php endif; ?>
 </head>
 <body>

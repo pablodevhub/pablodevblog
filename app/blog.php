@@ -4,9 +4,30 @@ declare(strict_types=1);
 
 function blogArticles(): array
 {
-    // Add each article here. Its slug is also the filename and public URL.
+    // The slug sets the URL. The five-digit ID sets the article's asset directory.
     $catalog = [
+        'nautilus-converti-immagini-webp-tasto-destro' => [
+            'id' => "00005",
+            'title' => 'Convertire immagini in WebP dal tasto destro di Files (Nautilus)',
+            'description' => 'Uno script Nautilus con cwebp per convertire in WebP le immagini selezionate, su AlmaLinux, Debian 13 e Ubuntu.',
+            'date' => '2026-12-07',
+            'featuredImage' => [
+                'file' => 'cover.webp',
+                'alt' => '',
+            ],
+        ],
+        'nautilus-menu-tasto-destro-sfondo-cartella-playlist-vlc' => [
+            'id' => "00004",
+            'title' => 'Aggiungere una voce al tasto destro sullo sfondo di una cartella in Files (Nautilus): esempio con playlist VLC',
+            'description' => 'Gli script di Nautilus compaiono solo con una selezione. Come usare nautilus-python e get_background_items per un menu sul tasto destro nello spazio vuoto di una cartella, su AlmaLinux, Debian 13 e Ubuntu.',
+            'date' => '2026-12-07',
+            'featuredImage' => [
+                'file' => 'cover.webp',
+                'alt' => '',
+            ],
+        ],
         'pubblicare-sito-cloudflare-pages' => [
+            'id' => "00003",
             'title' => 'Pubblicare un sito statico su Cloudflare Pages',
             'description' => 'Crea un progetto Pages con Direct Upload, pubblica i file statici e collega un sottodominio.',
             'date' => '2026-12-06',
@@ -16,6 +37,7 @@ function blogArticles(): array
             ],
         ],
         'pubblicare-sito-github-pages' => [
+            'id' => "00002",
             'title' => 'Pubblicare un sito statico su GitHub Pages',
             'description' => 'Configura il branch di pubblicazione, verifica il deploy e collega un sottodominio con un record CNAME.',
             'date' => '2026-12-06',
@@ -25,6 +47,7 @@ function blogArticles(): array
             ],
         ],
         'layout-php-riutilizzabile' => [
+            'id' => "00001",
             'title' => 'Un layout riutilizzabile in PHP',
             'description' => 'Un esempio pratico per condividere header e footer tra più pagine con un solo template.',
             'date' => '2026-12-05',
@@ -32,22 +55,31 @@ function blogArticles(): array
     ];
 
     $articles = [];
+    $usedIds = [];
     foreach ($catalog as $slug => $article) {
         if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $slug)) {
             throw new RuntimeException("Invalid article slug: $slug");
         }
+        $id = $article['id'] ?? '';
+        if (!is_string($id) || !preg_match('/^(?!00000$)[0-9]{5}$/D', $id) || isset($usedIds[$id])) {
+            throw new RuntimeException("Invalid or duplicate article ID for $slug.");
+        }
+        $usedIds[$id] = true;
         $file = dirname(__DIR__) . "/content/articoli/$slug.php";
         if (!is_file($file)) {
             throw new RuntimeException("Missing article: $file");
         }
+        $hasCustomCover = isset($article['featuredImage']);
         $article['featuredImage'] ??= ['file' => 'cover-default.webp', 'alt' => ''];
         $imageFile = $article['featuredImage']['file'];
-        $imagePath = dirname(__DIR__) . '/public/assets/' . $imageFile;
+        $imageAsset = $hasCustomCover ? "$id/$imageFile" : $imageFile;
+        $imagePath = dirname(__DIR__) . '/public/assets/' . $imageAsset;
         if (!preg_match('/^[a-zA-Z0-9._-]+\.(?:avif|gif|ico|jpe?g|png|svg|webp)$/D', $imageFile)
-            || !is_file($imagePath) || is_link($imagePath)
+            || !is_file($imagePath) || is_link($imagePath) || is_link(dirname($imagePath))
         ) {
-            throw new RuntimeException("Invalid featured image for $slug: $imageFile");
+            throw new RuntimeException("Invalid featured image for $slug: $imageAsset");
         }
+        $article['featuredImage']['file'] = $imageAsset;
         $articles[] = ['slug' => $slug, 'file' => $file] + $article;
     }
 
@@ -149,5 +181,9 @@ function articleMarkup(string $file, array $config): array
         $html .= $document->saveHtml($child);
     }
 
-    return ['outline' => $outline, 'html' => $html];
+    return [
+        'outline' => $outline,
+        'html' => $html,
+        'hasImageViewer' => $body->querySelector('.article-image a[href] img, .article-gallery a[href] img') !== null,
+    ];
 }
