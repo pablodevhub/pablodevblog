@@ -58,6 +58,8 @@ build.bat && deploy-github.bat
 
 Per un articolo con ID `00005`, salva immagini e altri asset in `public/assets/00005/`. Nel corpo HTML usa `../../assets/00005/schema.webp` sia in `src` sia nel link `href` che apre l’immagine. Mantieni lo stesso ID quando aggiorni l'articolo. Per conservare il link a una sezione anche se cambi il testo del titolo, assegna un attributo HTML `id` esplicito al titolo.
 
+Per tenere un articolo solo nell’anteprima locale, aggiungi `'public_visible' => false` al suo record in `app/blog.php`. La build esclude la pagina, la sua voce nel blog e nella sitemap e la sua cartella numerata degli asset. Gli articoli senza questa chiave sono pubblici.
+
 Per aggiungere un’icona a un link o pulsante con testo, usa `<span class="icon icon-download" aria-hidden="true"></span>` dentro il controllo. Gli SVG e le classi di `icons.css` sono in `public/assets/icons/`. Se il controllo ha solo un’icona, assegna al controllo un `aria-label` che descrive l’azione.
 
 Per una copertina, salva un'immagine preferibilmente 16:9 nella cartella numerata dell'articolo. Nel catalogo indica solo il nome del file:

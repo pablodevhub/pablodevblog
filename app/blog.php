@@ -62,6 +62,7 @@ function blogArticles(): array
             'description' => 'Un esempio pratico per condividere header e footer tra più pagine con un solo template.',
             'date' => '2026-12-05',
             'updated' => '2026-12-08',
+            'public_visible' => false,
         ],
     ];
 
@@ -76,6 +77,9 @@ function blogArticles(): array
             throw new RuntimeException("Invalid or duplicate article ID for $slug.");
         }
         $usedIds[$id] = true;
+        if (array_key_exists('public_visible', $article) && !is_bool($article['public_visible'])) {
+            throw new RuntimeException("public_visible must be a boolean for $slug.");
+        }
         $file = dirname(__DIR__) . "/content/articoli/$slug.php";
         if (!is_file($file)) {
             throw new RuntimeException("Missing article: $file");

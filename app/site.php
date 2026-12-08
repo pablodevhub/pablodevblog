@@ -7,7 +7,7 @@ function escape(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-function sitePages(array $config): array
+function sitePages(array $config, ?array $articles = null): array
 {
     $pages = [
         '/' => [
@@ -23,7 +23,7 @@ function sitePages(array $config): array
         ],
     ];
 
-    $articles = blogArticles();
+    $articles ??= blogArticles();
     $lastPage = max(1, (int) ceil(count($articles) / $config['perPage']));
     for ($number = 1; $number <= $lastPage; $number++) {
         $pages[blogPath($number)] = [

@@ -24,7 +24,7 @@ function writeBuildFile(string $path, string $content): void
     }
 }
 
-function copyBuildAssets(string $source, string $target, ?string $folder = null): void
+function copyBuildAssets(string $source, string $target, ?string $folder = null, array $excludedArticleIds = []): void
 {
     makeBuildDirectory($target);
     $filePattern = $folder === 'icons'
@@ -35,7 +35,10 @@ function copyBuildAssets(string $source, string $target, ?string $folder = null)
             continue;
         }
         $name = $asset->getFilename();
-        if ($folder === null && $asset->isDir() && ($name === 'icons' || preg_match('/^(?!00000$)[0-9]{5}$/D', $name))) {
+        if ($folder === null && $asset->isDir()
+            && ($name === 'icons' || preg_match('/^(?!00000$)[0-9]{5}$/D', $name))
+            && !in_array($name, $excludedArticleIds, true)
+        ) {
             copyBuildAssets($asset->getPathname(), $target . '/' . $name, $name);
         }
         if ($asset->isFile()
@@ -85,7 +88,10 @@ function buildSite(string $root): void
     $keepBackup = false;
     try {
         $config = siteConfig();
-        $pages = sitePages($config);
+        $articles = blogArticles();
+        $publicArticles = array_filter($articles, static fn(array $article): bool => $article['public_visible'] ?? true);
+        $excludedArticleIds = array_column(array_diff_key($articles, $publicArticles), 'id');
+        $pages = sitePages($config, $publicArticles);
         foreach ($pages as $path => $page) {
             writeBuildFile($staged . $path . 'index.html', renderPage($path, $page, $config));
         }
@@ -94,7 +100,7 @@ function buildSite(string $root): void
             writeBuildFile($staged . '/sitemap.xml', sitemapXml($config['url'], $pages));
         }
 
-        copyBuildAssets($root . '/public/assets', $staged . '/assets');
+        copyBuildAssets($root . '/public/assets', $staged . '/assets', excludedArticleIds: $excludedArticleIds);
         writeBuildFile($staged . '/.nojekyll', $marker);
 
         // Keep the last complete export until all pages and assets have been written.

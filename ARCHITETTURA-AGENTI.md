@@ -12,7 +12,7 @@ Usare il Prompt dei comandi di Windows e la sintassi CMD/BAT per i comandi e gli
 - Ogni voce del catalogo ha un `id` univoco a cinque cifre. `featuredImage.file` contiene il solo nome della copertina. `blogArticles()` lo risolve in `<id>/<file>` per il Blog, l’articolo e Open Graph. Senza copertina specifica usa `cover-default.webp` dalla radice degli asset.
 - `app/views/layout.php` contiene header, menu, footer e metadati. I template delle singole pagine vanno in `app/views/`. Gli asset comuni sono in `public/assets/`, quelli di ogni articolo in `public/assets/<id>/`. Il corpo HTML degli articoli usa link relativi del tipo `../../assets/<id>/file.webp`. Il JavaScript aggiunge i controlli di copia ai blocchi `pre > code`.
 - `articleMarkup()` rileva immagini collegate in `.article-image` e `.article-gallery`. Solo gli articoli che le usano caricano `article-images.js` e la modale condivisa `app/views/image-viewer.php`. Formule e sezioni espandibili usano MathML e `details/summary` nativi. Il markup di esempio è in `content/articoli/layout-php-riutilizzabile.php`.
-- `public/index.php` serve l'anteprima. Poiché WAMP usa la cartella del progetto come document root, `.htaccess` consente solo le route pubbliche e gli asset. `scripts/build.php` usa le stesse route e le scrive come `index.html` in `dist/`.
+- `public/index.php` serve l'anteprima. Poiché WAMP usa la cartella del progetto come document root, `.htaccess` consente solo le route del sito e gli asset. `scripts/build.php` esclude gli articoli con `public_visible` a `false` prima di calcolare le pagine del blog e la sitemap. Esclude anche le relative cartelle numerate da `dist/assets/`.
 
 ## Estendere
 
