@@ -2,29 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
  <url>
   <loc>https://pablodevblog.pubcloud.net/</loc>
+  <lastmod>2026-12-06</lastmod>
  </url>
  <url>
   <loc>https://pablodevblog.pubcloud.net/progetti/</loc>
+  <lastmod>2026-12-06</lastmod>
  </url>
  <url>
   <loc>https://pablodevblog.pubcloud.net/blog/</loc>
  </url>
  <url>
   <loc>https://pablodevblog.pubcloud.net/blog/ambiente-lamp-docker-linux-php-mariadb-backup/</loc>
+  <lastmod>2026-12-08</lastmod>
  </url>
  <url>
   <loc>https://pablodevblog.pubcloud.net/blog/nautilus-converti-immagini-webp-tasto-destro/</loc>
+  <lastmod>2026-12-07</lastmod>
  </url>
  <url>
   <loc>https://pablodevblog.pubcloud.net/blog/nautilus-menu-tasto-destro-sfondo-cartella-playlist-vlc/</loc>
+  <lastmod>2026-12-07</lastmod>
  </url>
  <url>
   <loc>https://pablodevblog.pubcloud.net/blog/pubblicare-sito-cloudflare-pages/</loc>
+  <lastmod>2026-12-06</lastmod>
  </url>
  <url>
   <loc>https://pablodevblog.pubcloud.net/blog/pubblicare-sito-github-pages/</loc>
+  <lastmod>2026-12-06</lastmod>
  </url>
  <url>
   <loc>https://pablodevblog.pubcloud.net/blog/layout-php-riutilizzabile/</loc>
+  <lastmod>2026-12-08</lastmod>
  </url>
 </urlset>
