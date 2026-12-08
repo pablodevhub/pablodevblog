@@ -1,0 +1,23 @@
+.icon {
+    display: inline-block;
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: -.125em;
+    background-color: currentColor;
+    mask: var(--icon-image) center / contain no-repeat;
+}
+.icon-download { --icon-image: url("icon-download.svg"); }
+.icon-copy { --icon-image: url("icon-copy.svg"); }
+.icon-arrows-angle-expand { --icon-image: url("icon-arrows-angle-expand.svg"); }
+.icon-x-lg { --icon-image: url("icon-x-lg.svg"); }
+.icon-linkedin { --icon-image: url("icon-linkedin.svg"); }
+.icon-youtube { --icon-image: url("icon-youtube.svg"); }
+.icon-envelope { --icon-image: url("icon-envelope.svg"); }
+.icon-book { --icon-image: url("icon-book.svg"); }
+.icon-window { --icon-image: url("icon-window.svg"); }
+.icon-check2 { --icon-image: url("icon-check2.svg"); }
+.icon-arrow-up-right { --icon-image: url("icon-arrow-up-right.svg"); }
+.icon-arrow-left { --icon-image: url("icon-arrow-left.svg"); }
+.icon-arrow-right { --icon-image: url("icon-arrow-right.svg"); }
+.icon-code-slash { --icon-image: url("icon-code-slash.svg"); }
