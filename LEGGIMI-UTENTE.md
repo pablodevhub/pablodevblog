@@ -27,6 +27,8 @@ Su un dominio dedicato, `robots.txt` è raggiungibile alla radice del dominio. S
 
 Per modificare il titolo SEO o la descrizione di una pagina o di un articolo, usa `app/seo.php`. Per gli articoli nuovi, il catalogo in `app/blog.php` fornisce titolo e descrizione di base.
 
+Quando aggiorni in modo significativo un articolo, aggiungi o modifica `'updated' => 'YYYY-MM-DD'` nel suo record in `app/blog.php`. La sitemap la usa come `<lastmod>` e in assenza di `updated` usa la data di pubblicazione `date`. Per Home e Progetti aggiorna `lastModified` in `app/site.php`. Le pagine prive di una data editoriale, come l'elenco del blog, restano nella sitemap senza `<lastmod>`.
+
 ## Aggiungere un articolo
 
 1. Salva il corpo come `content/articoli/nuovo-articolo.php` in UTF-8, come frammento HTML. Il sito genera il titolo `h1`, l'indice dagli `h2` (anche dagli `h3` se abilitati nel `.env`) e il pulsante di copia sui blocchi `<pre><code>`.

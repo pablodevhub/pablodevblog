@@ -91,7 +91,7 @@ function buildSite(string $root): void
         }
         writeBuildFile($staged . '/robots.txt', robotsText($config['url']));
         if ($config['url'] !== '') {
-            writeBuildFile($staged . '/sitemap.xml', sitemapXml($config['url'], array_keys($pages)));
+            writeBuildFile($staged . '/sitemap.xml', sitemapXml($config['url'], $pages));
         }
 
         copyBuildAssets($root . '/public/assets', $staged . '/assets');

@@ -61,6 +61,7 @@ function blogArticles(): array
             'title' => 'Un layout riutilizzabile in PHP',
             'description' => 'Un esempio pratico per condividere header e footer tra più pagine con un solo template.',
             'date' => '2026-12-05',
+            'updated' => '2026-12-08',
         ],
     ];
 

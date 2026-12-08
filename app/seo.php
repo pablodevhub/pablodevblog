@@ -85,7 +85,7 @@ function robotsText(string $siteUrl): string
     return "User-agent: *\nAllow: /\n" . ($sitemap === null ? '' : "\nSitemap: $sitemap\n");
 }
 
-function sitemapXml(string $siteUrl, array $paths): string
+function sitemapXml(string $siteUrl, array $pages): string
 {
     $xml = new XMLWriter();
     $xml->openMemory();
@@ -93,9 +93,18 @@ function sitemapXml(string $siteUrl, array $paths): string
     $xml->startDocument('1.0', 'UTF-8');
     $xml->startElement('urlset');
     $xml->writeAttribute('xmlns', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-    foreach ($paths as $path) {
+    foreach ($pages as $path => $page) {
         $xml->startElement('url');
         $xml->writeElement('loc', publicUrl($siteUrl, $path));
+        if (isset($page['lastModified'])) {
+            $date = $page['lastModified'];
+            if (!is_string($date) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts)
+                || !checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])
+            ) {
+                throw new RuntimeException("Invalid sitemap modification date for $path. Use YYYY-MM-DD.");
+            }
+            $xml->writeElement('lastmod', $date);
+        }
         $xml->endElement();
     }
     $xml->endDocument();

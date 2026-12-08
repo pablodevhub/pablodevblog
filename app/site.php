@@ -13,10 +13,12 @@ function sitePages(array $config): array
         '/' => [
             'view' => 'home',
             'title' => $config['author'],
+            'lastModified' => '2026-12-06',
         ],
         '/progetti/' => [
             'view' => 'projects',
             'title' => 'Progetti',
+            'lastModified' => '2026-12-06',
             'projects' => require __DIR__ . '/projects.php',
         ],
     ];
@@ -38,6 +40,7 @@ function sitePages(array $config): array
             'view' => 'article',
             'title' => $article['title'],
             'description' => $article['description'],
+            'lastModified' => $article['updated'] ?? $article['date'],
             'article' => $article,
         ];
     }
