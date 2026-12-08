@@ -1,4 +1,5 @@
-<p>Quando più pagine condividono la stessa struttura, un <strong>layout comune</strong> permette di aggiornare menu e footer da un solo file.</p>
+<p>Quando più pagine condividono la stessa struttura, un <strong>layout comune</strong> permette di aggiornare menu e
+  footer da un solo file.</p>
 
 <h2>Separa i ruoli</h2>
 <table>
@@ -30,6 +31,19 @@ require __DIR__ . '/layout.php';</code></pre>
 
 <h2>Riusa lo stesso layout per il sito statico</h2>
 <p>La build PHP può salvare su disco lo stesso HTML che vedi durante lo sviluppo.</p>
+<pre data-code-preview><code class="language-php">&lt;?php
+$pages = [
+    'index.html' =&gt; 'home.php',
+    'contatti.html' =&gt; 'contatti.php',
+];
+
+foreach ($pages as $output =&gt; $view) {
+    ob_start();
+    require __DIR__ . '/layout.php';
+    $html = ob_get_clean();
+
+    file_put_contents(__DIR__ . '/dist/' . $output, $html);
+}</code></pre>
 <ul>
     <li>In locale, Apache esegue il codice PHP.</li>
     <li>Online, il servizio di hosting distribuisce i file HTML generati.</li>
@@ -39,7 +53,8 @@ require __DIR__ . '/layout.php';</code></pre>
 <p>Una schermata a tutta larghezza rende leggibili le opzioni del pannello. Aprila per vedere i dettagli.</p>
 <figure class="article-image">
     <a href="../../assets/00001/github-pages-branch.webp">
-        <img src="../../assets/00001/github-pages-branch.webp" width="930" height="223" loading="lazy" alt="Impostazioni di pubblicazione di GitHub Pages con branch gh-pages e cartella root">
+        <img src="../../assets/00001/github-pages-branch.webp" width="930" height="223" loading="lazy"
+          alt="Impostazioni di pubblicazione di GitHub Pages con branch gh-pages e cartella root">
     </a>
     <figcaption>Impostazioni di pubblicazione di GitHub Pages.</figcaption>
 </figure>
@@ -47,13 +62,15 @@ require __DIR__ . '/layout.php';</code></pre>
 <div class="article-gallery" role="group" aria-label="Esempi di copertine per gli articoli">
     <figure>
         <a href="../../assets/00001/cover-github-pages.webp">
-            <img src="../../assets/00001/cover-github-pages.webp" width="1440" height="810" loading="lazy" alt="Un ramo Git collegato a una finestra del browser">
+            <img src="../../assets/00001/cover-github-pages.webp" width="1440" height="810" loading="lazy"
+              alt="Un ramo Git collegato a una finestra del browser">
         </a>
         <figcaption>Copertina della guida a GitHub Pages.</figcaption>
     </figure>
     <figure>
         <a href="../../assets/00001/cover-cloudflare-pages.webp">
-            <img src="../../assets/00001/cover-cloudflare-pages.webp" width="1440" height="810" loading="lazy" alt="Una finestra del browser con una nuvola e una freccia di caricamento">
+            <img src="../../assets/00001/cover-cloudflare-pages.webp" width="1440" height="810" loading="lazy"
+              alt="Una finestra del browser con una nuvola e una freccia di caricamento">
         </a>
         <figcaption>Copertina della guida a Cloudflare Pages.</figcaption>
     </figure>
@@ -69,5 +86,6 @@ require __DIR__ . '/layout.php';</code></pre>
 
 <details>
     <summary>Come applicare la formula a una larghezza diversa</summary>
-    <p>Moltiplica la larghezza della nuova immagine per 9 e dividi il risultato per 16. Il valore ottenuto è l’altezza in pixel.</p>
+    <p>Moltiplica la larghezza della nuova immagine per 9 e dividi il risultato per 16. Il valore ottenuto è l’altezza
+      in pixel.</p>
 </details>

@@ -17,7 +17,8 @@ Usare il Prompt dei comandi di Windows e la sintassi CMD/BAT per i comandi e gli
 ## Estendere
 
 - Per una nuova pagina, aggiungere template e route a `sitePages()`, aprire la route nella regola pubblica di `.htaccess` e aggiornare il menu se serve. Conservare lo slash finale nelle route, salvo file.
-- Apache, il server PHP locale e la build ammettono file con estensioni consentite nella radice di `assets/` o dentro una sottocartella numerata. Aggiornare insieme i tre filtri per introdurre altri tipi o percorsi.
+- Apache, il server PHP locale e la build ammettono gli asset consentiti nella radice di `assets/`, nelle cartelle numerate e in `assets/icons/`. Aggiornare insieme i tre filtri per introdurre altri tipi o percorsi.
+- `public/assets/icons/` raccoglie gli SVG di Bootstrap Icons v1.13.1, `icons.css` e la licenza MIT. Aggiungere una classe `.icon-NOME` in `icons.css` con l’URL relativo del file e riusarla con `<span class="icon icon-NOME" aria-hidden="true"></span>`.
 - Tenere le modifiche a sorgenti e asset. La build rigenera `dist/` solo dopo il completamento dell'esportazione. Il file `.nojekyll` identifica la directory generata e salta Jekyll.
 
 ## Verificare

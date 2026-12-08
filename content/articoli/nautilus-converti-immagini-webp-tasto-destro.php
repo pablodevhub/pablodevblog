@@ -1,8 +1,11 @@
-<p>Una voce nel tasto destro di Files (Nautilus) che converte in WebP le immagini selezionate. Su Nautilus basta uno script nella cartella dedicata: compare nel sottomenu <strong>Script</strong> quando selezioni file o cartelle. Vale per AlmaLinux 10 (provato) e, con gli stessi passaggi, per Debian 13 e Ubuntu 26 (non provati).</p>
+<p>Una voce nel tasto destro di Files (Nautilus) che converte in WebP le immagini selezionate. Su Nautilus basta uno
+  script nella cartella dedicata: compare nel sottomenu <strong>Script</strong> quando selezioni file o cartelle. Vale
+  per AlmaLinux 10 (provato) e, con gli stessi passaggi, per Debian 13 e Ubuntu 26 (non provati).</p>
 
 <h2>Dipendenze</h2>
 
-<p>Serve <code>cwebp</code>, che accetta in ingresso JPEG, PNG e TIFF, e <code>notify-send</code> per la notifica finale.</p>
+<p>Serve <code>cwebp</code>, che accetta in ingresso JPEG, PNG e TIFF, e <code>notify-send</code> per la notifica
+  finale.</p>
 
 <table>
   <caption>Pacchetti per famiglia di distribuzioni</caption>
@@ -16,7 +19,8 @@
     </tr>
     <tr>
       <th scope="row">AlmaLinux 10</th>
-      <td><code>dnf provides cwebp</code>, poi <code>sudo dnf install</code> del pacchetto indicato (di norma <code>libwebp-tools</code>, da verificare)</td>
+      <td><code>dnf provides cwebp</code>, poi <code>sudo dnf install</code> del pacchetto indicato (di norma
+        <code>libwebp-tools</code>, da verificare)</td>
     </tr>
   </tbody>
 </table>
@@ -48,14 +52,18 @@ nautilus -q</code></pre>
 
 <h2>Uso</h2>
 
-<p>Seleziona una o più immagini, poi tasto destro → <strong>Script</strong> → <strong>Converti in WebP</strong>. Il file <code>.webp</code> viene creato accanto all'originale, che resta intatto.</p>
+<p>Seleziona una o più immagini, poi tasto destro → <strong>Script</strong> → <strong>Converti in WebP</strong>. Il file
+  <code>.webp</code> viene creato accanto all'originale, che resta intatto.</p>
 
 <h2>Note</h2>
 
 <ul>
   <li>La qualità è fissata a 80: modifica il valore di <code>-q</code> per cambiarla.</li>
   <li>Se esiste già un <code>.webp</code> con lo stesso nome, il file viene saltato e non sovrascritto.</li>
-  <li>Le variabili <code>NAUTILUS_SCRIPT_*</code> contengono i percorsi solo per le posizioni locali: sulle risorse di rete lo script non trova nulla.</li>
-  <li>Le cartelle selezionate vengono ignorate. Per convertire anche il loro contenuto, sostituisci il ciclo con un <code>find</code> sui percorsi selezionati.</li>
-  <li>Se la voce non compare, controlla che lo script sia eseguibile e riavvia Nautilus con <code>nautilus -q</code>.</li>
+  <li>Le variabili <code>NAUTILUS_SCRIPT_*</code> contengono i percorsi solo per le posizioni locali: sulle risorse di
+    rete lo script non trova nulla.</li>
+  <li>Le cartelle selezionate vengono ignorate. Per convertire anche il loro contenuto, sostituisci il ciclo con un
+    <code>find</code> sui percorsi selezionati.</li>
+  <li>Se la voce non compare, controlla che lo script sia eseguibile e riavvia Nautilus con
+    <code>nautilus -q</code>.</li>
 </ul>

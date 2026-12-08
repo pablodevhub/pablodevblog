@@ -6,6 +6,16 @@ function blogArticles(): array
 {
     // The slug sets the URL. The five-digit ID sets the article's asset directory.
     $catalog = [
+        'ambiente-lamp-docker-linux-php-mariadb-backup' => [
+            'id' => '00006',
+            'title' => 'Ambiente LAMP locale con Docker su Linux: PHP, MariaDB, phpMyAdmin e backup con script',
+            'description' => 'Guida pratica per costruire un ambiente di sviluppo LAMP con Docker su Linux: Apache e PHP con errori sempre visibili, MariaDB, phpMyAdmin, Composer, Sass, Node con nvm, log sull’host, backup e restore.',
+            'date' => '2026-12-08',
+            'featuredImage' => [
+                'file' => 'cover.webp',
+                'alt' => 'Illustrazione minimale di tre blocchi collegati tra loro: un server web, un database e una finestra del browser',
+            ],
+        ],
         'nautilus-converti-immagini-webp-tasto-destro' => [
             'id' => "00005",
             'title' => 'Convertire immagini in WebP dal tasto destro di Files (Nautilus)',

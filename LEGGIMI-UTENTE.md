@@ -31,7 +31,7 @@ Per modificare il titolo SEO o la descrizione di una pagina o di un articolo, us
 
 1. Salva il corpo come `content/articoli/nuovo-articolo.php` in UTF-8, come frammento HTML. Il sito genera il titolo `h1`, l'indice dagli `h2` (anche dagli `h3` se abilitati nel `.env`) e il pulsante di copia sui blocchi `<pre><code>`.
 2. Nel `$catalog` di `app/blog.php` aggiungi il record qui sotto. Usa come `id` il prossimo numero libero a cinque cifre, con gli zeri iniziali. Lo slug deve coincidere con il nome del file senza estensione e può usare solo lettere minuscole ASCII, numeri e trattini tra le parole. La data determina l'ordine del blog. Per un titolo o una descrizione SEO dedicati, usa lo stesso slug in `app/seo.php`.
-3. Apri [l'anteprima locale dell'articolo](http://devblog_public.local:8002/blog/nuovo-articolo/) sostituendo `nuovo-articolo` con lo slug effettivo. Controlla indice, immagini, link e copia del codice.
+3. Apri [l'anteprima locale dell'articolo](http://devblog_public.local:8002/blog/nuovo-articolo/) sostituendo `nuovo-articolo` con lo slug effettivo. Controlla indice, immagini, link e copia del codice. Se usi la modalità compatta, verifica anche la modale e la copia da entrambi i punti.
 4. Dal Prompt dei comandi, nella radice del progetto, committa i sorgenti, fai il push e poi pubblica. Il deploy parte quando la build riesce.
 
 ```php
@@ -56,6 +56,8 @@ build.bat && deploy-github.bat
 
 Per un articolo con ID `00005`, salva immagini e altri asset in `public/assets/00005/`. Nel corpo HTML usa `../../assets/00005/schema.webp` sia in `src` sia nel link `href` che apre l’immagine. Mantieni lo stesso ID quando aggiorni l'articolo. Per conservare il link a una sezione anche se cambi il testo del titolo, assegna un attributo HTML `id` esplicito al titolo.
 
+Per aggiungere un’icona a un link o pulsante con testo, usa `<span class="icon icon-download" aria-hidden="true"></span>` dentro il controllo. Gli SVG e le classi di `icons.css` sono in `public/assets/icons/`. Se il controllo ha solo un’icona, assegna al controllo un `aria-label` che descrive l’azione.
+
 Per una copertina, salva un'immagine preferibilmente 16:9 nella cartella numerata dell'articolo. Nel catalogo indica solo il nome del file:
 
 ```php
@@ -69,9 +71,7 @@ Per cambiare la foto della Home, aggiorna `public/assets/profilo.webp` e, se cam
 ### Prompt per scrivere un articolo con un LLM
 
 ```text
-Trasforma il problema tecnico risolto in questa conversazione 
-...
-in un articolo pratico in italiano. 
+Trasforma il problema tecnico risolto in questa conversazione in un articolo pratico in italiano. 
 Mantieni un approccio pratico e anonimizza eventuali credenziali, indirizzi privati e dati personali.
 
 
@@ -90,12 +90,18 @@ Restituisci due blocchi separati:
    Usa uno slug con lettere minuscole ASCII, numeri e trattini. Usa l’ID di cinque cifre fornito, per esempio 00005, al posto di ID_ARTICOLO. Se l’ID non è fornito, lascia ID_ARTICOLO nel catalogo e nei percorsi degli asset. Se la data non è fornita, lascia YYYY-MM-DD.
 2. un prompt in inglese che utilizzerò per creare la cover per l'articolo. La cover sarà in 16:9 (non specificare aspect ratio nel prompt) e scrivi il prompt in inglese. L'immagine avrà uno stile minimale e vettoriale
 3. Il corpo dell’articolo come frammento HTML. Ometti h1, indice, html, head, body, PHP eseguibile, JavaScript e CSS.
+   Tieni le righe del sorgente HTML entro 120 caratteri, rientro compreso.
+   I blocchi <pre><code> e <pre data-code-preview><code> sono esclusi da questo limite.
+   Conserva nei blocchi di codice la formattazione originale, inclusi rientri e ritorni a capo.
+   Vai a capo tra le parole del testo e, per i tag lunghi, tra un attributo e l’altro.
+   Mantieni interi gli URL e i valori degli attributi.
 
 Tag ammessi per la pubblicazione:
 - Testo e struttura: p, div, span, h2, h3, strong, em, b, i, mark, small, sub, sup, br, hr, a, blockquote.
 - Liste: ul, ol, li, dl, dt, dd.
+- Icone: usa <span class="icon icon-download" aria-hidden="true"></span> per un download e mantieni un testo visibile sul link.
 - Tabelle: table, caption, thead, tbody, tfoot, tr, th, td. Usa scope="col" o scope="row" per le intestazioni.
-- Codice: pre, code, kbd, samp. Usa <pre><code>…</code></pre> per i blocchi copiabili. Scrivi &, < e > nel codice come &amp;, &lt; e &gt;.
+- Codice: pre, code, kbd, samp. Usa <pre><code>…</code></pre> per mostrare tutto il blocco con il pulsante di copia. Per gli esempi lunghi usa <pre data-code-preview><code>…</code></pre> e inserisci comunque tutto il codice nel tag code. Oltre 8 righe il sito mostra le prime 8 e aggiunge le icone per copiare tutto e aprire il codice completo in una modale. La modale ha le icone per copiare e chiudere. In entrambe le modalità scrivi &, < e > nel codice come &amp;, &lt; e &gt;.
 - Immagini: figure, figcaption, img, a, div. Usa immagini disponibili in public/assets/ID_ARTICOLO/, con URL ../../assets/ID_ARTICOLO/nome.webp, alt e dimensioni originali. Per una singola immagine a tutta larghezza con modale, usa <figure class="article-image"><a href="../../assets/ID_ARTICOLO/nome.webp"><img src="../../assets/ID_ARTICOLO/nome.webp" width="..." height="..." alt="..."></a><figcaption>...</figcaption></figure>. Per una galleria, inserisci più figure con lo stesso schema (senza la classe article-image) dentro <div class="article-gallery" role="group" aria-label="...">. Il sito crea i controlli della modale.
 - Formule MathML: math, mrow, mi, mn, mo, mtext, mfrac, msqrt, mroot, msup, msub, msubsup, munder, mover, munderover, mtable, mtr, mtd. Per le formule in linea usa <math>. Per le formule in blocco usa <div class="math-display" tabindex="0" role="group" aria-label="Formula"><math display="block">…</math></div>.
 - Sezioni espandibili: details, summary. Esempio: <details><summary>Testo della sezione</summary><p>Contenuto.</p></details>. Aggiungi open a details solo se la sezione deve partire aperta.

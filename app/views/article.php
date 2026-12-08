@@ -1,6 +1,6 @@
 <?php $article = $page['article']; ?>
 <article class="reading-column">
-    <a class="back-link" href="<?= $link(blogPath()) ?>">← Torna al blog</a>
+    <a class="back-link" href="<?= $link(blogPath()) ?>"><span class="icon icon-arrow-left" aria-hidden="true"></span> Torna al blog</a>
     <header class="article-header">
         <h1><?= escape($page['title']) ?></h1>
         <time datetime="<?= escape($article['date']) ?>"><?= displayDate($article['date']) ?></time>

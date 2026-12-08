@@ -24,19 +24,23 @@ function writeBuildFile(string $path, string $content): void
     }
 }
 
-function copyBuildAssets(string $source, string $target, bool $includeArticleFolders = true): void
+function copyBuildAssets(string $source, string $target, ?string $folder = null): void
 {
     makeBuildDirectory($target);
+    $filePattern = $folder === 'icons'
+        ? '/^(?:icon-[a-z0-9-]+\.svg|icons\.css|bootstrap-icons-LICENSE\.txt)$/D'
+        : '/^[a-zA-Z0-9._-]+\.(?:avif|css|gif|ico|jpe?g|js|png|svg|webp|woff2|zip)$/D';
     foreach (new FilesystemIterator($source) as $asset) {
         if ($asset->isLink()) {
             continue;
         }
         $name = $asset->getFilename();
-        if ($includeArticleFolders && $asset->isDir() && preg_match('/^(?!00000$)[0-9]{5}$/D', $name)) {
-            copyBuildAssets($asset->getPathname(), $target . '/' . $name, false);
+        if ($folder === null && $asset->isDir() && ($name === 'icons' || preg_match('/^(?!00000$)[0-9]{5}$/D', $name))) {
+            copyBuildAssets($asset->getPathname(), $target . '/' . $name, $name);
         }
         if ($asset->isFile()
-            && preg_match('/^[a-zA-Z0-9._-]+\.(?:avif|css|gif|ico|jpe?g|js|png|svg|webp|woff2)$/D', $name)
+            && preg_match($filePattern, $name)
+            && ($folder !== null || !str_ends_with($name, '.zip'))
             && !copy($asset->getPathname(), $target . '/' . $name)
         ) {
             throw new RuntimeException("Could not copy {$asset->getPathname()}.");
