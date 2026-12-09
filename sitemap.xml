@@ -12,6 +12,9 @@
   <loc>https://pablodevblog.pubcloud.net/blog/</loc>
  </url>
  <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/pagina/2/</loc>
+ </url>
+ <url>
   <loc>https://pablodevblog.pubcloud.net/blog/ambiente-lamp-docker-linux-php-mariadb-backup/</loc>
   <lastmod>2026-12-08</lastmod>
  </url>
@@ -30,5 +33,61 @@
  <url>
   <loc>https://pablodevblog.pubcloud.net/blog/pubblicare-sito-github-pages/</loc>
   <lastmod>2026-12-06</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/winget-windows-11-guida-comandi-per-installare-software/</loc>
+  <lastmod>2026-07-23</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/docker-sandboxes-guida-pratica-per-eseguire-agenti-ai/</loc>
+  <lastmod>2026-07-14</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/docker-su-linux-e-primi-comandi/</loc>
+  <lastmod>2026-06-09</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/gpg-su-linux-e-windows-guida-pratica-per-cifrare-file-e-gestire-chiavi/</loc>
+  <lastmod>2026-06-08</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/condividere-cartelle-su-linux-con-samba-guida-pratica/</loc>
+  <lastmod>2026-06-07</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/compilare-un-ambiente-lamp-da-sorgente-su-linux-rhel-e-debian-ubuntu/</loc>
+  <lastmod>2026-06-06</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/agenti-ai-guida-a-opencode-pi-coding-agent-e-kilo-code-cli/</loc>
+  <lastmod>2026-06-05</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/compilare-python-da-sorgente-su-linux-guida-per-rhel-e-debian-ubuntu/</loc>
+  <lastmod>2026-06-04</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/come-migrare-un-sito-wordpress-da-hosting-online-a-locale-guida-pratica-completa/</loc>
+  <lastmod>2026-06-03</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/come-configurare-ssh-per-gestire-due-account-github-sullo-stesso-computer/</loc>
+  <lastmod>2026-06-02</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/server-lamp-su-alma-linux-rocky-linux-oracle-linux-10/</loc>
+  <lastmod>2026-06-01</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/server-lamp-su-ubuntu-26-04-e-debian-13/</loc>
+  <lastmod>2026-05-28</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/aggiungere-password-a-bitlocker/</loc>
+  <lastmod>2026-05-27</lastmod>
+ </url>
+ <url>
+  <loc>https://pablodevblog.pubcloud.net/blog/windows-subsystem-of-linux-in-windows-11/</loc>
+  <lastmod>2026-05-26</lastmod>
  </url>
 </urlset>

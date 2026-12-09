@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Come Migrare un Sito WordPress da Hosting Online a Locale: Guida Pratica Completa | Devblog</title>
+            <meta name="description" content="Guida completa per migrare un sito WordPress da hosting online a locale: backup di file e database, import in locale, modifica di wp-config.php, sostituzione URL e configurazione del virtual host Apache.">
+                    <link rel="canonical" href="https://pablodevblog.pubcloud.net/blog/come-migrare-un-sito-wordpress-da-hosting-online-a-locale-guida-pratica-completa/">
+                <meta property="og:type" content="article">
+            <meta property="og:locale" content="it_IT">
+            <meta property="og:site_name" content="Devblog">
+            <meta property="og:title" content="Come Migrare un Sito WordPress da Hosting Online a Locale: Guida Pratica Completa | Devblog">
+            <meta property="og:description" content="Guida completa per migrare un sito WordPress da hosting online a locale: backup di file e database, import in locale, modifica di wp-config.php, sostituzione URL e configurazione del virtual host Apache.">
+            <meta property="og:url" content="https://pablodevblog.pubcloud.net/blog/come-migrare-un-sito-wordpress-da-hosting-online-a-locale-guida-pratica-completa/">
+            <meta property="og:image" content="https://pablodevblog.pubcloud.net/assets/00012/fimage.webp">
+            <meta property="article:published_time" content="2026-06-03T00:00:00+02:00">
+        <link rel="stylesheet" href="../../assets/icons/icons.css?v=1796729121">
+    <link rel="stylesheet" href="../../assets/site.css?v=1796746868">
+            <script src="../../assets/copy-code.js" defer></script>
+            </head>
+<body>
+    <a class="skip-link" href="#main-content">Vai al contenuto</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><span class="icon icon-code-slash" aria-hidden="true"></span></span> Devblog</a>
+            <nav aria-label="Menu principale">
+                <a href="../../">Home</a>
+                <a href="../../blog/">Blog</a>
+                <a href="../../progetti/">Progetti</a>
+                                    <a href="https://drive.google.com/drive/folders/1nyddI41Nt9bg8wT5mtQdCQHNusgdbbJ1?usp=drive_link" target="_blank" rel="noopener noreferrer">Risorse Youtube</a>
+                            </nav>
+        </div>
+    </header>
+    <main id="main-content" class="shell main-content">
+        <article class="reading-column">
+    <a class="back-link" href="../../blog/"><span class="icon icon-arrow-left" aria-hidden="true"></span> Torna al blog</a>
+    <header class="article-header">
+        <h1>Come Migrare un Sito WordPress da Hosting Online a Locale: Guida Pratica Completa</h1>
+        <time datetime="2026-06-03">03/06/2026</time>
+    </header>
+    <img class="featured-image"
+    src="../../assets/00012/fimage.webp"
+    alt="">
+            <nav class="table-of-contents" aria-labelledby="article-toc">
+            <p id="article-toc">In questo articolo</p>
+            <ul>
+                                    <li>
+                        <a href="#prerequisiti">Prerequisiti</a>
+                    </li>
+                                    <li>
+                        <a href="#backup-dal-server-remoto">Backup dal server remoto</a>
+                    </li>
+                                    <li class="toc-subheading">
+                        <a href="#file-wordpress">File WordPress</a>
+                    </li>
+                                    <li class="toc-subheading">
+                        <a href="#database">Database</a>
+                    </li>
+                                    <li>
+                        <a href="#copia-i-file-in-locale">Copia i file in locale</a>
+                    </li>
+                                    <li>
+                        <a href="#crea-il-database-locale">Crea il database locale</a>
+                    </li>
+                                    <li>
+                        <a href="#importa-il-database">Importa il database</a>
+                    </li>
+                                    <li>
+                        <a href="#modifica-wp-config-php">Modifica wp-config.php</a>
+                    </li>
+                                    <li>
+                        <a href="#sostituisci-gli-url-nel-database">Sostituisci gli URL nel database</a>
+                    </li>
+                                    <li>
+                        <a href="#configura-il-virtual-host-apache">Configura il Virtual Host Apache</a>
+                    </li>
+                                    <li>
+                        <a href="#punta-il-dominio-alla-macchina-locale">Punta il dominio alla macchina locale</a>
+                    </li>
+                                    <li>
+                        <a href="#verifica-finale">Verifica finale</a>
+                    </li>
+                                    <li>
+                        <a href="#reset-password-admin-se-necessario">Reset password admin (se necessario)</a>
+                    </li>
+                                    <li>
+                        <a href="#riepilogo-dei-passaggi">Riepilogo dei passaggi</a>
+                    </li>
+                            </ul>
+        </nav>
+            <div class="article-body">
+        
+<h2 id="prerequisiti">Prerequisiti</h2>
+
+<p>Installa in locale uno stack <strong>Apache + PHP + MariaDB</strong>. Le opzioni più comuni su Windows:</p>
+
+<ul>
+    <li><a href="https://www.apachefriends.org/">XAMPP</a> → cartella web: C:\xampp\htdocs\</li>
+    <li><a href="https://www.wampserver.com/">WampServer</a> → cartella web: C:\wamp64\www\</li>
+    <li><a href="https://zampgui.pubcloud.net/">Zampgui</a></li>
+    <li><a href="https://zamplite.pubcloud.net/">ZampLite</a></li>
+</ul>
+
+<h2 id="backup-dal-server-remoto">Backup dal server remoto</h2>
+
+<h3 id="file-wordpress">File WordPress</h3>
+
+<p>Comprimi l'intera cartella WordPress dal pannello hosting o via SSH:</p>
+
+<pre><code>tar -czf wordpress_backup.tar.gz /var/www/html/miosito/</code></pre>
+
+<p>Scarica l'archivio in locale via FTP o dal file manager del pannello.</p>
+
+<h3 id="database">Database</h3>
+
+<p>Da phpMyAdmin remoto:</p>
+
+<ol>
+    <li>Seleziona il database WordPress</li>
+    <li>Esporta → Metodo: Personalizzato</li>
+    <li>Formato: SQL</li>
+    <li>Spunta Aggiungi istruzione DROP TABLE</li>
+    <li>Clicca Esegui</li>
+</ol>
+
+<p>Salva il file <code>.sql</code> in locale.</p>
+
+<h2 id="copia-i-file-in-locale">Copia i file in locale</h2>
+
+<p>Estrai l'archivio e copia la cartella nella directory web locale:</p>
+
+<pre><code>C:\xampp\htdocs\miosito\</code></pre>
+
+<h2 id="crea-il-database-locale">Crea il database locale</h2>
+
+<p>Apri <code>http://localhost/phpmyadmin</code> e lancia questa query:</p>
+
+<pre><code>CREATE DATABASE miosito_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</code></pre>
+
+<h2 id="importa-il-database">Importa il database</h2>
+
+<ol>
+    <li>Seleziona <code>miosito_db</code> in phpMyAdmin</li>
+    <li>Scheda Importa</li>
+    <li>Scegli il file <strong>.sql</strong> esportato</li>
+    <li>Clicca Esegui</li>
+</ol>
+
+<p>Non modificare il file <code>.sql</code> con find and replace prima dell'import. 
+Gli URL vanno sostituiti dopo con uno strumento apposito (vedi punto 6).</p>
+
+<h2 id="modifica-wp-config-php">Modifica wp-config.php</h2>
+
+<p>Apri <code>C:\xampp\htdocs\miosito\wp-config.php</code> e aggiorna:</p>
+
+<pre><code>define( 'DB_NAME',     'miosito_db' );
+define( 'DB_USER',     'root' );
+define( 'DB_PASSWORD', '' );
+define( 'DB_HOST',     'localhost' );
+
+// Forza URL locale
+define( 'WP_HOME',    'http://miosito.local' );
+define( 'WP_SITEURL', 'http://miosito.local' );</code></pre>
+
+<h2 id="sostituisci-gli-url-nel-database">Sostituisci gli URL nel database</h2>
+
+<p>WordPress salva molti dati in formato serializzato PHP - un semplice 
+    find &amp; replace corrompe questi dati perché il contatore di lunghezza 
+    della stringa non viene aggiornato.</p>
+
+<p>Usa <strong>Search Replace DB</strong>:</p>
+
+<ol>
+<li>Scarica lo script da <a href="https://github.com/interconnectit/Search-Replace-DB">github.com/interconnectit/Search-Replace-DB</a></li>
+<li>Copia la cartella in <code>C:\xampp\htdocs\miosito\</code></li>
+<li>Apri nel browser: <code>http://miosito.local/Search-Replace-DB-master/</code></li>
+<li>Compila i campi:
+<ul>
+<li>Search for: <code>https://www.miosito.com</code></li>
+<li>Replace with: <code>http://miosito.local</code></li>
+</ul>
+</li>
+<li>Clicca <strong>Dry Run</strong> per anteprima, poi <strong>Live Run</strong></li>
+<li><strong>Elimina la cartella</strong> di Search Replace DB dal server al termine</li>
+</ol>
+
+<p>In alternativa, se hai WP-CLI installato:</p>
+
+<pre><code>wp search-replace 'https://www.miosito.com' 'http://miosito.local' --all-tables</code></pre>
+
+<h2 id="configura-il-virtual-host-apache">Configura il Virtual Host Apache</h2>
+
+<p>Apri <code>C:\xampp\apache\conf\extra\httpd-vhosts.conf</code> e aggiungi:</p>
+
+<pre><code>&lt;VirtualHost *:80&gt;
+    ServerName miosito.local
+    ServerAlias www.miosito.local
+    DocumentRoot "C:/xampp/htdocs/miosito"
+    &lt;Directory "C:/xampp/htdocs/miosito"&gt;
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;</code></pre>
+
+<p>Riavvia Apache dal pannello XAMPP.</p>
+
+<h2 id="punta-il-dominio-alla-macchina-locale">Punta il dominio alla macchina locale</h2>
+
+<p>Apri il file <code>C:\Windows\System32\drivers\etc\hosts</code> come Amministratore e aggiungi:</p>
+
+<pre><code>127.0.0.1   miosito.local
+127.0.0.1   www.miosito.local</code></pre>
+
+<p>Se vuoi evitare la modifica del file hosts e far risolvere il dominio solo da un browser specifico, usa il flag di
+avvio:</p>
+
+<pre><code>chrome.exe --host-resolver-rules="MAP miosito.local 127.0.0.1"</code></pre>
+
+<h2 id="verifica-finale">Verifica finale</h2>
+
+<p>Apri <code>http://miosito.local</code> nel browser. Se il sito non carica:</p>
+
+<p>Schermata bianca o errore 500 → controlla <code>wp-config.php</code>, credenziali DB e log Apache:</p>
+
+<pre><code>C:\xampp\apache\logs\error.log</code></pre>
+
+<p>Immagini o link rotti → la sostituzione URL non è completa, ripeti il punto 6.</p>
+
+<p>Errore "Too many redirects" → aggiungi in <code>wp-config.php</code>:</p>
+
+<pre><code>define('FORCE_SSL_ADMIN', false);
+$_SERVER['HTTPS'] = 'off';</code></pre>
+
+<p>Loop di login → svuota i cookie del browser o aggiungi in <code>wp-config.php</code>:</p>
+
+<pre><code>define('COOKIE_DOMAIN', 'miosito.local');</code></pre>
+
+<h2 id="reset-password-admin-se-necessario">Reset password admin (se necessario)</h2>
+
+<p>Da phpMyAdmin, scheda SQL:</p>
+
+<pre><code>UPDATE wp_users
+SET user_pass = MD5('nuova_password')
+WHERE ID = 1;
+
+-- Invalida le sessioni attive
+UPDATE wp_usermeta
+SET meta_value = ''
+WHERE user_id = 1 AND meta_key = 'session_tokens';</code></pre>
+
+<p>WordPress riconoscerà l'hash MD5 e lo aggiornerà al formato sicuro al primo login.</p>
+
+<h2 id="riepilogo-dei-passaggi">Riepilogo dei passaggi</h2>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Tabella"><table class="table" style="border-collapse:collapse;border:solid 1px #white;">
+<tbody><tr>
+<td>#</td>
+<td>Operazione</td>
+<td>Strumento</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Backup file e DB remoto</td>
+<td>FTP / phpMyAdmin</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Copia file in locale</td>
+<td>Explorer / terminale</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Crea DB locale</td>
+<td>phpMyAdmin</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Importa .sql</td>
+<td>phpMyAdmin</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Aggiorna wp-config.php</td>
+<td>Editor di testo</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sostituisci URL</td>
+<td>Search Replace DB / WP-CLI</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Configura Virtual Host</td>
+<td>httpd-vhosts.conf</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Modifica file hosts</td>
+<td>Notepad come Admin</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Test e debug</td>
+<td>Browser / log Apache</td>
+</tr>
+</tbody></table></div>
+    </div>
+    </article>
+    </main>
+    <footer class="site-footer">
+        <div class="shell footer-inner">&copy; 2026 Pablo Degradi. Tutti i diritti riservati.</div>
+    </footer>
+</body>
+</html>
