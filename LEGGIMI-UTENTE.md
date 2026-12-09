@@ -60,6 +60,8 @@ Per un articolo con ID `00005`, salva immagini e altri asset in `public/assets/0
 
 Per tenere un articolo solo nell’anteprima locale, aggiungi `'public_visible' => false` al suo record in `app/blog.php`. La build esclude la pagina, la sua voce nel blog e nella sitemap e la sua cartella numerata degli asset. Gli articoli senza questa chiave sono pubblici.
 
+Per attivare l’indice laterale su desktop, aggiungi `'sticky_toc' => true` al record dell’articolo. L’indice appare a lato quando l’indice iniziale esce dalla vista. Evidenzia la sezione corrente e mostra gli H3 della sezione in lettura. L’impostazione `BLOG_TOC_INCLUDE_H3` continua a regolare l’indice a inizio articolo.
+
 Per aggiungere un’icona a un link o pulsante con testo, usa `<span class="icon icon-download" aria-hidden="true"></span>` dentro il controllo. Gli SVG e le classi di `icons.css` sono in `public/assets/icons/`. Se il controllo ha solo un’icona, assegna al controllo un `aria-label` che descrive l’azione.
 
 Per una copertina, salva un'immagine preferibilmente 16:9 nella cartella numerata dell'articolo. Nel catalogo indica solo il nome del file:
@@ -75,9 +77,9 @@ Per cambiare la foto della Home, aggiorna `public/assets/profilo.webp` e, se cam
 ### Prompt per scrivere un articolo con un LLM
 
 ```text
-Trasforma il problema tecnico risolto in questa conversazione in un articolo pratico in italiano. 
+Scrivi ora un articolo pratico in italiano che spiega appunto ......
 Mantieni un approccio pratico e anonimizza eventuali credenziali, indirizzi privati e dati personali.
-
+Scrivi il codice dei files per intero e non solo a blocchi, usando il controllo code opportuno
 
 Restituisci due blocchi separati:
 1. Una voce per il catalogo PHP nel formato:

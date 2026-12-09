@@ -55,7 +55,8 @@ function renderPage(string $path, array $page, array $config): string
     $base = $page['view'] === 'not-found' ? '/' : str_repeat('../', $depth);
     $link = static fn(string $target): string => escape(($base . ltrim($target, '/')) ?: './');
     $seo = pageSeo($path, $page, $config);
-    $markup = $page['view'] === 'article' ? articleMarkup($page['article']['file'], $config) : null;
+    $markup = $page['view'] === 'article' ? articleMarkup($page['article']['file']) : null;
+    $hasStickyToc = ($page['article']['sticky_toc'] ?? false) && $markup['outline'] !== [];
     $year = (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Y');
 
     ob_start();

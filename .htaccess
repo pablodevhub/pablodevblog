@@ -2,7 +2,7 @@ RewriteEngine On
 
 # Allow the public routes only. The existing WAMP document root is this directory.
 RewriteRule ^assets/((?:(?!00000/)[0-9]{5}/)?[a-zA-Z0-9._-]+\.(?:avif|css|gif|ico|jpe?g|js|png|svg|webp|woff2))$ public/assets/$1 [END]
-RewriteRule ^assets/((?!00000/)[0-9]{5}/[a-zA-Z0-9._-]+\.zip)$ public/assets/$1 [END]
+RewriteRule ^assets/((?!00000/)[0-9]{5}/[a-zA-Z0-9._-]+\.(?:txt|zip))$ public/assets/$1 [END]
 RewriteRule ^assets/(icons/(?:icon-[a-z0-9-]+\.svg|icons\.css|bootstrap-icons-LICENSE\.txt))$ public/assets/$1 [END]
 RewriteRule ^(?:|index\.php|progetti/?|blog(?:/[a-z0-9/-]*)?)$ public/index.php [END]
 RewriteRule ^ - [F]

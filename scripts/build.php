@@ -29,7 +29,7 @@ function copyBuildAssets(string $source, string $target, ?string $folder = null,
     makeBuildDirectory($target);
     $filePattern = $folder === 'icons'
         ? '/^(?:icon-[a-z0-9-]+\.svg|icons\.css|bootstrap-icons-LICENSE\.txt)$/D'
-        : '/^[a-zA-Z0-9._-]+\.(?:avif|css|gif|ico|jpe?g|js|png|svg|webp|woff2|zip)$/D';
+        : '/^[a-zA-Z0-9._-]+\.(?:avif|css|gif|ico|jpe?g|js|png|svg|txt|webp|woff2|zip)$/D';
     foreach (new FilesystemIterator($source) as $asset) {
         if ($asset->isLink()) {
             continue;
@@ -43,7 +43,7 @@ function copyBuildAssets(string $source, string $target, ?string $folder = null,
         }
         if ($asset->isFile()
             && preg_match($filePattern, $name)
-            && ($folder !== null || !str_ends_with($name, '.zip'))
+            && ($folder !== null || !preg_match('/\.(?:txt|zip)$/D', $name))
             && !copy($asset->getPathname(), $target . '/' . $name)
         ) {
             throw new RuntimeException("Could not copy {$asset->getPathname()}.");

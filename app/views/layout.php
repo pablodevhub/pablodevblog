@@ -22,6 +22,9 @@
     <?php if ($page['view'] === 'article'): ?>
         <script src="<?= $link('assets/copy-code.js') ?>" defer></script>
     <?php endif; ?>
+    <?php if ($hasStickyToc): ?>
+        <script src="<?= $link('assets/article-toc.js') ?>" defer></script>
+    <?php endif; ?>
     <?php if ($markup['hasImageViewer'] ?? false): ?>
         <script src="<?= $link('assets/article-images.js') ?>" defer></script>
     <?php endif; ?>
