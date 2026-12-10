@@ -22,7 +22,7 @@
 <pre data-code-preview><code>Lamp/
 ├── .env
 ├── docker-compose.yml
-├── lamp_lib.sh
+├── lib.sh
 ├── lamp_gestione.sh
 ├── backup_full.sh
 ├── restore_full.sh
@@ -87,6 +87,10 @@ DB_PASSWORD=CAMBIA_QUESTA_PASSWORD
 # PATH_BACKUP: percorso ASSOLUTO della cartella dei backup; se non esiste viene creata.
 # Se vuoto: $HOME/_backup/lamp
 PATH_BACKUP=
+# DB_PATH_BACKUP: percorso ASSOLUTO della cartella dei backup di tutti i database (lamp_gestione.sh,
+# opzione 8); se non esiste viene creata. Ogni backup crea al suo interno una cartella con data e ora.
+# Se vuoto: &lt;PATH_BACKUP&gt;/dbs
+DB_PATH_BACKUP=
 # Formato degli archivi: zip | bz2 | 7z
 BACKUP_FORMAT=bz2
 
@@ -523,15 +527,17 @@ docker compose ps</code></pre>
 </p>
 <pre><code>sed -i 's/&lt;VirtualHost \*:80&gt;/&lt;VirtualHost *:${APACHE_PORT}&gt;/' apache/vhosts/*.conf</code></pre>
 
-<h2>lamp_lib.sh: funzioni condivise</h2>
+<h2>lib.sh: funzioni condivise</h2>
 <p>
-  Nei miei script la gestione degli alias è automatica. La libreria <code>lamp_lib.sh</code> viene caricata con
+  Nei miei script la gestione degli alias è automatica. La libreria <code>lib.sh</code> viene caricata con
   <code>source</code> dagli script di gestione e di backup, che prima definiscono la variabile
   <code>LAMP_DIR</code> (la cartella dell’ambiente). Contiene:
 </p>
 <ul>
   <li>la lettura dei valori dal <code>.env</code> senza eseguirlo (<code>env_get</code>);</li>
   <li>le funzioni per creare ed estrarre archivi in formato zip, tar.bz2 o 7z, secondo <code>BACKUP_FORMAT</code>;</li>
+  <li>i percorsi delle cartelle dei backup, letti da <code>PATH_BACKUP</code>, <code>WP_PATH_BACKUP</code> e
+    <code>DB_PATH_BACKUP</code>;</li>
   <li>i comandi per interrogare MariaDB nel container;</li>
   <li>
     <code>apache_sync_aliases</code>, che legge il <code>ServerName</code> di ogni virtual host, rigenera il file
@@ -541,7 +547,7 @@ docker compose ps</code></pre>
 </ul>
 <pre data-code-preview><code>#!/bin/bash
 #
-# lamp_lib.sh - funzioni condivise da lamp_gestione.sh, backup_full.sh e restore_full.sh
+# lib.sh - funzioni condivise da lamp_gestione.sh, backup_full.sh e restore_full.sh
 #
 # Non si lancia direttamente: gli script la caricano con "source".
 # Prima di caricarla va definita la variabile LAMP_DIR (la cartella dell'ambiente).
@@ -604,6 +610,13 @@ resolve_dir() {
 
 lamp_backup_dir() {
     resolve_dir PATH_BACKUP "$(env_get PATH_BACKUP "$HOME/_backup/lamp")"
+}
+
+# Cartella dei backup di tutti i database: DB_PATH_BACKUP nel .env, altrimenti &lt;PATH_BACKUP&gt;/dbs
+lamp_db_backup_dir() {
+    local base
+    base="$(lamp_backup_dir)" || return 1
+    resolve_dir DB_PATH_BACKUP "$(env_get DB_PATH_BACKUP "$base/dbs")"
 }
 
 lamp_wp_backup_dir() {
