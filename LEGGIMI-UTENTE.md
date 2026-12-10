@@ -15,7 +15,7 @@ build.bat
 
 ## Home e progetti
 
-Nel `.env` usa `SITE_AUTHOR` per il nome, `HOME_INTRO` per la descrizione e `HOME_SERVICES` per i servizi. Separa i servizi con `|`. `CONTACT_EMAIL` imposta il pulsante email. Usa `LINKEDIN_URL`, `YOUTUBE_URL` e `YOUTUBE_RESOURCES_URL` per inserire i link esterni. Lascia una destinazione vuota per mostrare la relativa voce inattiva. Per cambiare il colore primario del sito modifica `--accent` in `public/assets/site.css`.
+Nel `.env` usa `SITE_NAME` per il nome pubblico del sito, `HOME_INTRO` per la descrizione e `HOME_SERVICES` per i servizi. Separa i servizi con `|`. `CONTACT_EMAIL` imposta il pulsante email. Usa `LINKEDIN_URL`, `YOUTUBE_URL` e `YOUTUBE_RESOURCES_URL` per inserire i link esterni. Lascia una destinazione vuota per mostrare la relativa voce inattiva. Per cambiare il colore primario del sito modifica `--accent` in `public/assets/site.css`.
 
 Le card della pagina Progetti si modificano in `app/projects.php`. Salva le immagini delle card in `public/assets/`.
 

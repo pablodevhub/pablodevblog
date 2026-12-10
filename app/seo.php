@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 function pageSeo(string $path, array $page, array $config): array
 {
-    $author = $config['author'];
+    $siteName = $config['name'];
     // Edit search titles and descriptions here. The catalog supplies defaults for new articles.
     $pages = [
         'home' => [
-            'title' => "$author | Sviluppo web e integrazione AI a Milano",
-            'description' => "$author, sviluppatore freelance a Milano. Siti vetrina, web app su misura, integrazione e formazione AI per imprenditori e professionisti.",
+            'title' => "$siteName | Sviluppo web e integrazione AI a Milano",
+            'description' => 'Sviluppo web freelance a Milano. Siti vetrina, web app su misura, integrazione e formazione AI per imprenditori e professionisti.',
         ],
         'blog' => [
-            'title' => "Blog di programmazione | $author",
-            'description' => "Guide pratiche di $author su PHP, sviluppo web e pubblicazione di siti statici su GitHub Pages e Cloudflare Pages.",
+            'title' => "Blog di programmazione | $siteName",
+            'description' => 'Guide pratiche su PHP, sviluppo web e pubblicazione di siti statici su GitHub Pages e Cloudflare Pages.',
         ],
         'projects' => [
-            'title' => "Progetti di sviluppo software | $author",
+            'title' => "Progetti di sviluppo software | $siteName",
             'description' => 'ZampGUI, PixoGUI e Dev Utilities. Tre progetti per sviluppare in locale, convertire immagini e usare strumenti web nel browser.',
         ],
     ];
@@ -46,7 +46,7 @@ function pageSeo(string $path, array $page, array $config): array
     if ($page['view'] === 'blog' && $page['number'] > 1) {
         $number = $page['number'];
         $details['title'] .= " · Pagina $number";
-        $details['description'] = "Pagina $number del blog di programmazione di $author. " . $details['description'];
+        $details['description'] = "Pagina $number del blog di programmazione. " . $details['description'];
     }
 
     $openGraph = [];

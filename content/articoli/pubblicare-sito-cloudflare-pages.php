@@ -21,8 +21,8 @@ npx.cmd --yes wrangler pages project create nome-progetto --production-branch ma
   deploy sia di produzione, poi apri l’indirizzo principale <code>nome-progetto.pages.dev</code>. Verifica la home, una
   pagina interna e i suoi asset.</p>
 <figure>
-    <a href="../../assets/00003/cloudflare-pages-produzione.webp"><img
-      src="../../assets/00003/cloudflare-pages-produzione.webp" width="1115" height="194" loading="lazy"
+    <a href="../../assets/00017/cloudflare-pages-produzione.webp"><img
+      src="../../assets/00017/cloudflare-pages-produzione.webp" width="1115" height="194" loading="lazy"
       alt="La dashboard mostra un deploy Production riuscito dal branch main."></a>
     <figcaption>Il deploy di produzione dopo la pubblicazione con Wrangler.</figcaption>
 </figure>
@@ -41,8 +41,8 @@ npx.cmd --yes wrangler pages project create nome-progetto --production-branch ma
       controllare che il sito risponda.</li>
 </ol>
 <figure>
-    <a href="../../assets/00003/cloudflare-pages-dominio.webp"><img
-      src="../../assets/00003/cloudflare-pages-dominio.webp" width="1060" height="217" loading="lazy"
+    <a href="../../assets/00017/cloudflare-pages-dominio.webp"><img
+      src="../../assets/00017/cloudflare-pages-dominio.webp" width="1060" height="217" loading="lazy"
       alt="Nella scheda Custom domains è disponibile il pulsante Set up a custom domain."></a>
     <figcaption>Il pulsante da cui avviare la configurazione del sottodominio.</figcaption>
 </figure>

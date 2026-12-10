@@ -53,8 +53,7 @@ function siteConfig(): array
     }
 
     return [
-        'name' => trim($env['SITE_NAME'] ?? '') ?: 'Devblog',
-        'author' => trim($env['SITE_AUTHOR'] ?? '') ?: 'Pablo Degradi',
+        'name' => trim($env['SITE_NAME'] ?? '') ?: 'Pablo Servizi Web',
         'url' => $url,
         'email' => $email,
         'externalLinks' => $externalLinks,

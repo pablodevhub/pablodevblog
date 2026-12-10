@@ -14,13 +14,13 @@
 <p>settare le seguenti opzioni come da immagini</p>
 
 <figure class="article-image">
-    <a href="../../assets/00008/devblog_Kh61AHv1J1.webp">
-        <img src="../../assets/00008/devblog_Kh61AHv1J1.webp" width="1024" height="549" loading="lazy" alt="">
+    <a href="../../assets/00002/devblog_Kh61AHv1J1.webp">
+        <img src="../../assets/00002/devblog_Kh61AHv1J1.webp" width="1024" height="549" loading="lazy" alt="">
     </a>
 </figure> 
 <figure class="article-image">
-    <a href="../../assets/00008/devblog_1ndRcwkHpT.webp">
-        <img src="../../assets/00008/devblog_1ndRcwkHpT.webp" width="686" height="636" loading="lazy" alt="">
+    <a href="../../assets/00002/devblog_1ndRcwkHpT.webp">
+        <img src="../../assets/00002/devblog_1ndRcwkHpT.webp" width="686" height="636" loading="lazy" alt="">
     </a>
 </figure> 
 
@@ -28,8 +28,8 @@
     letters and other characters, you must activate the option “Allow enhanced PINs for startup”.</p>
 
 <figure class="article-image">
-    <a href="../../assets/00008/devblog_pRMIj4fdKB.webp">
-        <img src="../../assets/00008/devblog_pRMIj4fdKB.webp" width="715" height="495" loading="lazy" alt="">
+    <a href="../../assets/00002/devblog_pRMIj4fdKB.webp">
+        <img src="../../assets/00002/devblog_pRMIj4fdKB.webp" width="715" height="495" loading="lazy" alt="">
     </a>
 </figure> 
 

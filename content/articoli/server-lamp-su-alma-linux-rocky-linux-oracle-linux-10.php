@@ -23,24 +23,24 @@ Fedora. Ultima revisione: 18 ottobre 2026.</p>
 <p>Clicca sul pulsante <strong>Change Settings</strong></p>
 
 <figure class="article-image">
-    <a href="../../assets/00010/01.webp">
-        <img src="../../assets/00010/01.webp" width="616" height="563" loading="lazy" alt="">
+    <a href="../../assets/00004/01.webp">
+        <img src="../../assets/00004/01.webp" width="616" height="563" loading="lazy" alt="">
     </a>
 </figure>
 
 <p>Clicca sulla riga <strong>VMnet8</strong> e poi su <strong>NAT settings</strong></p>
 
 <figure class="article-image">
-    <a href="../../assets/00010/02.jpg">
-        <img src="../../assets/00010/02.jpg" width="809" height="688" loading="lazy" alt="">
+    <a href="../../assets/00004/02.jpg">
+        <img src="../../assets/00004/02.jpg" width="809" height="688" loading="lazy" alt="">
     </a>
 </figure>
 
 <p>Cliccare sul tasto <strong>Add</strong> e impostare la regole seguendo come da immagine, modificando dove serve</p>
 
 <figure class="article-image">
-    <a href="../../assets/00010/03.jpg">
-        <img src="../../assets/00010/03.jpg" width="386" height="245" loading="lazy" alt="">
+    <a href="../../assets/00004/03.jpg">
+        <img src="../../assets/00004/03.jpg" width="386" height="245" loading="lazy" alt="">
     </a>
 </figure>
 
@@ -303,30 +303,30 @@ dipendono da forma, CPU, rete e, per A1, memoria; consulta le condizioni Oracle 
     clicca sul link che porta alla tua subnet</p>
 
 <figure class="article-image">
-    <a href="../../assets/00010/04.webp">
-        <img src="../../assets/00010/04.webp" width="1406" height="415" loading="lazy" alt="">
+    <a href="../../assets/00004/04.webp">
+        <img src="../../assets/00004/04.webp" width="1406" height="415" loading="lazy" alt="">
     </a>
 </figure>
 
 <p>Vai nel tab "Security" e infine clicca sulla riga relativa alla security list</p>
 
 <figure class="article-image">
-    <a href="../../assets/00010/05.webp">
-        <img src="../../assets/00010/05.webp" width="1417" height="534" loading="lazy" alt="">
+    <a href="../../assets/00004/05.webp">
+        <img src="../../assets/00004/05.webp" width="1417" height="534" loading="lazy" alt="">
     </a>
 </figure>
 
 <p>Naviga nel tab "Security rules" e infine aggiungi le regole per le porte 80 e 443 se non esistono</p>
 
 <figure class="article-image">
-    <a href="../../assets/00010/06.webp">
-        <img src="../../assets/00010/06.webp" width="1403" height="682" loading="lazy" alt="">
+    <a href="../../assets/00004/06.webp">
+        <img src="../../assets/00004/06.webp" width="1403" height="682" loading="lazy" alt="">
     </a>
 </figure>
 
 <figure class="article-image">
-    <a href="../../assets/00010/07.webp">
-        <img src="../../assets/00010/07.webp" width="1305" height="422" loading="lazy" alt="">
+    <a href="../../assets/00004/07.webp">
+        <img src="../../assets/00004/07.webp" width="1305" height="422" loading="lazy" alt="">
     </a>
 </figure>
 
@@ -585,8 +585,8 @@ ssh -T git@bitbucket.org</code></pre>
 <p>Come prima cosa impostare la cartella da condividere con VMware</p>
 
 <figure class="article-image">
-    <a href="../../assets/00010/08.webp">
-        <img src="../../assets/00010/08.webp" width="769" height="446" loading="lazy" alt="">
+    <a href="../../assets/00004/08.webp">
+        <img src="../../assets/00004/08.webp" width="769" height="446" loading="lazy" alt="">
     </a>
 </figure>
 
@@ -1192,7 +1192,7 @@ sudo systemctl status httpd</code></pre>
 
 <pre><code>sudo nano /usr/local/bin/wp-manager.sh</code></pre>
 
-<p>Scarica lo script <a href="../../assets/00010/wp-manager.sh.txt">qui</a>. Per rendere eseguibile lo script</p>
+<p>Scarica lo script <a href="../../assets/00004/wp-manager.sh.txt">qui</a>. Per rendere eseguibile lo script</p>
 
 <pre><code>sudo chmod +x /usr/local/bin/wp-manager.sh</code></pre>
 

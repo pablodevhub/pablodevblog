@@ -27,7 +27,7 @@ npx.cmd --yes gh-pages -d dist --dotfiles -b gh-pages</code></pre>
       <strong>Save</strong>. Se questi valori sono già selezionati, puoi passare alla verifica del deploy.</li>
 </ol>
 <figure>
-    <a href="../../assets/00002/github-pages-branch.webp"><img src="../../assets/00002/github-pages-branch.webp"
+    <a href="../../assets/00016/github-pages-branch.webp"><img src="../../assets/00016/github-pages-branch.webp"
       width="930" height="223" loading="lazy"
       alt="GitHub Pages con sorgente Deploy from a branch, branch gh-pages e cartella root."></a>
     <figcaption>La configurazione del branch in Settings → Pages.</figcaption>
@@ -39,7 +39,7 @@ npx.cmd --yes gh-pages -d dist --dotfiles -b gh-pages</code></pre>
   Pages</strong>. L’URL di un sito di progetto è del tipo <code>https://nomeutente.github.io/nome-repo/</code>.
   Controlla la home e almeno una pagina interna con i suoi asset.</p>
 <figure>
-    <a href="../../assets/00002/github-pages-deploy.webp"><img src="../../assets/00002/github-pages-deploy.webp"
+    <a href="../../assets/00016/github-pages-deploy.webp"><img src="../../assets/00016/github-pages-deploy.webp"
       width="610" height="302" loading="lazy"
       alt="In GitHub Actions i job build, report-build-status e deploy sono completati."></a>
     <figcaption>Il job deploy completato. L’indirizzo del sito di prova è oscurato.</figcaption>
@@ -51,7 +51,7 @@ npx.cmd --yes gh-pages -d dist --dotfiles -b gh-pages</code></pre>
   <code>nomeutente.github.io</code>. Usa il nome del proprietario del repository. La destinazione è solo il nome host,
   senza protocollo o percorso del repository.</p>
 <figure>
-    <a href="../../assets/00002/github-pages-dominio.webp"><img src="../../assets/00002/github-pages-dominio.webp"
+    <a href="../../assets/00016/github-pages-dominio.webp"><img src="../../assets/00016/github-pages-dominio.webp"
       width="930" height="156" loading="lazy"
       alt="In GitHub Pages si vedono il campo Custom domain e l’opzione Enforce HTTPS."></a>
     <figcaption>Il campo del sottodominio e l’opzione HTTPS.</figcaption>

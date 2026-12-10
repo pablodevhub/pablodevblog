@@ -951,7 +951,7 @@ vhosts_normalize_port() {
 
 <h2>Allegati</h2>
 <p>
-  <a class="button" href="../../assets/00006/Lamp.zip" download>
+  <a class="button" href="../../assets/00020/Lamp.zip" download>
     <span class="icon icon-download" aria-hidden="true"></span>
     Scarica Lamp.zip
   </a>

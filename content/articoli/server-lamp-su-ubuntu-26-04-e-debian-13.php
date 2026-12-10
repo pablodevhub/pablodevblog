@@ -22,24 +22,24 @@ oceans, oppure aruba cloud) oppure che giri come macchina virtuale (VMware).</p>
 <p>Clicca sul pulsante <strong>Change Settings</strong></p>
 
 <figure class="article-image">
-    <a href="../../assets/00009/01.webp">
-        <img src="../../assets/00009/01.webp" width="616" height="563" loading="lazy" alt="">
+    <a href="../../assets/00003/01.webp">
+        <img src="../../assets/00003/01.webp" width="616" height="563" loading="lazy" alt="">
     </a>
 </figure>
 
 <p>Clicca sulla riga <strong>VMnet8</strong> e poi su <strong>NAT settings</strong></p>
 
 <figure class="article-image">
-    <a href="../../assets/00009/02.jpg">
-        <img src="../../assets/00009/02.jpg" width="809" height="688" loading="lazy" alt="">
+    <a href="../../assets/00003/02.jpg">
+        <img src="../../assets/00003/02.jpg" width="809" height="688" loading="lazy" alt="">
     </a>
 </figure>
 
 <p>Cliccare sul tasto <strong>Add</strong> e impostare la regole seguendo come da immagine, modificando dove serve</p>
 
 <figure class="article-image">
-    <a href="../../assets/00009/03.jpg">
-        <img src="../../assets/00009/03.jpg" width="386" height="245" loading="lazy" alt="">
+    <a href="../../assets/00003/03.jpg">
+        <img src="../../assets/00003/03.jpg" width="386" height="245" loading="lazy" alt="">
     </a>
 </figure>
 
@@ -266,30 +266,30 @@ dipendono da forma, CPU, rete e, per A1, memoria; consulta le condizioni Oracle 
     clicca sul link che porta alla tua subnet</p>
 
 <figure class="article-image">
-    <a href="../../assets/00009/oracle-cloud-04.webp">
-        <img src="../../assets/00009/oracle-cloud-04.webp" width="1406" height="415" loading="lazy" alt="">
+    <a href="../../assets/00003/oracle-cloud-04.webp">
+        <img src="../../assets/00003/oracle-cloud-04.webp" width="1406" height="415" loading="lazy" alt="">
     </a>
 </figure>
 
 <p>Vai nel tab "Security" e infine clicca sulla riga relativa alla security list</p>
 
 <figure class="article-image">
-    <a href="../../assets/00009/05.webp">
-        <img src="../../assets/00009/05.webp" width="1417" height="534" loading="lazy" alt="">
+    <a href="../../assets/00003/05.webp">
+        <img src="../../assets/00003/05.webp" width="1417" height="534" loading="lazy" alt="">
     </a>
 </figure>
 
 <p>Naviga nel tab "Security rules" e infine aggiungi le regole per le porte 80 e 443 se non esistono</p>
 
 <figure class="article-image">
-    <a href="../../assets/00009/06.webp">
-        <img src="../../assets/00009/06.webp" width="1403" height="682" loading="lazy" alt="">
+    <a href="../../assets/00003/06.webp">
+        <img src="../../assets/00003/06.webp" width="1403" height="682" loading="lazy" alt="">
     </a>
 </figure>
 
 <figure class="article-image">
-    <a href="../../assets/00009/07.webp">
-        <img src="../../assets/00009/07.webp" width="1305" height="422" loading="lazy" alt="">
+    <a href="../../assets/00003/07.webp">
+        <img src="../../assets/00003/07.webp" width="1305" height="422" loading="lazy" alt="">
     </a>
 </figure>
 
@@ -572,8 +572,8 @@ ssh -T git@bitbucket.org</code></pre>
 <p>Come prima cosa impostare la cartella da condividere con VMware</p>
 
 <figure class="article-image">
-    <a href="../../assets/00009/04.webp">
-        <img src="../../assets/00009/04.webp" width="769" height="446" loading="lazy" alt="">
+    <a href="../../assets/00003/04.webp">
+        <img src="../../assets/00003/04.webp" width="769" height="446" loading="lazy" alt="">
     </a>
 </figure>
 
@@ -1222,7 +1222,7 @@ sudo systemctl status apache2</code></pre>
 
 <pre><code>sudo nano /usr/local/bin/wp-manager.sh</code></pre>
 
-<p>Lo script lo puoi scaricare <a href="../../assets/00009/wp-manager.sh.txt" >da qui</a>. Per rendere eseguibile lo
+<p>Lo script lo puoi scaricare <a href="../../assets/00003/wp-manager.sh.txt" >da qui</a>. Per rendere eseguibile lo
 script</p>
 
 <pre><code>sudo chmod +x /usr/local/bin/wp-manager.sh</code></pre>

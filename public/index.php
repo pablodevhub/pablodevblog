@@ -32,7 +32,7 @@ try {
     }
     if ($page === null) {
         http_response_code(404);
-        $page = ['view' => 'not-found', 'title' => 'Pagina non trovata', 'description' => ''];
+        $page = notFoundPage();
     }
 
     header('Content-Type: text/html; charset=UTF-8');

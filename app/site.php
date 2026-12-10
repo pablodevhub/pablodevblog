@@ -12,8 +12,20 @@ function sitePages(array $config, ?array $articles = null): array
     $pages = [
         '/' => [
             'view' => 'home',
-            'title' => $config['author'],
+            'title' => $config['name'],
             'lastModified' => '2026-12-06',
+        ],
+        '/chi-sono/' => [
+            'view' => 'about',
+            'title' => 'Chi sono',
+            'description' => 'Sviluppatore web freelance con base a Milano. Sviluppo software dal 2008 e realizzo applicazioni web per professionisti e piccole imprese.',
+            'lastModified' => '2026-12-10',
+        ],
+        '/servizi/' => [
+            'view' => 'services',
+            'title' => 'Servizi',
+            'description' => 'Sviluppo di applicazioni web su misura a partire da 499 €. Prima call gratuita di 30 minuti per capire le esigenze e definire una proposta.',
+            'lastModified' => '2026-12-10',
         ],
         '/progetti/' => [
             'view' => 'projects',
@@ -46,6 +58,11 @@ function sitePages(array $config, ?array $articles = null): array
     }
 
     return $pages;
+}
+
+function notFoundPage(): array
+{
+    return ['view' => 'not-found', 'title' => 'Pagina non trovata'];
 }
 
 function renderPage(string $path, array $page, array $config): string

@@ -95,6 +95,7 @@ function buildSite(string $root): void
         foreach ($pages as $path => $page) {
             writeBuildFile($staged . $path . 'index.html', renderPage($path, $page, $config));
         }
+        writeBuildFile($staged . '/404.html', renderPage('/404.html', notFoundPage(), $config));
         writeBuildFile($staged . '/robots.txt', robotsText($config['url']));
         if ($config['url'] !== '') {
             writeBuildFile($staged . '/sitemap.xml', sitemapXml($config['url'], $pages));
