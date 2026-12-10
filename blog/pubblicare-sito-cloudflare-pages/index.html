@@ -9,27 +9,34 @@
                     <link rel="canonical" href="https://pablodevblog.pubcloud.net/blog/pubblicare-sito-cloudflare-pages/">
                 <meta property="og:type" content="article">
             <meta property="og:locale" content="it_IT">
-            <meta property="og:site_name" content="Devblog">
+            <meta property="og:site_name" content="Pablo Servizi Web">
             <meta property="og:title" content="Come pubblicare un sito statico su Cloudflare Pages con Wrangler">
             <meta property="og:description" content="Crea un progetto Cloudflare Pages e pubblica il sito statico con Wrangler. Verifica il deploy di produzione e collega un sottodominio via CNAME.">
             <meta property="og:url" content="https://pablodevblog.pubcloud.net/blog/pubblicare-sito-cloudflare-pages/">
-            <meta property="og:image" content="https://pablodevblog.pubcloud.net/assets/00003/cover-cloudflare-pages.webp">
+            <meta property="og:image" content="https://pablodevblog.pubcloud.net/assets/00017/cover-cloudflare-pages.webp">
             <meta property="article:published_time" content="2026-12-06T00:00:00+01:00">
-        <link rel="stylesheet" href="../../assets/icons/icons.css?v=1796729121">
-    <link rel="stylesheet" href="../../assets/site.css?v=1796746868">
+        <link rel="icon" type="image/webp" href="../../assets/logo.webp">
+    <link rel="stylesheet" href="../../assets/icons/icons.css?v=1796729121">
+    <link rel="stylesheet" href="../../assets/site.css?v=1796922357">
             <script src="../../assets/copy-code.js" defer></script>
             </head>
 <body>
     <a class="skip-link" href="#main-content">Vai al contenuto</a>
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><span class="icon icon-code-slash" aria-hidden="true"></span></span> Devblog</a>
+            <a class="brand" href="../../">
+                <img src="../../assets/logo.webp" width="32" height="32" alt="">
+                Pablo Servizi Web            </a>
             <nav aria-label="Menu principale">
-                <a href="../../">Home</a>
+                <a href="../../servizi/">Servizi</a>    
+                <a href="../../chi-sono/">Chi sono</a>
                 <a href="../../blog/">Blog</a>
                 <a href="../../progetti/">Progetti</a>
-                                    <a href="https://drive.google.com/drive/folders/1nyddI41Nt9bg8wT5mtQdCQHNusgdbbJ1?usp=drive_link" target="_blank" rel="noopener noreferrer">Risorse Youtube</a>
-                            </nav>
+                <a                     href="https://drive.google.com/drive/folders/1nyddI41Nt9bg8wT5mtQdCQHNusgdbbJ1?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                >
+                    <span class="icon icon-youtube" aria-hidden="true"></span> Risorse
+                </a>
+            </nav>
         </div>
     </header>
     <main id="main-content" class="shell main-content">
@@ -40,7 +47,7 @@
         <time datetime="2026-12-06">06/12/2026</time>
     </header>
     <img class="featured-image"
-    src="../../assets/00003/cover-cloudflare-pages.webp"
+    src="../../assets/00017/cover-cloudflare-pages.webp"
     alt="">
             <nav class="table-of-contents" aria-labelledby="article-toc">
             <p id="article-toc">In questo articolo</p>
@@ -83,7 +90,7 @@ npx.cmd --yes wrangler pages project create nome-progetto --production-branch ma
   deploy sia di produzione, poi apri l’indirizzo principale <code>nome-progetto.pages.dev</code>. Verifica la home, una
   pagina interna e i suoi asset.</p>
 <figure>
-    <a href="../../assets/00003/cloudflare-pages-produzione.webp"><img src="../../assets/00003/cloudflare-pages-produzione.webp" width="1115" height="194" loading="lazy" alt="La dashboard mostra un deploy Production riuscito dal branch main."></a>
+    <a href="../../assets/00017/cloudflare-pages-produzione.webp"><img src="../../assets/00017/cloudflare-pages-produzione.webp" width="1115" height="194" loading="lazy" alt="La dashboard mostra un deploy Production riuscito dal branch main."></a>
     <figcaption>Il deploy di produzione dopo la pubblicazione con Wrangler.</figcaption>
 </figure>
 <p>Puoi consultare l’elenco dei deploy di produzione anche dalla console.</p>
@@ -101,7 +108,7 @@ npx.cmd --yes wrangler pages project create nome-progetto --production-branch ma
       controllare che il sito risponda.</li>
 </ol>
 <figure>
-    <a href="../../assets/00003/cloudflare-pages-dominio.webp"><img src="../../assets/00003/cloudflare-pages-dominio.webp" width="1060" height="217" loading="lazy" alt="Nella scheda Custom domains è disponibile il pulsante Set up a custom domain."></a>
+    <a href="../../assets/00017/cloudflare-pages-dominio.webp"><img src="../../assets/00017/cloudflare-pages-dominio.webp" width="1060" height="217" loading="lazy" alt="Nella scheda Custom domains è disponibile il pulsante Set up a custom domain."></a>
     <figcaption>Il pulsante da cui avviare la configurazione del sottodominio.</figcaption>
 </figure>
 <p><a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Documentazione Cloudflare su Direct
@@ -111,7 +118,7 @@ npx.cmd --yes wrangler pages project create nome-progetto --production-branch ma
     </article>
     </main>
     <footer class="site-footer">
-        <div class="shell footer-inner">&copy; 2026 Pablo Degradi. Tutti i diritti riservati.</div>
+        <div class="shell footer-inner">&copy; 2026 Pablo Servizi Web. Tutti i diritti riservati.</div>
     </footer>
 </body>
 </html>
