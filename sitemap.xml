@@ -1,101 +1,126 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
  <url>
-  <loc>https://pablodevblog.pubcloud.net/</loc>
-  <lastmod>2026-12-06</lastmod>
+  <loc>https://pabloserviziweb.com/</loc>
+  <lastmod>2026-12-13</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/chi-sono/</loc>
-  <lastmod>2026-12-10</lastmod>
+  <loc>https://pabloserviziweb.com/servizi/</loc>
+  <lastmod>2026-12-13</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/servizi/</loc>
-  <lastmod>2026-12-10</lastmod>
+  <loc>https://pabloserviziweb.com/servizi/applicazioni-web-su-misura/</loc>
+  <lastmod>2026-12-13</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/progetti/</loc>
-  <lastmod>2026-12-06</lastmod>
+  <loc>https://pabloserviziweb.com/servizi/realizzazione-siti-web/</loc>
+  <lastmod>2026-12-13</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/</loc>
+  <loc>https://pabloserviziweb.com/servizi/integrazione-intelligenza-artificiale/</loc>
+  <lastmod>2026-12-13</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/pagina/2/</loc>
+  <loc>https://pabloserviziweb.com/blog/</loc>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/ambiente-lamp-docker-linux-php-mariadb-backup/</loc>
+  <loc>https://pabloserviziweb.com/progetti/</loc>
+ </url>
+ <url>
+  <loc>https://pabloserviziweb.com/blog-tecnico/</loc>
+ </url>
+ <url>
+  <loc>https://pabloserviziweb.com/blog-tecnico/pagina/2/</loc>
+ </url>
+ <url>
+  <loc>https://pabloserviziweb.com/blog-tecnico/ambiente-lamp-docker-linux-php-mariadb-backup/</loc>
   <lastmod>2026-12-08</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/nautilus-converti-immagini-webp-tasto-destro/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/nautilus-converti-immagini-webp-tasto-destro/</loc>
   <lastmod>2026-12-07</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/nautilus-menu-tasto-destro-sfondo-cartella-playlist-vlc/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/nautilus-menu-tasto-destro-sfondo-cartella-playlist-vlc/</loc>
   <lastmod>2026-12-07</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/pubblicare-sito-cloudflare-pages/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/pubblicare-sito-cloudflare-pages/</loc>
   <lastmod>2026-12-06</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/pubblicare-sito-github-pages/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/pubblicare-sito-github-pages/</loc>
   <lastmod>2026-12-06</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/winget-windows-11-guida-comandi-per-installare-software/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/winget-windows-11-guida-comandi-per-installare-software/</loc>
   <lastmod>2026-07-23</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/docker-sandboxes-guida-pratica-per-eseguire-agenti-ai/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/docker-sandboxes-guida-pratica-per-eseguire-agenti-ai/</loc>
   <lastmod>2026-07-14</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/docker-su-linux-e-primi-comandi/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/docker-su-linux-e-primi-comandi/</loc>
   <lastmod>2026-06-09</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/gpg-su-linux-e-windows-guida-pratica-per-cifrare-file-e-gestire-chiavi/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/gpg-su-linux-e-windows-guida-pratica-per-cifrare-file-e-gestire-chiavi/</loc>
   <lastmod>2026-06-08</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/condividere-cartelle-su-linux-con-samba-guida-pratica/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/condividere-cartelle-su-linux-con-samba-guida-pratica/</loc>
   <lastmod>2026-06-07</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/compilare-un-ambiente-lamp-da-sorgente-su-linux-rhel-e-debian-ubuntu/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/compilare-un-ambiente-lamp-da-sorgente-su-linux-rhel-e-debian-ubuntu/</loc>
   <lastmod>2026-06-06</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/agenti-ai-guida-a-opencode-pi-coding-agent-e-kilo-code-cli/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/agenti-ai-guida-a-opencode-pi-coding-agent-e-kilo-code-cli/</loc>
   <lastmod>2026-06-05</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/compilare-python-da-sorgente-su-linux-guida-per-rhel-e-debian-ubuntu/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/compilare-python-da-sorgente-su-linux-guida-per-rhel-e-debian-ubuntu/</loc>
   <lastmod>2026-06-04</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/come-migrare-un-sito-wordpress-da-hosting-online-a-locale-guida-pratica-completa/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/come-migrare-un-sito-wordpress-da-hosting-online-a-locale-guida-pratica-completa/</loc>
   <lastmod>2026-06-03</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/come-configurare-ssh-per-gestire-due-account-github-sullo-stesso-computer/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/come-configurare-ssh-per-gestire-due-account-github-sullo-stesso-computer/</loc>
   <lastmod>2026-06-02</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/server-lamp-su-alma-linux-rocky-linux-oracle-linux-10/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/server-lamp-su-alma-linux-rocky-linux-oracle-linux-10/</loc>
   <lastmod>2026-06-01</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/server-lamp-su-ubuntu-26-04-e-debian-13/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/server-lamp-su-ubuntu-26-04-e-debian-13/</loc>
   <lastmod>2026-05-28</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/aggiungere-password-a-bitlocker/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/aggiungere-password-a-bitlocker/</loc>
   <lastmod>2026-05-27</lastmod>
  </url>
  <url>
-  <loc>https://pablodevblog.pubcloud.net/blog/windows-subsystem-of-linux-in-windows-11/</loc>
+  <loc>https://pabloserviziweb.com/blog-tecnico/windows-subsystem-of-linux-in-windows-11/</loc>
   <lastmod>2026-05-26</lastmod>
+ </url>
+ <url>
+  <loc>https://pabloserviziweb.com/progetti-tecnici/</loc>
+ </url>
+ <url>
+  <loc>https://pabloserviziweb.com/progetti-tecnici/dev-utilities/</loc>
+  <lastmod>2026-12-06</lastmod>
+ </url>
+ <url>
+  <loc>https://pabloserviziweb.com/progetti-tecnici/pixogui/</loc>
+  <lastmod>2026-12-06</lastmod>
+ </url>
+ <url>
+  <loc>https://pabloserviziweb.com/progetti-tecnici/zampgui/</loc>
+  <lastmod>2026-12-06</lastmod>
  </url>
 </urlset>
