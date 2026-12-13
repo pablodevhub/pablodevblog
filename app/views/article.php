@@ -1,11 +1,13 @@
 <?php
-$article = $page['article'];
+$article = $page['entry'];
 $inlineOutline = $config['tocIncludesH3']
     ? $markup['outline']
     : array_filter($markup['outline'], static fn(array $heading): bool => $heading['level'] === 2);
 ?>
 <article class="reading-column">
-    <a class="back-link" href="<?= $link(blogPath()) ?>"><span class="icon icon-arrow-left" aria-hidden="true"></span> Torna al blog</a>
+    <a class="back-link" href="<?= $link(sectionPath($page['section'])) ?>">
+        <span class="icon icon-arrow-left" aria-hidden="true"></span> Torna al <?= escape(mb_strtolower(SECTIONS[$page['section']]['title'], 'UTF-8')) ?>
+    </a>
     <header class="article-header">
         <h1><?= escape($page['title']) ?></h1>
         <time datetime="<?= escape($article['date']) ?>"><?= displayDate($article['date']) ?></time>
@@ -41,4 +43,5 @@ $inlineOutline = $config['tocIncludesH3']
     <?php if ($markup['hasImageViewer']): ?>
         <?php require __DIR__ . '/image-viewer.php'; ?>
     <?php endif; ?>
+    <?php require __DIR__ . '/related.php'; ?>
 </article>

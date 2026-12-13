@@ -5,53 +5,34 @@ declare(strict_types=1);
 function pageSeo(string $path, array $page, array $config): array
 {
     $siteName = $config['name'];
-    // Edit search titles and descriptions here. The catalog supplies defaults for new articles.
+    // Entries can override their search title and description in their section catalog.
     $pages = [
         'home' => [
             'title' => "$siteName | Sviluppo web e integrazione AI a Milano",
             'description' => 'Sviluppo web freelance a Milano. Siti vetrina, web app su misura, integrazione e formazione AI per imprenditori e professionisti.',
         ],
-        'blog' => [
-            'title' => "Blog di programmazione | $siteName",
-            'description' => 'Guide pratiche su PHP, sviluppo web e pubblicazione di siti statici su GitHub Pages e Cloudflare Pages.',
-        ],
-        'projects' => [
-            'title' => "Progetti di sviluppo software | $siteName",
-            'description' => 'ZampGUI, PixoGUI e Dev Utilities. Tre progetti per sviluppare in locale, convertire immagini e usare strumenti web nel browser.',
-        ],
     ];
-    $articles = [
-        'layout-php-riutilizzabile' => [
-            'title' => 'Layout riutilizzabile in PHP con header e footer condivisi',
-            'description' => 'Come usare un template PHP comune per condividere header e footer, organizzare i contenuti e riusare lo stesso layout nella build statica.',
-        ],
-        'pubblicare-sito-github-pages' => [
-            'title' => 'Come pubblicare un sito statico su GitHub Pages',
-            'description' => 'Guida pratica per pubblicare un sito statico su GitHub Pages dal branch gh-pages, verificare il deploy e collegare un sottodominio con un CNAME.',
-        ],
-        'pubblicare-sito-cloudflare-pages' => [
-            'title' => 'Come pubblicare un sito statico su Cloudflare Pages con Wrangler',
-            'description' => 'Crea un progetto Cloudflare Pages e pubblica il sito statico con Wrangler. Verifica il deploy di produzione e collega un sottodominio via CNAME.',
-        ],
-    ];
-
-    $article = $page['article'] ?? null;
+    $entry = $page['entry'] ?? null;
+    $article = $page['view'] === 'article' ? $entry : null;
     $notFound = $page['view'] === 'not-found';
     $canonical = $notFound ? null : publicUrl($config['url'], $path);
-    $details = $article === null ? ($pages[$page['view']] ?? []) : ($articles[$article['slug']] ?? []);
+    $details = $entry['seo'] ?? $pages[$page['view']] ?? [];
     $details += [
-        'title' => $page['title'] . ' | ' . $config['name'],
+        'title' => ($page['seoTitle'] ?? $page['title']) . ' | ' . $config['name'],
         'description' => $page['description'] ?? '',
     ];
-    if ($page['view'] === 'blog' && $page['number'] > 1) {
-        $number = $page['number'];
-        $details['title'] .= " · Pagina $number";
-        $details['description'] = "Pagina $number del blog di programmazione. " . $details['description'];
+    if ($page['view'] === 'listing' && $page['number'] > 1) {
+        $details['description'] = $page['title'] . '. ' . $details['description'];
     }
 
     $openGraph = [];
     if ($canonical !== null) {
-        $image = $article['featuredImage']['file'] ?? ($page['view'] === 'home' ? 'profilo.webp' : 'cover-default.webp');
+        $image = match (true) {
+            $article !== null => $article['featuredImage']['file'],
+            isset($entry['image']) => contentAsset($entry, $entry['image']),
+            $page['view'] === 'home' => 'profilo.webp',
+            default => 'cover-default.webp',
+        };
         $openGraph = [
             'og:type' => $article === null ? 'website' : 'article',
             'og:locale' => 'it_IT',
@@ -59,7 +40,7 @@ function pageSeo(string $path, array $page, array $config): array
             'og:title' => $details['title'],
             'og:description' => $details['description'],
             'og:url' => $canonical,
-            'og:image' => publicUrl($config['url'], '/assets/' . $image),
+            'og:image' => publicUrl($config['url'], assetPath($image)),
         ];
         if ($article !== null) {
             $date = new DateTimeImmutable($article['date'], new DateTimeZone('Europe/Rome'));
@@ -69,7 +50,7 @@ function pageSeo(string $path, array $page, array $config): array
 
     return $details + [
         'canonical' => $canonical,
-        'noindex' => $notFound,
+        'noindex' => $notFound || ($page['noindex'] ?? false),
         'openGraph' => $openGraph,
     ];
 }
@@ -94,6 +75,9 @@ function sitemapXml(string $siteUrl, array $pages): string
     $xml->startElement('urlset');
     $xml->writeAttribute('xmlns', 'http://www.sitemaps.org/schemas/sitemap/0.9');
     foreach ($pages as $path => $page) {
+        if ($page['noindex'] ?? false) {
+            continue;
+        }
         $xml->startElement('url');
         $xml->writeElement('loc', publicUrl($siteUrl, $path));
         if (isset($page['lastModified'])) {
@@ -110,4 +94,39 @@ function sitemapXml(string $siteUrl, array $pages): string
     $xml->endDocument();
 
     return $xml->outputMemory();
+}
+
+function structuredData(array $page, array $config, array $seo): array
+{
+    if ($seo['noindex'] || !$seo['canonical']) {
+        return [];
+    }
+    $base = $config['url'];
+    $brand = ['@type' => 'Organization', 'name' => $config['name'], 'url' => $base . '/'];
+    $item = match ($page['view']) {
+        'home' => ['@type' => 'WebSite', 'name' => $config['name'], 'publisher' => $brand],
+        'article' => [
+            '@type' => 'BlogPosting', 'headline' => $page['title'], 'author' => $brand,
+            'image' => $seo['openGraph']['og:image'], 'datePublished' => $page['entry']['date'],
+            'dateModified' => $page['lastModified'],
+        ],
+        'service' => ['@type' => 'Service', 'name' => $page['title'], 'provider' => $brand, 'areaServed' => 'Italia'],
+        default => ['@type' => 'WebPage', 'name' => $page['title']],
+    };
+    $graph = [$item + ['url' => $seo['canonical'], 'description' => $seo['description']]];
+    if ($page['view'] !== 'home') {
+        $trail = [$base . '/' => 'Home'];
+        if ($page['view'] === 'service') {
+            $trail[$base . '/servizi/'] = 'Servizi';
+        } elseif (isset($page['section'])) {
+            $trail[$base . sectionPath($page['section'])] = SECTIONS[$page['section']]['title'];
+        }
+        $trail[$seo['canonical']] = $page['title'];
+        $crumbs = [];
+        foreach ($trail as $url => $name) {
+            $crumbs[] = ['@type' => 'ListItem', 'position' => count($crumbs) + 1, 'name' => $name, 'item' => $url];
+        }
+        $graph[] = ['@type' => 'BreadcrumbList', 'itemListElement' => $crumbs];
+    }
+    return ['@context' => 'https://schema.org', '@graph' => $graph];
 }

@@ -7,6 +7,7 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 
+require __DIR__ . '/validate.php';
 require dirname(__DIR__) . '/app/bootstrap.php';
 
 function makeBuildDirectory(string $path): void
@@ -24,28 +25,22 @@ function writeBuildFile(string $path, string $content): void
     }
 }
 
-function copyBuildAssets(string $source, string $target, ?string $folder = null, array $excludedArticleIds = []): void
+function copyBuildAssets(string $target, array $excludedDirectories): void
 {
-    makeBuildDirectory($target);
-    $filePattern = $folder === 'icons'
-        ? '/^(?:icon-[a-z0-9-]+\.svg|icons\.css|bootstrap-icons-LICENSE\.txt)$/D'
-        : '/^[a-zA-Z0-9._-]+\.(?:avif|css|gif|ico|jpe?g|js|png|svg|txt|webp|woff2|zip)$/D';
-    foreach (new FilesystemIterator($source) as $asset) {
-        if ($asset->isLink()) {
+    $assets = new RecursiveCallbackFilterIterator(
+        new RecursiveDirectoryIterator(assetFile(''), FilesystemIterator::SKIP_DOTS | FilesystemIterator::UNIX_PATHS),
+        static fn(SplFileInfo $asset, string $key, RecursiveDirectoryIterator $directory): bool =>
+            !$asset->isLink() && !in_array($directory->getSubPathname(), $excludedDirectories, true),
+    );
+    $files = new RecursiveIteratorIterator($assets);
+    foreach ($files as $asset) {
+        $file = $files->getSubIterator()->getSubPathname();
+        if (!$asset->isFile() || !isPublicAsset($file)) {
             continue;
         }
-        $name = $asset->getFilename();
-        if ($folder === null && $asset->isDir()
-            && ($name === 'icons' || preg_match('/^(?!00000$)[0-9]{5}$/D', $name))
-            && !in_array($name, $excludedArticleIds, true)
-        ) {
-            copyBuildAssets($asset->getPathname(), $target . '/' . $name, $name);
-        }
-        if ($asset->isFile()
-            && preg_match($filePattern, $name)
-            && ($folder !== null || !preg_match('/\.(?:txt|zip)$/D', $name))
-            && !copy($asset->getPathname(), $target . '/' . $name)
-        ) {
+        $destination = $target . assetPath($file);
+        makeBuildDirectory(dirname($destination));
+        if (!copy($asset->getPathname(), $destination)) {
             throw new RuntimeException("Could not copy {$asset->getPathname()}.");
         }
     }
@@ -88,10 +83,16 @@ function buildSite(string $root): void
     $keepBackup = false;
     try {
         $config = siteConfig();
-        $articles = blogArticles();
-        $publicArticles = array_filter($articles, static fn(array $article): bool => $article['public_visible'] ?? true);
-        $excludedArticleIds = array_column(array_diff_key($articles, $publicArticles), 'id');
-        $pages = sitePages($config, $publicArticles);
+        $entries = siteEntries();
+        $publicEntries = array_filter($entries, static fn(array $entry): bool => $entry['public_visible'] ?? true);
+        $drafts = array_diff_key($entries, $publicEntries);
+        $excludedDirectories = array_map('contentAssetDirectory', $drafts);
+        $config['draftPaths'] = array_fill_keys(array_map('entryPath', $drafts), true);
+        foreach ($publicEntries as &$entry) {
+            checkMetadata($entry);
+        }
+        unset($entry);
+        $pages = sitePages($config, $publicEntries);
         foreach ($pages as $path => $page) {
             writeBuildFile($staged . $path . 'index.html', renderPage($path, $page, $config));
         }
@@ -101,7 +102,8 @@ function buildSite(string $root): void
             writeBuildFile($staged . '/sitemap.xml', sitemapXml($config['url'], $pages));
         }
 
-        copyBuildAssets($root . '/public/assets', $staged . '/assets', excludedArticleIds: $excludedArticleIds);
+        copyBuildAssets($staged, $excludedDirectories);
+        validateExport($staged, $pages, $config['url']);
         writeBuildFile($staged . '/.nojekyll', $marker);
 
         // Keep the last complete export until all pages and assets have been written.

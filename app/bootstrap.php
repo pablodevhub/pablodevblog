@@ -2,8 +2,12 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/assets.php';
+require_once __DIR__ . '/sections.php';
 require_once __DIR__ . '/blog.php';
+require_once __DIR__ . '/projects.php';
 require_once __DIR__ . '/seo.php';
+require_once __DIR__ . '/services.php';
 require_once __DIR__ . '/site.php';
 
 function siteConfig(): array
@@ -43,23 +47,18 @@ function siteConfig(): array
         throw new RuntimeException('Invalid SITE_URL in .env.');
     }
 
-    $externalLinks = [];
-    foreach (['linkedin' => 'LINKEDIN_URL', 'youtube' => 'YOUTUBE_URL', 'youtubeResources' => 'YOUTUBE_RESOURCES_URL'] as $name => $key) {
-        $target = trim($env[$key] ?? '');
-        if ($target !== '' && (!filter_var($target, FILTER_VALIDATE_URL) || !preg_match('~^https?://~i', $target))) {
-            throw new RuntimeException("Invalid $key in .env.");
-        }
-        $externalLinks[$name] = $target;
+    $youtube = trim($env['YOUTUBE_URL'] ?? '');
+    if ($youtube !== '' && (!filter_var($youtube, FILTER_VALIDATE_URL) || !preg_match('~^https?://~i', $youtube))) {
+        throw new RuntimeException('Invalid YOUTUBE_URL in .env.');
     }
 
     return [
         'name' => trim($env['SITE_NAME'] ?? '') ?: 'Pablo Servizi Web',
         'url' => $url,
         'email' => $email,
-        'externalLinks' => $externalLinks,
+        'youtube' => $youtube,
         'home' => [
-            'intro' => trim($env['HOME_INTRO'] ?? 'Sono un programmatore web. Realizzo strumenti che semplificano il lavoro di aziende e professionisti.'),
-            'services' => array_filter(array_map('trim', explode('|', $env['HOME_SERVICES'] ?? 'Siti web vetrina|App web su misura|Integrazione AI|Strumenti interni')), 'strlen'),
+            'intro' => trim($env['HOME_INTRO'] ?? 'Aiuto professionisti e piccole imprese a semplificare il lavoro quotidiano attraverso applicazioni web, siti vetrina e integrazioni AI.'),
         ],
         'perPage' => $perPage,
         'tocIncludesH3' => $tocIncludesH3,

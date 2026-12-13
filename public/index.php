@@ -7,20 +7,17 @@ error_reporting(E_ALL);
 ini_set('display_errors', '1');
 
 $path = explode('?', $_SERVER['REQUEST_URI'] ?? '/', 2)[0];
+require dirname(__DIR__) . '/app/bootstrap.php';
 
 // Let PHP's local preview server serve the same public assets as Apache.
-if (PHP_SAPI === 'cli-server'
-    && (preg_match('~^/assets/(?:(?!00000/)[0-9]{5}/)?[a-zA-Z0-9._-]+\.(?:avif|css|gif|ico|jpe?g|js|png|svg|webp|woff2)$~D', $path)
-        || preg_match('~^/assets/(?!00000/)[0-9]{5}/[a-zA-Z0-9._-]+\.zip$~D', $path)
-        || preg_match('~^/assets/icons/(?:icon-[a-z0-9-]+\.svg|icons\.css|bootstrap-icons-LICENSE\.txt)$~D', $path))
-    && is_file(__DIR__ . $path)
-) {
-    return false;
+if (PHP_SAPI === 'cli-server' && str_starts_with($path, assetPath(''))) {
+    $file = substr($path, strlen(assetPath('')));
+    if (isPublicAsset($file) && is_file(assetFile($file))) {
+        return false;
+    }
 }
 
 try {
-    require dirname(__DIR__) . '/app/bootstrap.php';
-
     $config = siteConfig();
     $pages = sitePages($config);
     $route = $path === '/index.php' ? '/' : rtrim($path, '/') . '/';

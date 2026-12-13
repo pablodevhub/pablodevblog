@@ -1,9 +1,9 @@
 <article class="reading-column info-page">
     <header class="about-intro">
-        <img class="portrait" src="<?= $link('assets/profilo.webp') ?>" width="1024" height="1024" alt="">
+        <img class="portrait" src="<?= $assetLink('profilo.webp') ?>" width="1024" height="1024" alt="">
         <div>
             <h1><?= escape($page['title']) ?></h1>
-            <p>Sono uno sviluppatore web freelance con base a Milano e lavoro da remoto con clienti in tutta Italia. Aiuto professionisti e piccole imprese a digitalizzare attività che oggi richiedono passaggi manuali, fogli di calcolo o più strumenti separati.</p>
+            <p>Sono <span data-nosnippet>Pablo Degradi</span>, sviluppatore web freelance con base a Milano e lavoro da remoto con clienti in tutta Italia. Aiuto professionisti e piccole imprese a digitalizzare attività che oggi richiedono passaggi manuali, fogli di calcolo o più strumenti separati.</p>
         </div>
     </header>
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Arial, sans-serif" fill="#192b42" font-size="20">
+  <rect width="800" height="400" fill="#f3f6fa"/>
+  <text x="36" y="58" font-size="30" font-weight="bold">Richieste di preventivo</text>
+  <rect x="36" y="94" width="728" height="254" rx="12" fill="white"/>
+  <path d="M36 155H764M36 219H764M36 283H764" stroke="#d6e0ea"/>
+  <text x="60" y="130">Lavoro</text>
+  <text x="293" y="130">Referente</text>
+  <text x="445" y="130">Scadenza</text>
+  <text x="605" y="130">Stato</text>
+  <text x="60" y="194">Porta su misura</text>
+  <text x="293" y="194">Anna</text>
+  <text x="445" y="194">14 dic</text>
+  <text x="605" y="194">Da inviare</text>
+  <text x="60" y="258">Libreria</text>
+  <text x="293" y="258">Luca</text>
+  <text x="445" y="258">16 dic</text>
+  <text x="605" y="258">In corso</text>
+  <text x="60" y="322">Mobile ingresso</text>
+  <text x="293" y="322">Anna</text>
+  <text x="445" y="322">18 dic</text>
+  <text x="605" y="322">Inviato</text>
+</svg>
