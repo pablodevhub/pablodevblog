@@ -4,8 +4,11 @@ Usare il Prompt dei comandi di Windows e la sintassi CMD/BAT per i comandi e gli
 
 ## Componenti
 
+- Per l'attività editoriale seguire `AGENTS.md`. Il piano e lo storico in `storage/editoriale/` sono locali. `scripts/workspace.php` gestisce inventario, lock e file temporanei. Non usare l'inventario come input della build.
+- `strumenti` ha elenco paginato se popolato. `soluzioni` usa il prefisso URL `/servizi/` senza elenco autonomo. Entrambi richiedono `service`, hanno frammenti HTML/PHP con helper `$asset` e condividono `app/views/resource.php`. La Home usa `home_order` per progetti e strumenti e data e ID per gli articoli.
+
 - `app/bootstrap.php` carica e valida il `.env`. Aggiornare anche `.env.example` se cambiano le chiavi. Il progetto usa PHP 8.4+ con DOM, mbstring e XMLWriter, senza Composer.
-- `app/site.php` collega route, menu e rendering. `app/sections.php` definisce le quattro sezioni, ordina le voci per data e genera gli elenchi paginati e i dettagli. `app/views/listing.php` riusa la paginazione per entrambi i layout.
+- `app/site.php` collega route, menu e rendering. `app/sections.php` definisce le sezioni, ordina le voci per data e genera gli elenchi paginati e i dettagli. `app/views/listing.php` riusa la paginazione per i diversi layout.
 - I link creati da `$link()` dipendono dalla profondità della route per funzionare anche sotto il percorso di un repository GitHub Pages. Testi della Home, email e canale YouTube sono configurabili nel `.env`.
 - `sectionEntries()` in `app/sections.php` carica `content/<sezione>/_catalog.php` e risolve i sorgenti come `content/<sezione>/<id>-<slug>.php`. Convalida gli ID a cinque cifre e controlla i duplicati nel singolo catalogo. `entryPath()` usa lo slug del catalogo per l’URL.
 - `blogArticles()` in `app/blog.php` carica i cataloghi `blog` e `blog-tecnico`. Il parser dei frammenti HTML assegna le ancore, genera l’indice e avvolge le tabelle per lo scorrimento. `projectEntries()` in `app/projects.php` carica i cataloghi `progetti` e `progetti-tecnici`. I file dei singoli progetti restituiscono le descrizioni, i paragrafi e i link esterni.
@@ -25,7 +28,7 @@ Usare il Prompt dei comandi di Windows e la sintassi CMD/BAT per i comandi e gli
 
 ## Verificare
 
-- Eseguire `php -l` sui file modificati. Su WAMP lo script `scripts/build.bat` esegue la build con il PHP attivo.
-- Verificare le quattro sezioni, una pagina di dettaglio per ciascuna e i relativi asset su Apache e in `dist/`. Per le modifiche alla paginazione provare anche una pagina interna con più di cinque pagine nel catalogo.
+- Eseguire `php -l` sui file modificati. Su WAMP lo script `scripts/build.bat` esegue la build con il PHP indicato in `gestione.ini`.
+- Verificare le sezioni, una pagina di dettaglio per ciascuna e i relativi asset su Apache e in `dist/`. Per le modifiche alla paginazione provare anche una pagina interna con più di cinque pagine nel catalogo.
 - Controllare che `/.env`, `/app/bootstrap.php` e `/content/blog-tecnico/00015-layout-php-riutilizzabile.php` siano inaccessibili da Apache. Verificare la copia del codice su HTTPS e sull'anteprima HTTP se si modifica lo script.
 - Per le pratiche frontend consultare [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance).

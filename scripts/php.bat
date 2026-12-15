@@ -1,9 +1,13 @@
 @echo off
-setlocal
-if not defined DEVBLOG_WAMP_ROOT set "DEVBLOG_WAMP_ROOT=D:\wamp_1.0.0"
-if not exist "%DEVBLOG_WAMP_ROOT%\apps\php-current.bat" (
-    echo Configura DEVBLOG_WAMP_ROOT in scripts\php.bat 1>&2
-    exit /b 1
-)
-call "%DEVBLOG_WAMP_ROOT%\apps\php-current.bat" %*
+setlocal EnableExtensions DisableDelayedExpansion
+set "php="
+if not exist "%~dp0..\gestione.ini" goto badphp
+for /f "usebackq tokens=1,* delims==" %%A in ("%~dp0..\gestione.ini") do if /i "%%A"=="PHP_EXE" set "php=%%B"
+if not defined php goto badphp
+if not exist "%php%" goto badphp
+"%php%" %*
 exit /b %ERRORLEVEL%
+
+:badphp
+echo Controlla PHP_EXE in gestione.ini nella radice del progetto. 1>&2
+exit /b 1

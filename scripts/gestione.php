@@ -65,9 +65,25 @@ while (true) {
                 if (!ctype_digit($number) || !isset($sections[(int) $number - 1])) {
                     throw new RuntimeException('Sezione non valida.');
                 }
+                $section = $sections[(int) $number - 1];
+                $service = null;
+                if (in_array($section, ['strumenti', 'soluzioni'], true)) {
+                    $services = array_keys(SERVICES);
+                    foreach ($services as $i => $slug) {
+                        echo ($i + 1) . '. ' . SERVICES[$slug]['title'] . PHP_EOL;
+                    }
+                    $parent = prompt('Servizio principale (invio per annullare): ');
+                    if ($parent === '') {
+                        break;
+                    }
+                    if (!ctype_digit($parent) || !isset($services[(int) $parent - 1])) {
+                        throw new RuntimeException('Servizio non valido.');
+                    }
+                    $service = $services[(int) $parent - 1];
+                }
                 $title = prompt('Titolo (invio per annullare): ');
                 if ($title !== '') {
-                    createDraft($sections[(int) $number - 1], $title);
+                    createDraft($section, $title, $service);
                 }
                 break;
         }

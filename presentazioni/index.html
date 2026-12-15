@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regia · Pablo Servizi Web</title>
+<link rel="stylesheet" href="stile.css">
+<script defer src="slide.js"></script>
+<script defer src="regia.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true"><rect x="2" y="9" width="26" height="21" rx="4" stroke="var(--blue)" stroke-width="2"/><rect x="8" y="4" width="26" height="21" rx="4" fill="var(--blue)"/><path d="M18 9.5v10l8-5z" fill="var(--bg)"/></svg>Regia</div>
+  <span id="name">Pablo Servizi Web</span>
+  <nav>
+    <button id="help" aria-label="Guida e scorciatoie" title="Guida e scorciatoie">?</button>
+    <button id="edit" hidden>Modifica JSON</button>
+    <button id="images" hidden>Immagini</button>
+    <button id="load">Apri JSON</button>
+    <button id="present" class="primary" hidden>▶ &nbsp; Presenta</button>
+  </nav>
+</header>
+<input hidden id="file" type="file" accept=".json,application/json">
+<input hidden id="media" type="file" multiple accept=".webp,.jpg,.jpeg,.png,.gif,.avif">
+<main>
+<section id="start">
+  <div class="welcome">
+    <div class="intro">
+      <div class="eyebrow"><i></i> STUDIO LOCALE</div>
+      <h1>Prepara la tua<br><em>presentazione.</em></h1>
+      <p>Un monitor per le slide, l’altro per il copione. Avanza al tuo ritmo mentre registri.</p>
+      <div class="actions">
+        <button id="open" class="primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 19V6h7l2 2h9v3M3 19l3-8h16l-3 8z"/></svg>Apri file JSON</button>
+        <button id="paste">Incolla JSON</button>
+      </div>
+      <small>Le immagini in <code>images/</code> si caricano automaticamente.<br>Puoi anche trascinare qui il JSON e le immagini.</small>
+    </div>
+    <svg class="art" viewBox="0 0 460 385" aria-hidden="true">
+      <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--line)"/></pattern></defs>
+      <rect width="460" height="385" fill="url(#dots)"/>
+      <g transform="translate(78 56) skewY(-9)">
+        <rect x="64" y="82" width="290" height="184" rx="16" stroke="var(--border)" fill="var(--panel)"/>
+        <rect x="32" y="114" width="290" height="184" rx="16" stroke="#707070" fill="var(--control)"/>
+        <rect y="146" width="290" height="184" rx="16" fill="var(--control)" stroke="var(--blue)" stroke-width="2"/>
+        <rect x="23" y="168" width="48" height="5" rx="2" fill="var(--blue)"/>
+        <path d="M24 305h241" stroke="var(--border)"/>
+        <circle cx="145" cy="237" r="39" fill="var(--blue)"/>
+        <path d="M136 220v34l27-17z" fill="var(--bg)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hint"><b>Prima prova</b> Apri <code>json/01-preventivi.json</code> e premi <kbd>→</kbd> per avanzare.</div>
+</section>
+<section id="desk" hidden>
+  <div class="monitor">
+    <div class="row"><h2><i></i> SLIDE ATTUALE</h2><span id="position"></span></div>
+    <div id="preview" class="frame"></div>
+    <div class="controls">
+      <button id="back" title="Indietro (←)" aria-label="Indietro">←</button>
+      <button id="forward" title="Avanti (Spazio)">Avanti →</button>
+      <button id="black" title="Oscura o ripristina (B)" aria-pressed="false">Oscura</button>
+      <button id="full" title="Anteprima a schermo intero su questo monitor">Espandi</button>
+    </div>
+    <div class="nextrow"><div id="next" class="frame"></div><div><h2>PROSSIMO PASSO</h2><p id="nextLabel"></p></div></div>
+  </div>
+  <aside>
+    <div class="row"><h2>COPIONE</h2><div class="actions"><button id="minus" aria-label="Riduci testo">A−</button><button id="plus" aria-label="Ingrandisci testo">A+</button></div></div>
+    <div id="speech" tabindex="0"></div>
+    <div class="timer"><time id="clock">00:00</time><button id="run">Avvia timer</button><button id="reset">Azzera</button></div>
+  </aside>
+  <div class="strip"><div class="row"><h2>SEQUENZA</h2><small>← / → Passo &nbsp; · &nbsp; Maiusc + freccia Salta slide &nbsp; · &nbsp; B Oscura</small></div>
+  <div id="timeline"></div></div>
+</section>
+</main>
+<dialog id="editor">
+  <form method="dialog"><div class="row"><h3>JSON della presentazione</h3><button aria-label="Chiudi">×</button></div></form>
+  <textarea id="source" placeholder='Incolla qui il JSON generato dal modello…' spellcheck="false" aria-label="Contenuto JSON"></textarea>
+  <p id="error" role="alert"></p>
+  <div class="actions"><button id="save">Scarica JSON</button><button id="apply" class="primary">Carica in regia</button></div>
+</dialog>
+<dialog id="guide">
+  <form method="dialog"><div class="row"><h3>Registrare con due monitor</h3><button aria-label="Chiudi">×</button></div></form>
+  <ol>
+    <li>Metti le immagini in <code>images/</code> accanto a index.html e apri il JSON. Puoi anche selezionarle con <b>Immagini</b>.</li>
+    <li>Premi <b>Presenta</b>. Sposta la nuova finestra sul monitor da registrare e fai doppio clic per lo schermo intero.</li>
+    <li>In OBS cattura solo la finestra “Slide” o quel monitor. Lascia Regia sul secondo schermo.</li>
+  </ol>
+  <p><kbd>Spazio</kbd> o <kbd>→</kbd> Avanti &nbsp; <kbd>←</kbd> Indietro</p>
+  <p><kbd>Maiusc + ← / →</kbd> Cambia slide &nbsp; <kbd>Home / Fine</kbd> Inizio o fine</p>
+  <p><kbd>B</kbd> Schermo nero &nbsp; <kbd>F</kbd> Schermo intero nella finestra attiva</p>
+  <p><kbd>T</kbd> Avvia o ferma il timer &nbsp; <kbd>Esc</kbd> Esci dallo schermo intero</p>
+  <small>Salva le modifiche con “Scarica JSON” prima di chiudere. Le immagini restano file separati.</small>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>

@@ -25,6 +25,15 @@ const SECTIONS = [
         'type' => 'projects',
         'description' => 'ZampGUI, PixoGUI e Dev Utilities. Strumenti per lo sviluppo in locale, le immagini e il lavoro nel browser.',
     ],
+    'strumenti' => [
+        'title' => 'Strumenti gratuiti',
+        'type' => 'tools',
+        'description' => 'Strumenti gratuiti da usare nel browser per organizzare il lavoro di ogni giorno.',
+    ],
+    'soluzioni' => [
+        'title' => 'Pagina commerciale specifica',
+        'type' => 'solution',
+    ],
 ];
 
 function sectionEntries(string $section): array
@@ -59,7 +68,16 @@ function sectionEntries(string $section): array
             throw new RuntimeException("Missing content file: $file");
         }
         $entry['title'] ??= '';
-        if (SECTIONS[$section]['type'] === 'blog') {
+        if (isset($entry['home_order']) && (!is_int($entry['home_order']) || $entry['home_order'] < 1)) {
+            throw new RuntimeException("home_order deve essere un intero positivo in $section/$slug.");
+        }
+        if ($section === 'soluzioni' && isset(SERVICES[$slug])) {
+            throw new RuntimeException("Slug già usato da un servizio: $slug");
+        }
+        if (in_array($section, ['soluzioni', 'strumenti'], true) && !isset(SERVICES[$entry['service'] ?? ''])) {
+            throw new RuntimeException("Servizio principale mancante o non valido per $section/$slug.");
+        }
+        if (SECTIONS[$section]['type'] !== 'projects') {
             $entry['description'] ??= '';
         }
         $entries[] = ['slug' => $slug, 'section' => $section, 'file' => $file] + $entry;
@@ -74,6 +92,9 @@ function sectionPath(string $section, int $number = 1): string
 
 function entryPath(array $entry): string
 {
+    if ($entry['section'] === 'soluzioni') {
+        return servicePath($entry['slug']);
+    }
     return sectionPath($entry['section']) . $entry['slug'] . '/';
 }
 
@@ -102,7 +123,10 @@ function sectionPages(array $entries, int $perPage): array
         $entries = $bySection[$section] ?? [];
         usort($entries, static fn(array $a, array $b): int =>
             strcmp($b['date'], $a['date']) ?: strcmp($b['id'], $a['id']));
-        $chunks = array_chunk($entries, $perPage) ?: [[]];
+        $chunks = $section === 'soluzioni' ? [] : (array_chunk($entries, $perPage) ?: [[]]);
+        if ($section === 'strumenti' && !$entries) {
+            continue;
+        }
         foreach ($chunks as $index => $items) {
             $number = $index + 1;
             $pages[sectionPath($section, $number)] = [
@@ -123,7 +147,12 @@ function sectionPages(array $entries, int $perPage): array
                 throw new RuntimeException("Duplicate content route: $path.");
             }
             $pages[$path] = [
-                'view' => $definition['type'] === 'blog' ? 'article' : 'project',
+                'view' => match ($definition['type']) {
+                    'blog' => 'article',
+                    'projects' => 'project',
+                    'tools' => 'tool',
+                    'solution' => 'solution',
+                },
                 'section' => $section,
                 'title' => $entry['title'],
                 'description' => $entry['description'],

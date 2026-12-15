@@ -1,0 +1,38 @@
+#avvisi {
+    padding: clamp(.85rem, 3vw, 1.5rem);
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+}
+#avvisi .av-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+#avvisi .av-top strong { font-size: 1.2rem; }
+#avvisi p { margin: .7rem 0 1rem; color: var(--muted); }
+#avvisi .av-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    align-items: end;
+    gap: .8rem 1rem;
+}
+#avvisi label { display: grid; min-width: 0; gap: .3rem; font-size: .92rem; }
+#avvisi input, #avvisi select {
+    min-width: 0;
+    width: 100%;
+    min-height: 2.9rem;
+    padding: .5rem;
+    border-radius: .4rem;
+    border: 1px solid #808080;
+    color: var(--text);
+    background: var(--background);
+    font: inherit;
+    font-size: 1rem;
+}
+#avvisi button { cursor: pointer; min-height: 2.9rem; justify-content: center; }
+#av-reset { background: none; border: 0; padding: 0; font: inherit; color: var(--accent-strong); text-decoration: underline; }
+#av-toggle:hover { color: white; background: var(--primary-dark); }
+#avvisi #av-status { margin-top: 1.3rem; color: var(--text); font-weight: 600; }
+#avvisi #av-status[data-error] { color: #ffba9e; }
+#avvisi details { margin: 0; padding: .8rem 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+#avvisi summary { cursor: pointer; color: var(--accent-strong); }
+#avvisi summary span { display: block; color: var(--muted); font-weight: 400; font-size: .92rem; }
+#avvisi details[data-cancelled] summary { color: var(--muted); }
+#avvisi details p { margin-bottom: .2rem; color: var(--text); }

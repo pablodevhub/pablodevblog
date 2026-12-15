@@ -9,7 +9,17 @@ Apri `gestione.bat` con un doppio clic.
 3. Scegli la sezione e inserisci il titolo. Il wizard crea il file PHP, la cartella degli asset e la voce nel catalogo. Completa i testi, poi cambia `public_visible` da `false` a `true` nel catalogo per includere il contenuto nella prossima build.
 4. Genera solo `dist/`. Le date non valide, i link interni interrotti e le risorse mancanti bloccano la build. Titoli e descrizioni mancanti producono un avviso.
 
-Se sposti WAMP, imposta `DEVBLOG_WAMP_ROOT` o aggiorna `scripts/php.bat`.
+Se sposti WAMP o cambi versione di PHP, aggiorna `PHP_EXE` in `gestione.ini` nella radice del progetto. Indica il percorso completo di `php.exe` senza virgolette e senza spazi attorno al segno di uguale.
+
+## Flusso editoriale
+
+Per riprendere in una nuova conversazione nel progetto scrivi «Procediamo con il prossimo argomento». Le istruzioni in `AGENTS.md` rimandano al piano e allo storico in `storage/editoriale/`. Il file `inventario.json` viene rigenerato alla creazione di una bozza e dopo la build. Raccoglie i servizi e i contenuti non tecnici. La visibilità indica l'inclusione prevista nella build, senza confermare la pubblicazione.
+
+`storage/` rimane locale, fuori da Git e da dist. Se sposti il progetto, copia anche questa cartella per conservare le ricerche, il piano e lo storico. Le prove e i file temporanei vanno in `storage/tmp/`.
+
+Nel comando 3 i tipi 5 e 6 creano rispettivamente uno strumento gratuito e una pagina commerciale specifica. Scegli il servizio principale e il titolo. Il wizard stampa l'URL di anteprima e crea la bozza con il collegamento al servizio. Per gli strumenti prepara anche `strumento.js`. Nel frammento PHP usa `<?= $asset('esempio.xlsx') ?>` per riferirti ai file della voce. Sono ammessi anche PDF e CSV. Per personalizzare l'invito finale usa la chiave facoltativa `call` nel catalogo.
+
+Lo strumento compare in `/strumenti/<slug>/`. Il menu mostra Strumenti gratuiti quando almeno una voce è disponibile nella versione visualizzata. La pagina commerciale usa `/servizi/<slug>/` e si raggiunge dal servizio principale. Per entrambe puoi aggiungere `related` con i percorsi interni completi, slash finale incluso. Basta dichiarare ogni collegamento da un lato.
 
 ## Anteprima e build
 
@@ -22,9 +32,11 @@ cd /d "D:\SVL\web_site\php_devblog_public"
 scripts\build.bat
 ```
 
-`scripts\build.bat` usa il PHP attivo in WAMP portable. Una build riuscita sostituisce `dist/` e rimuove le pagine generate in precedenza. Pubblica solo `dist/`. L'indirizzo inserito in `CONTACT_EMAIL` sarà visibile nell'HTML pubblico.
+`scripts\build.bat` usa il PHP indicato in `gestione.ini`. Una build riuscita sostituisce `dist/` e rimuove le pagine generate in precedenza. Pubblica solo `dist/`. L'indirizzo inserito in `CONTACT_EMAIL` sarà visibile nell'HTML pubblico.
 
 ## Home
+
+Per selezionare un progetto o uno strumento aggiungi `'home_order' => 1,` nel relativo record. La Home mostra fino a tre elementi per gruppo, dal numero più basso. Ometti la chiave per escludere una voce. Per il blog compaiono automaticamente gli ultimi tre articoli. Le sezioni vuote e le bozze non compaiono nella Home pubblica.
 
 Nel `.env` usa `SITE_NAME` per il marchio e `HOME_INTRO` per il testo introduttivo. I tre servizi e i prezzi sono in `app/services.php`. `CONTACT_EMAIL` abilita i contatti e `YOUTUBE_URL` il canale nel footer. Per cambiare il colore primario del sito modifica `--accent` in `public/assets/site.css`.
 
@@ -32,6 +44,8 @@ Nel `.env` usa `SITE_NAME` per il marchio e `HOME_INTRO` per il testo introdutti
 
 | Sezione | Catalogo | File della pagina | Cartella degli asset |
 | --- | --- | --- | --- |
+| Strumenti | `content/strumenti/_catalog.php` | `content/strumenti/<id>-<slug>.php` | `public/assets/strumenti/<id>/` |
+| Pagine commerciali | `content/soluzioni/_catalog.php` | `content/soluzioni/<id>-<slug>.php` | `public/assets/soluzioni/<id>/` |
 | Blog | `content/blog/_catalog.php` | `content/blog/<id>-<slug>.php` | `public/assets/blog/<id>/` |
 | Blog tecnico | `content/blog-tecnico/_catalog.php` | `content/blog-tecnico/<id>-<slug>.php` | `public/assets/blog-tecnico/<id>/` |
 | Progetti | `content/progetti/_catalog.php` | `content/progetti/<id>-<slug>.php` | `public/assets/progetti/<id>/` |
@@ -43,7 +57,7 @@ Per i progetti commerciali usa `content/progetti/00001-progetto-di-test.php` com
 
 Nel catalogo di un progetto puoi sostituire `'media' => 'tools'` con `'media' => 'screen', 'image' => 'anteprima.webp', 'imageAlt' => 'Descrizione'`. Per collegare articoli e progetti aggiungi a una sola voce `'related' => ['/blog/slug-articolo/']`. Il collegamento è reciproco. Per collegare un servizio usa `'service' => 'applicazioni-web-su-misura'`, `realizzazione-siti-web` o `integrazione-intelligenza-artificiale`. I collegamenti alle bozze restano locali.
 
-Registra lo stesso slug come chiave in `_catalog.php` della stessa sezione e indica ID, titolo, data e dati della copertina. Usa `date` nel formato `YYYY-MM-DD` per l’ordinamento. `BLOG_PER_PAGE` imposta quante voci mostrare per pagina in tutte e quattro le sezioni.
+Registra lo stesso slug come chiave in `_catalog.php` della stessa sezione e indica ID, titolo, data e dati della copertina. Usa `date` nel formato `YYYY-MM-DD` per l’ordinamento. `BLOG_PER_PAGE` imposta quante voci mostrare per pagina negli elenchi paginati.
 
 L’articolo e il progetto di test si vedono nell’anteprima PHP. La build li esclude da `dist/`.
 

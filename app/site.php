@@ -9,10 +9,10 @@ function escape(string $value): string
 
 function siteEntries(): array
 {
-    return [...blogArticles(), ...projectEntries()];
+    return [...blogArticles(), ...projectEntries(), ...sectionEntries('strumenti'), ...sectionEntries('soluzioni')];
 }
 
-function siteMenus(): array
+function siteMenus(bool $hasTools): array
 {
     return [
         'main' => [
@@ -20,6 +20,7 @@ function siteMenus(): array
             '/chi-sono/' => 'Chi sono',
             sectionPath('blog') => SECTIONS['blog']['title'],
             sectionPath('progetti') => SECTIONS['progetti']['title'],
+            ...($hasTools ? [sectionPath('strumenti') => SECTIONS['strumenti']['title']] : []),
         ],
         'technical' => [
             sectionPath('blog-tecnico') => SECTIONS['blog-tecnico']['title'],
@@ -34,7 +35,7 @@ function sitePages(array $config, ?array $entries = null): array
         '/' => [
             'view' => 'home',
             'title' => $config['name'],
-            'lastModified' => '2026-12-13',
+            'lastModified' => '2026-12-15',
         ],
         '/chi-sono/' => [
             'view' => 'about',
@@ -57,13 +58,18 @@ function sitePages(array $config, ?array $entries = null): array
         $pages[servicePath($slug)] = [
             'view' => 'service', 'service' => $slug,
             'title' => $service['title'], 'description' => $service['description'],
-            'seoTitle' => $service['seoTitle'], 'lastModified' => '2026-12-13',
+            'seoTitle' => $service['seoTitle'], 'lastModified' => $service['lastModified'] ?? '2026-12-13',
         ];
     }
     $entries ??= siteEntries();
     $pages += sectionPages($entries, $config['perPage']);
+    $highlights = [];
     foreach ($entries as $entry) {
         $source = entryPath($entry);
+        if ($entry['section'] === 'blog' || (in_array($entry['section'], ['strumenti', 'progetti'], true)
+            && !empty($entry['home_order']))) {
+            $highlights[$entry['section']][] = $entry;
+        }
         $targets = $entry['related'] ?? [];
         if (!empty($entry['service'])) {
             $targets[] = servicePath($entry['service']);
@@ -79,12 +85,25 @@ function sitePages(array $config, ?array $entries = null): array
             $pages[$target]['related'][$source] = $entry['title'];
         }
     }
+    foreach (['progetti', 'strumenti', 'blog'] as $section) {
+        if (empty($highlights[$section])) {
+            continue;
+        }
+        usort($highlights[$section], static fn($a, $b) =>
+            ($section === 'blog' ? 0 : $a['home_order'] <=> $b['home_order'])
+            ?: strcmp($b['date'], $a['date']) ?: strcmp($b['id'], $a['id']));
+        $pages['/']['highlights'][$section] = array_slice($highlights[$section], 0, 3);
+    }
+    foreach ($pages as &$page) {
+        $page['hasTools'] = isset($pages['/strumenti/']);
+    }
+    unset($page);
     return $pages;
 }
 
-function notFoundPage(): array
+function notFoundPage(bool $hasTools = false): array
 {
-    return ['view' => 'not-found', 'title' => 'Pagina non trovata'];
+    return ['view' => 'not-found', 'title' => 'Pagina non trovata', 'hasTools' => $hasTools];
 }
 
 function renderPage(string $path, array $page, array $config): string
@@ -94,7 +113,7 @@ function renderPage(string $path, array $page, array $config): string
     $base = $page['view'] === 'not-found' ? rtrim(parse_url($config['url'], PHP_URL_PATH) ?? '', '/') . '/' : str_repeat('../', $depth);
     $link = static fn(string $target): string => escape(($base . ltrim($target, '/')) ?: './');
     $assetLink = static fn(string $file): string => $link(assetPath($file));
-    $menus = siteMenus();
+    $menus = siteMenus($page['hasTools']);
     $seo = pageSeo($path, $page, $config);
     $entry = $page['entry'] ?? null;
     $markup = $page['view'] === 'article'

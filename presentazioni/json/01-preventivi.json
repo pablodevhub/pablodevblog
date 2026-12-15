@@ -1,0 +1,106 @@
+{
+  "titolo": "Gestire i preventivi",
+  "slide": [
+    {
+      "tipo": "apertura",
+      "titolo": "Quanti preventivi aspettano una risposta?",
+      "testo": "Un metodo semplice per sapere chi ricontattare oggi.",
+      "parlato": "Hai inviato un preventivo una settimana fa. Oggi il cliente ti chiama e tu devi cercare l’ultima email per capire a che punto siete. Vediamo come tenere tutto sotto controllo con un semplice registro.\n\nIntanto mi presento, sono Pablo e mi occupo di sviluppo software per il web."
+    },
+    {
+      "tipo": "numero",
+      "titolo": "Partiamo da un esempio",
+      "valore": "12 su 30",
+      "testo": "Preventivi inviati e ancora in attesa di risposta.",
+      "parlato": "Immaginiamo una piccola impresa che questo mese ha inviato trenta preventivi. Dodici aspettano ancora una risposta. È un esempio con dati inventati. Per decidere chi chiamare oggi il totale da solo ci serve a poco."
+    },
+    {
+      "tipo": "punti",
+      "titolo": "Tre dati da annotare",
+      "punti": [
+        "Lo stato del preventivo",
+        "La data dell’ultimo contatto",
+        "La prossima azione e chi se ne occupa"
+      ],
+      "progressivo": true,
+      "parlato": [
+        "Per ogni cliente comincio dallo stato. Una bozza e un’offerta già inviata richiedono due azioni diverse.",
+        "Aggiungo l’ultimo contatto. Se il cliente mi ha chiesto tempo ieri, oggi evito di disturbarlo.",
+        "Infine scrivo cosa fare, quando e chi lo farà. Per esempio, venerdì Anna chiama il cliente per concordare il sopralluogo."
+      ]
+    },
+    {
+      "tipo": "confronto",
+      "titolo": "Da un appunto a un impegno",
+      "sinistra": {
+        "titolo": "Appunto generico",
+        "punti": [
+          "Rossi · cucina",
+          "Preventivo inviato",
+          "Da risentire"
+        ]
+      },
+      "destra": {
+        "titolo": "Azione programmata",
+        "punti": [
+          "Rossi · cucina",
+          "Inviato il 10 dicembre",
+          "Anna chiama il 15 dicembre"
+        ]
+      },
+      "progressivo": true,
+      "parlato": [
+        "Se scrivo soltanto da risentire, devo comunque ricordarmi chi e quando.",
+        "Qui invece la prossima mossa è chiara anche a un collega che apre il registro per la prima volta."
+      ]
+    },
+    {
+      "tipo": "barre",
+      "titolo": "Chi ricontattare oggi?",
+      "etichetta": "12 preventivi aperti · esempio",
+      "dati": [
+        {
+          "nome": "In ritardo",
+          "valore": 2
+        },
+        {
+          "nome": "Oggi",
+          "valore": 4
+        },
+        {
+          "nome": "Più avanti",
+          "valore": 6
+        }
+      ],
+      "progressivo": true,
+      "parlato": [
+        "Parto dai due contatti che hanno già superato la data prevista.",
+        "Aggiungo le quattro chiamate previste per oggi.",
+        "Gli altri sei possono aspettare. Abbiamo dimezzato l’elenco da esaminare per questa mattina."
+      ]
+    },
+    {
+      "tipo": "percorso",
+      "titolo": "La routine del mattino",
+      "punti": [
+        "Filtra per data",
+        "Contatta il cliente",
+        "Annota l’esito",
+        "Fissa il prossimo passo"
+      ],
+      "progressivo": true,
+      "parlato": [
+        "Apro il registro e filtro le scadenze fino a oggi.",
+        "Guardo gli appunti prima di chiamare.",
+        "Aggiorno subito lo stato dopo la telefonata.",
+        "Se la pratica rimane aperta, scelgo la prossima data."
+      ]
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Prova con i tuoi ultimi cinque preventivi.",
+      "testo": "Per ciascuno, indica la prossima azione.",
+      "parlato": "Puoi fare questa prova con il foglio che usi già. Se invece più persone seguono gli stessi clienti e le informazioni iniziano a perdersi, sul mio sito trovi come contattarmi per valutare insieme una soluzione."
+    }
+  ]
+}

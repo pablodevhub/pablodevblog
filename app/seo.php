@@ -110,14 +110,20 @@ function structuredData(array $page, array $config, array $seo): array
             'image' => $seo['openGraph']['og:image'], 'datePublished' => $page['entry']['date'],
             'dateModified' => $page['lastModified'],
         ],
-        'service' => ['@type' => 'Service', 'name' => $page['title'], 'provider' => $brand, 'areaServed' => 'Italia'],
+        'service', 'solution' => ['@type' => 'Service', 'name' => $page['title'], 'provider' => $brand, 'areaServed' => 'Italia'],
+        'tool' => ['@type' => 'WebApplication', 'name' => $page['title'], 'publisher' => $brand,
+            'isAccessibleForFree' => true, 'operatingSystem' => 'Any', 'applicationCategory' => 'BusinessApplication'],
         default => ['@type' => 'WebPage', 'name' => $page['title']],
     };
     $graph = [$item + ['url' => $seo['canonical'], 'description' => $seo['description']]];
     if ($page['view'] !== 'home') {
         $trail = [$base . '/' => 'Home'];
-        if ($page['view'] === 'service') {
+        if (in_array($page['view'], ['service', 'solution'], true)) {
             $trail[$base . '/servizi/'] = 'Servizi';
+            if ($page['view'] === 'solution') {
+                $parent = $page['entry']['service'];
+                $trail[$base . servicePath($parent)] = SERVICES[$parent]['title'];
+            }
         } elseif (isset($page['section'])) {
             $trail[$base . sectionPath($page['section'])] = SECTIONS[$page['section']]['title'];
         }

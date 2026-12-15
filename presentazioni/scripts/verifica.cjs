@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const R = require('../slide.js');
+const read = file=>fs.readFileSync(__dirname+'/../json/'+file,'utf8');
+const input = read('01-preventivi.json');
+const a = R.parse(input);
+const b = R.parse(read('02-con-immagine.json'));
+assert.equal(new Set([...a.slide,...b.slide].map(s=>s.tipo)).size,8);
+assert.equal(R.sequence(a).length,15);
+assert.equal(R.sequence(a)[4].s.parlato[2],a.slide[2].parlato[2]);
+assert.deepEqual(R.parse('```json\n'+input+'\n```'),a);
+assert.throws(()=>R.parse(input.replace('apertura','inventata')),/Slide 1/);
+assert.throws(()=>R.parse(input.replace('"valore": 2','"valore": -2')),/Slide 5/);
+assert.throws(()=>R.parse(input.replace('"progressivo": true','"progressivo": false')),/Slide 3/);
+assert.throws(()=>R.parse('{}'));
+console.log('OK · 8 layout, 15 passi, note, Markdown e input non validi');

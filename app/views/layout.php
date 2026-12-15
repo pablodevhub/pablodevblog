@@ -47,7 +47,11 @@
         </div>
     </header>
     <main id="main-content" class="shell main-content">
-        <?php require __DIR__ . '/' . $page['view'] . '.php'; ?>
+        <?php if (in_array($page['view'], ['tool', 'solution'], true)): ?>
+            <?php require __DIR__ . '/resource.php'; ?>
+        <?php else: ?>
+            <?php require __DIR__ . '/' . $page['view'] . '.php'; ?>
+        <?php endif; ?>
     </main>
     <?php require __DIR__ . '/footer.php'; ?>
 </body>

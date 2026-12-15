@@ -29,7 +29,7 @@ try {
     }
     if ($page === null) {
         http_response_code(404);
-        $page = notFoundPage();
+        $page = notFoundPage(isset($pages['/strumenti/']));
     }
 
     header('Content-Type: text/html; charset=UTF-8');

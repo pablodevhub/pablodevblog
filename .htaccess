@@ -2,6 +2,6 @@ RewriteEngine On
 
 # WAMP uses the project root. Only serve static files from public/ and send page routes to PHP.
 RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
-RewriteRule ^([a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*/[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.(?:avif|css|gif|ico|jpe?g|js|png|svg|txt|webp|woff2|zip))$ public/$1 [END]
-RewriteRule ^(?:|index\.php|chi-sono/?|servizi(?:/[a-z0-9-]+)?/?|(?:blog(?:-tecnico)?|progetti(?:-tecnici)?)(?:/[a-z0-9-]+){0,2}/?)$ public/index.php [END]
+RewriteRule ^(assets/(?:[a-z0-9][a-z0-9-]*/)*[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.(?:avif|css|gif|ico|jpe?g|js|png|svg|txt|webp|woff2|zip|pdf|xlsx|docx|csv))$ public/$1 [END]
+RewriteRule ^(?:|index\.php|chi-sono/?|servizi(?:/[a-z0-9-]+)?/?|(?:strumenti|blog(?:-tecnico)?|progetti(?:-tecnici)?)(?:/[a-z0-9-]+){0,2}/?)$ public/index.php [END]
 RewriteRule ^ - [F]

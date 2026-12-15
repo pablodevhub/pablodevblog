@@ -27,7 +27,7 @@ function contentAsset(array $entry, string $file): string
 function isPublicAsset(string $file): bool
 {
     return preg_match(
-        '~^(?:[a-z0-9][a-z0-9-]*/)*[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.(?:avif|css|gif|ico|jpe?g|js|png|svg|txt|webp|woff2|zip)$~D',
+        '~^(?:[a-z0-9][a-z0-9-]*/)*[a-zA-Z0-9_-][a-zA-Z0-9._-]*\.(?:avif|css|gif|ico|jpe?g|js|png|svg|txt|webp|woff2|zip|pdf|xlsx|docx|csv)$~D',
         $file,
     ) === 1;
 }

@@ -1,0 +1,23 @@
+{
+  "titolo": "Il sito visto dal telefono",
+  "slide": [
+    {
+      "tipo": "apertura",
+      "titolo": "Il tuo cliente sa dove cliccare?",
+      "testo": "Una prova da fare sullo smartphone.",
+      "parlato": "Oggi proviamo a chiedere un preventivo dal telefono. Vediamo cosa rende facile o difficile questo passaggio."
+    },
+    {
+      "tipo": "immagine",
+      "titolo": "Un’azione ben visibile",
+      "testo": "Il pulsante indica cosa accadrà dopo il clic.",
+      "file": "03-esempio.png",
+      "parlato": "In questa schermata di esempio l’artigiano indica dove lavora e invita a richiedere un sopralluogo. Il visitatore capisce subito se il servizio è disponibile nella sua zona."
+    },
+    {
+      "tipo": "chiusura",
+      "titolo": "Provalo dal telefono.",
+      "parlato": "Apri il tuo sito e prova a contattarti come farebbe un nuovo cliente."
+    }
+  ]
+}
