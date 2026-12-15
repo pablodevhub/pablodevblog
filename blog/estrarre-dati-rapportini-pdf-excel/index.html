@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Come estrarre dati da più PDF e organizzarli in Excel con l’intelligenza artificiale | Pablo Servizi Web</title>
+            <meta name="description" content="Prova a estrarre ore e materiali da tre rapportini PDF con ChatGPT. Scarica i documenti e confronta il risultato con il file Excel di esempio.">
+                    <link rel="canonical" href="https://pabloserviziweb.com/blog/estrarre-dati-rapportini-pdf-excel/">
+                <meta property="og:type" content="article">
+            <meta property="og:locale" content="it_IT">
+            <meta property="og:site_name" content="Pablo Servizi Web">
+            <meta property="og:title" content="Come estrarre dati da più PDF e organizzarli in Excel con l’intelligenza artificiale | Pablo Servizi Web">
+            <meta property="og:description" content="Prova a estrarre ore e materiali da tre rapportini PDF con ChatGPT. Scarica i documenti e confronta il risultato con il file Excel di esempio.">
+            <meta property="og:url" content="https://pabloserviziweb.com/blog/estrarre-dati-rapportini-pdf-excel/">
+            <meta property="og:image" content="https://pabloserviziweb.com/assets/blog/00010/copertina.webp">
+            <meta property="article:published_time" content="2026-12-15T00:00:00+01:00">
+                <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Come estrarre dati da più PDF e organizzarli in Excel con l’intelligenza artificiale","author":{"@type":"Organization","name":"Pablo Servizi Web","url":"https://pabloserviziweb.com/"},"image":"https://pabloserviziweb.com/assets/blog/00010/copertina.webp","datePublished":"2026-12-15","dateModified":"2026-12-15","url":"https://pabloserviziweb.com/blog/estrarre-dati-rapportini-pdf-excel/","description":"Prova a estrarre ore e materiali da tre rapportini PDF con ChatGPT. Scarica i documenti e confronta il risultato con il file Excel di esempio."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pabloserviziweb.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pabloserviziweb.com/blog/"},{"@type":"ListItem","position":3,"name":"Come estrarre dati da più PDF e organizzarli in Excel con l’intelligenza artificiale","item":"https://pabloserviziweb.com/blog/estrarre-dati-rapportini-pdf-excel/"}]}]}</script>
+        <link rel="icon" type="image/webp" href="../../assets/logo.webp">
+    <link rel="stylesheet" href="../../assets/icons/icons.css?v=1797166479">
+    <link rel="stylesheet" href="../../assets/site.css?v=1797353732">
+            <script src="../../assets/copy-code.js" defer></script>
+            </head>
+<body>
+    <a class="skip-link" href="#main-content">Vai al contenuto</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="../../">
+                <img src="../../assets/logo.webp" width="32" height="32" alt="">
+                Pablo Servizi Web            </a>
+            <nav aria-label="Menu principale">
+                    <a href="../../servizi/">Servizi</a>
+    <a href="../../chi-sono/">Chi sono</a>
+    <a href="../../blog/" aria-current="location">Blog</a>
+    <a href="../../progetti/">Progetti</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main-content" class="shell main-content">
+                    <article class="reading-column">
+    <a class="back-link" href="../../blog/">
+        <span class="icon icon-arrow-left" aria-hidden="true"></span> Torna al blog    </a>
+    <header class="article-header">
+        <h1>Come estrarre dati da più PDF e organizzarli in Excel con l’intelligenza artificiale</h1>
+        <time datetime="2026-12-15">15/12/2026</time>
+    </header>
+    <img class="featured-image"
+    src="../../assets/blog/00010/copertina.webp"
+    alt="Tre rapportini di intervento e una lente che evidenzia un dato da controllare nel foglio Excel">
+            <nav class="table-of-contents" aria-labelledby="article-toc">
+            <p id="article-toc">In questo articolo</p>
+            <ul>
+                                    <li>
+                        <a href="#scarica-i-tre-rapportini-di-intervento">Scarica i tre rapportini di intervento</a>
+                    </li>
+                                    <li>
+                        <a href="#il-prompt-per-estrarre-ore-e-materiali-in-excel">Il prompt per estrarre ore e materiali in Excel</a>
+                    </li>
+                                    <li>
+                        <a href="#perch%C3%A9-tenere-separate-le-ore-e-i-materiali">Perché tenere separate le ore e i materiali</a>
+                    </li>
+                                    <li>
+                        <a href="#confronta-il-risultato-con-il-file-excel-di-esempio">Confronta il risultato con il file Excel di esempio</a>
+                    </li>
+                                    <li>
+                        <a href="#quando-conviene-cambiare-il-modulo-di-partenza">Quando conviene cambiare il modulo di partenza</a>
+                    </li>
+                            </ul>
+        </nav>
+            <div class="article-body">
+        <p>Nel rapportino di Luca compaiono due quantità di cavo di rete. Ha usato 8 metri per il lavoro di oggi
+e il cliente gli ha chiesto un preventivo per altri 12. Se nel riepilogo Excel finiscono tutti e 20,
+l’ufficio registra come consumato anche il cavo rimasto in magazzino.</p>
+
+<p>Ho preparato tre rapportini PDF per provare a estrarre ore e materiali con ChatGPT.
+Puoi confrontare il risultato con un file Excel che ho compilato a parte.
+Per uno dei tre interventi ho lasciato vuota la cella delle ore.</p>
+
+<h2 id="scarica-i-tre-rapportini-di-intervento">Scarica i tre rapportini di intervento</h2>
+
+<p>I nomi e i dati sono fittizi. Ogni PDF ha una sola pagina con testo selezionabile.
+Il primo riporta gli orari in una scheda, il secondo è scritto come una breve relazione,
+il terzo riguarda una squadra di due persone.</p>
+
+<ul>
+    <li><a href="../../assets/blog/00010/rapportino-101.pdf" download="">
+        <span class="icon icon-download" aria-hidden="true"></span> R-101 · Sostituzione dei filtri (PDF)</a></li>
+    <li><a href="../../assets/blog/00010/rapportino-102.pdf" download="">
+        <span class="icon icon-download" aria-hidden="true"></span> R-102 · Collegamento di rete (PDF)</a></li>
+    <li><a href="../../assets/blog/00010/rapportino-103.pdf" download="">
+        <span class="icon icon-download" aria-hidden="true"></span> R-103 · Montaggio delle mensole (PDF)</a></li>
+</ul>
+
+<h2 id="il-prompt-per-estrarre-ore-e-materiali-in-excel">Il prompt per estrarre ore e materiali in Excel</h2>
+
+<p>Allega i tre PDF alla stessa conversazione in ChatGPT e incolla il testo qui sotto.
+Per questa prova usa solo i file di esempio. Tieni da parte il mio Excel per il confronto finale.</p>
+
+<pre class="article-prompt"><code>Leggi i tre rapportini PDF allegati e prepara un file Excel con due fogli.
+
+Nel foglio Interventi crea una riga per rapportino con queste colonne:
+Rapporto, Data, Cliente, Tecnici, Attività, Ore, Esito.
+
+Usa il codice del rapportino come riferimento. Scrivi le ore di lavoro
+complessive come numeri decimali. Se hai inizio, fine e pausa, calcola
+la durata. Se il tempo indicato per una squadra è ambiguo, lascia vuota
+la cella Ore e scrivi “Da verificare” in Esito. Spiega in una nota
+quale domanda rivolgere ai tecnici. Per i dati chiari scrivi “Verificato”.
+Somma solo le ore verificate e indica se il totale è parziale.
+
+Nel foglio Materiali crea una riga per ogni materiale usato con le colonne:
+Rapporto, Materiale, Quantità, Unità.
+Escludi i materiali solo proposti o da preventivare. Riporta una sola
+volta le quantità usate dalla squadra. Non sommare unità diverse.
+
+Se non puoi creare un file Excel, restituisci le due tabelle separate
+con una tabulazione tra le colonne, da incollare in Excel.</code></pre>
+
+<p>Se ottieni le due tabelle in formato testo, apri una cartella di lavoro vuota e incolla ciascuna
+tabella nella cella A1 di un foglio diverso. Controlla che Excel riconosca le ore come numeri prima di sommarle.</p>
+
+<h2 id="perché-tenere-separate-le-ore-e-i-materiali">Perché tenere separate le ore e i materiali</h2>
+
+<p>Nel primo intervento Anna usa due filtri e un metro e mezzo di guarnizione. Se scrivo una riga per
+ogni materiale e ripeto su entrambe le righe le sue due ore e mezza, a fine mese Excel mi conta cinque ore.</p>
+
+<p>Per questo registrerei la durata una volta sola nel foglio Interventi. Nel foglio Materiali posso aggiungere
+tutte le righe che servono. Il codice R-101 mi permette di risalire al lavoro di Anna.</p>
+
+<h2 id="confronta-il-risultato-con-il-file-excel-di-esempio">Confronta il risultato con il file Excel di esempio</h2>
+
+<p><a href="../../assets/blog/00010/riscontro-rapportini.xlsx" download="">
+    <span class="icon icon-download" aria-hidden="true"></span> Scarica il risultato atteso con le note di controllo (Excel)</a></p>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Ore di lavoro ricavabili dai tre PDF"><table>
+    <caption>Ore di lavoro ricavabili dai tre PDF</caption>
+    <thead>
+        <tr><th scope="col">Rapporto</th><th scope="col">Dato originale</th><th scope="col">Ore in Excel</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">R-101</th><td>Dalle 8:30 alle 11:00 senza pausa</td><td>2,5</td></tr>
+        <tr><th scope="row">R-102</th><td>1 ora e 45 minuti</td><td>1,75</td></tr>
+        <tr><th scope="row">R-103</th><td>Anna e Luca, 3 ore</td><td>Cella vuota</td></tr>
+    </tbody>
+</table></div>
+
+<p>Il totale parziale è di <strong>4,25 ore, cioè 4 ore e 15 minuti</strong>.
+Nel foglio Materiali dovresti trovare cinque righe. Alla voce Cavo di rete controlla che figurino
+solo gli otto metri utilizzati da Luca.</p>
+
+<p>Per chiudere il terzo rapportino chiederei ad Anna e Luca se hanno lavorato tre ore a testa
+oppure tre ore in tutto. Nel primo caso il totale dei tre interventi sale a 10,25 ore, nel secondo a 7,25.
+Scrivere zero nella cella vuota farebbe sembrare concluso un controllo ancora da fare.</p>
+
+<h2 id="quando-conviene-cambiare-il-modulo-di-partenza">Quando conviene cambiare il modulo di partenza</h2>
+
+<p>Se ricevi rapportini da fornitori diversi, puoi usare l’AI per riportarli nello stesso formato
+e poi controllare i dati sui PDF originali. Se invece decidi tu come i tecnici compilano la scheda,
+nel terzo rapporto aggiungerei una riga per ciascun tecnico con le sue ore.</p>
+
+<p>Con un modulo che salva già questi dati in colonne separate, puoi esportarli direttamente in Excel.
+Il PDF può rimanere la copia da consegnare al cliente.</p>
+
+<p>Se vuoi valutare come automatizzare questo passaggio nel tuo ufficio, scrivimi quali dati ricopi
+dai rapportini e in quale programma devono finire. Basta descrivere le colonne, senza inviare documenti dei clienti.</p>
+    </div>
+            <section>
+        <h2>Approfondimenti</h2>
+        <ul>
+                            <li><a href="../../blog/rapportino-intervento-excel/">Rapportino di intervento tecnico in Excel con modello gratuito da scaricare</a></li>
+                            <li><a href="../../servizi/integrazione-intelligenza-artificiale/">Formazione e integrazione AI</a></li>
+                    </ul>
+    </section>
+</article>
+            </main>
+    <footer class="site-footer">
+    <div class="shell footer-inner">
+        <div class="footer-columns">
+            <div class="footer-profile">
+                <a class="brand" href="../../">
+                    <img src="../../assets/logo.webp" width="40" height="40" alt="">
+                    Pablo Servizi Web                </a>
+                <p>Realizzo siti web, applicazioni su misura e integrazioni AI per professionisti e piccole imprese.</p>
+                                    <ul class="footer-contact" aria-label="Contatti">
+                                                    <li>
+                                <a href="mailto:pablodev@outlook.it">
+                                    <span class="icon icon-envelope" aria-hidden="true"></span>
+                                    pablodev@outlook.it                                </a>
+                            </li>
+                                                                            <li>
+                                <a href="https://www.youtube.com/@pabloserviziweb" target="_blank" rel="noopener noreferrer">
+                                    <span class="icon icon-youtube" aria-hidden="true"></span> YouTube
+                                </a>
+                            </li>
+                                            </ul>
+                            </div>
+            <div class="footer-navigation">
+                <nav aria-labelledby="footer-main">
+                    <h2 id="footer-main">Esplora il sito</h2>
+                        <a href="../../servizi/">Servizi</a>
+    <a href="../../chi-sono/">Chi sono</a>
+    <a href="../../blog/" aria-current="location">Blog</a>
+    <a href="../../progetti/">Progetti</a>
+                </nav>
+                <nav class="footer-technical" aria-labelledby="footer-technical">
+                    <h2 id="footer-technical">Per sviluppatori</h2>
+                        <a href="../../blog-tecnico/">Blog tecnico</a>
+    <a href="../../progetti-tecnici/">Progetti tecnici</a>
+                </nav>
+            </div>
+        </div>
+        <p class="footer-copyright">&copy; 2026 Pablo Servizi Web. Tutti i diritti riservati.</p>
+    </div>
+</footer>
+</body>
+</html>

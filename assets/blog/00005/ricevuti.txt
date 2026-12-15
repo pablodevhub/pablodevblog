@@ -1,0 +1,8 @@
+Nomi degli allegati ricevuti | Esercitazione con dati fittizi
+Lo studio ha ricevuto questi cinque file. Il contenuto non è disponibile per il confronto.
+
+estratto_conto_1842_marzo_2027.pdf
+estratto_conto_7260_febbraio_2027.pdf
+Carta_Blu_fattura_48_12-03-2027.pdf
+scansione_24-03-2027.pdf
+riepilogo_incassi_marzo_2027.xlsx

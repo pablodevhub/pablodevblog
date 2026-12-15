@@ -18,7 +18,7 @@
                 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Ambiente LAMP locale con Docker su Linux: PHP, MariaDB, phpMyAdmin e backup con script","author":{"@type":"Organization","name":"Pablo Servizi Web","url":"https://pabloserviziweb.com/"},"image":"https://pabloserviziweb.com/assets/blog-tecnico/00020/cover.webp","datePublished":"2026-12-08","dateModified":"2026-12-08","url":"https://pabloserviziweb.com/blog-tecnico/ambiente-lamp-docker-linux-php-mariadb-backup/","description":"Guida pratica per costruire un ambiente di sviluppo LAMP con Docker su Linux: Apache e PHP con errori sempre visibili, MariaDB, phpMyAdmin, Composer, Sass, Node con nvm, log sull’host, backup e restore."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pabloserviziweb.com/"},{"@type":"ListItem","position":2,"name":"Blog tecnico","item":"https://pabloserviziweb.com/blog-tecnico/"},{"@type":"ListItem","position":3,"name":"Ambiente LAMP locale con Docker su Linux: PHP, MariaDB, phpMyAdmin e backup con script","item":"https://pabloserviziweb.com/blog-tecnico/ambiente-lamp-docker-linux-php-mariadb-backup/"}]}]}</script>
         <link rel="icon" type="image/webp" href="../../assets/logo.webp">
     <link rel="stylesheet" href="../../assets/icons/icons.css?v=1797166479">
-    <link rel="stylesheet" href="../../assets/site.css?v=1797166519">
+    <link rel="stylesheet" href="../../assets/site.css?v=1797353732">
             <script src="../../assets/copy-code.js" defer></script>
             </head>
 <body>
@@ -37,7 +37,7 @@
         </div>
     </header>
     <main id="main-content" class="shell main-content">
-        <article class="reading-column">
+                    <article class="reading-column">
     <a class="back-link" href="../../blog-tecnico/">
         <span class="icon icon-arrow-left" aria-hidden="true"></span> Torna al blog tecnico    </a>
     <header class="article-header">
@@ -81,10 +81,16 @@
                         <a href="#primo-avvio">Primo avvio</a>
                     </li>
                                     <li>
+                        <a href="#applicare-le-modifiche-ai-file-di-configurazione">Applicare le modifiche ai file di configurazione</a>
+                    </li>
+                                    <li>
                         <a href="#il-problema-di-wordpress-errore-rest-api-in-site-health">Il problema di WordPress: errore REST API in Site Health</a>
                     </li>
                                     <li>
                         <a href="#lib-sh-funzioni-condivise">lib.sh: funzioni condivise</a>
+                    </li>
+                                    <li>
+                        <a href="#lo-script-di-gestione">Lo script di gestione</a>
                     </li>
                                     <li>
                         <a href="#aggiungere-un-sito-a-mano">Aggiungere un sito a mano</a>
@@ -105,10 +111,37 @@
                         <a href="#dove-sono-i-log">Dove sono i log</a>
                     </li>
                                     <li>
-                        <a href="#allegati">Allegati</a>
+                        <a href="#avvertenze-sull-ambiente-di-sviluppo">Avvertenze sull’ambiente di sviluppo</a>
                     </li>
                                     <li>
-                        <a href="#avvertenze">Avvertenze</a>
+                        <a href="#lamp-prod-la-versione-per-la-produzione">Lamp_prod: la versione per la produzione</a>
+                    </li>
+                                    <li class="toc-subheading">
+                        <a href="#le-differenze-in-sintesi">Le differenze in sintesi</a>
+                    </li>
+                                    <li class="toc-subheading">
+                        <a href="#il-proxy-https">Il proxy HTTPS</a>
+                    </li>
+                                    <li class="toc-subheading">
+                        <a href="#apache-dietro-il-proxy">Apache dietro il proxy</a>
+                    </li>
+                                    <li class="toc-subheading">
+                        <a href="#php-in-produzione">PHP in produzione</a>
+                    </li>
+                                    <li class="toc-subheading">
+                        <a href="#il-file-env-di-produzione">Il file .env di produzione</a>
+                    </li>
+                                    <li class="toc-subheading">
+                        <a href="#script-e-libreria">Script e libreria</a>
+                    </li>
+                                    <li class="toc-subheading">
+                        <a href="#mettere-online-un-sito">Mettere online un sito</a>
+                    </li>
+                                    <li class="toc-subheading">
+                        <a href="#cose-da-tenere-presente">Cose da tenere presente</a>
+                    </li>
+                                    <li>
+                        <a href="#allegati">Allegati</a>
                     </li>
                             </ul>
         </nav>
@@ -160,7 +193,14 @@
   È l’unico punto in cui si definiscono porte, versione di PHP e credenziali. Lo leggono sia
   <code>docker compose</code> sia gli script. Il formato è <code>CHIAVE=valore</code>, senza spazi attorno
   al segno uguale e senza sezioni <code>[nome]</code>, che Compose non accetta. Nei valori evita i caratteri
-  <code>$</code> e <code>#</code>.
+  <code>$</code> e <code>#</code>, con l’unica eccezione di <code>$HOME</code> all’inizio di
+  <code>PATH_BACKUP</code>.
+</p>
+<p>
+  I backup finiscono tutti sotto <code>PATH_BACKUP</code>, che di default è <code>$HOME/_backup</code>. Le cartelle
+  dei backup specifici (<code>DB_PATH_BACKUP</code>, <code>WWW_PATH_BACKUP</code>, <code>WP_PATH_BACKUP</code>),
+  se lasciate vuote, sono sottocartelle di quella radice: <code>dbs</code>, <code>www</code> e
+  <code>wordpress</code>.
 </p>
 <p>
   La password del database qui è un segnaposto: sostituiscila con una tua. Vale al primo avvio, cioè quando
@@ -171,7 +211,7 @@
 # credenziali e parametri: li leggono docker compose e tutti gli script.
 # Formato: CHIAVE=valore (senza spazi attorno al "="). I commenti iniziano con "#".
 # NON usare sezioni [nome] né commenti ";" : docker compose non le accetta.
-# Nei valori evitare $ e # (e spazi senza virgolette).
+# Nei valori evitare $ e # (e spazi senza virgolette); unica eccezione: $HOME all'inizio di PATH_BACKUP.
 # =====================================================================
 
 # ---- Utente dell'host (per i permessi dei file creati dai container) ----
@@ -199,13 +239,18 @@ DB_USER=root
 DB_PASSWORD=CAMBIA_QUESTA_PASSWORD
 
 # ---- [backup] ----
-# PATH_BACKUP: percorso ASSOLUTO della cartella dei backup; se non esiste viene creata.
-# Se vuoto: $HOME/_backup/lamp
-PATH_BACKUP=
+# PATH_BACKUP: cartella radice di tutti i backup; percorso ASSOLUTO (all'inizio si può usare $HOME).
+# Se non esiste viene creata. Predefinito: $HOME/_backup. Le cartelle dei backup specifici qui sotto,
+# se lasciate vuote, sono sottocartelle di questa.
+PATH_BACKUP=$HOME/_backup
 # DB_PATH_BACKUP: percorso ASSOLUTO della cartella dei backup di tutti i database (lamp_gestione.sh,
-# opzione 8); se non esiste viene creata. Ogni backup crea al suo interno una cartella con data e ora.
+# opzione 9); se non esiste viene creata. Ogni backup crea al suo interno una cartella con data e ora.
 # Se vuoto: &lt;PATH_BACKUP&gt;/dbs
 DB_PATH_BACKUP=
+# WWW_PATH_BACKUP: percorso ASSOLUTO della cartella dei backup di www e dei file conf di Apache
+# (lamp_gestione.sh, opzione 11); se non esiste viene creata. Ogni backup crea al suo interno una
+# cartella con data e ora. Se vuoto: &lt;PATH_BACKUP&gt;/www
+WWW_PATH_BACKUP=
 # Formato degli archivi: zip | bz2 | 7z
 BACKUP_FORMAT=bz2
 
@@ -602,6 +647,20 @@ docker compose ps</code></pre>
   <li><code>http://localhost:8000</code>: phpMyAdmin.</li>
 </ul>
 
+<h2 id="applicare-le-modifiche-ai-file-di-configurazione">Applicare le modifiche ai file di configurazione</h2>
+<p>
+  Il <code>php.ini-custom</code> e il <code>Dockerfile</code> sono copiati dentro l’immagine al momento della build:
+  fermare e riavviare i container non basta, perché riusano la stessa immagine. Dopo ogni modifica a questi file, a
+  <code>docker-compose.yml</code> o al <code>.env</code> si usa la voce 5 del menu, che equivale a questo comando:
+</p>
+<pre><code>docker compose up -d --build</code></pre>
+<p>
+  Il comando usa la cache di build, ricostruisce solo Apache se serve e ricrea solo i container la cui
+  configurazione è cambiata. Non tocca il volume del database né le cartelle <code>www/</code> e
+  <code>logs/</code>. Per verificare un valore di PHP:
+</p>
+<pre><code>docker exec lamp_apache php -i | grep -E "upload_max_filesize|post_max_size"</code></pre>
+
 <h2 id="il-problema-di-wordpress-errore-rest-api-in-site-health">Il problema di WordPress: errore REST API in Site Health</h2>
 <p>
   Con un sito WordPress su questo ambiente, il pannello Site Health può segnalare un errore sulla REST API.
@@ -644,15 +703,17 @@ docker compose ps</code></pre>
 
 <h2 id="lib-sh-funzioni-condivise">lib.sh: funzioni condivise</h2>
 <p>
-  Nei miei script la gestione degli alias è automatica. La libreria <code>lib.sh</code> viene caricata con
-  <code>source</code> dagli script di gestione e di backup, che prima definiscono la variabile
-  <code>LAMP_DIR</code> (la cartella dell’ambiente). Contiene:
+  Gli script di gestione e di backup caricano la libreria <code>lib.sh</code> con <code>source</code>. Prima
+  ricavano da soli la cartella dell’ambiente dalla posizione dello script (variabile <code>LAMP_DIR</code>), quindi
+  la cartella può chiamarsi come vuoi e stare ovunque. La libreria contiene:
 </p>
 <ul>
-  <li>la lettura dei valori dal <code>.env</code> senza eseguirlo (<code>env_get</code>);</li>
+  <li>
+    la lettura dei valori dal <code>.env</code> senza eseguirlo (<code>env_get</code>) e il controllo che il file
+    esista (<code>require_env</code>);
+  </li>
+  <li>i percorsi delle cartelle dei backup, con l’espansione di <code>$HOME</code> all’inizio del percorso;</li>
   <li>le funzioni per creare ed estrarre archivi in formato zip, tar.bz2 o 7z, secondo <code>BACKUP_FORMAT</code>;</li>
-  <li>i percorsi delle cartelle dei backup, letti da <code>PATH_BACKUP</code>, <code>WP_PATH_BACKUP</code> e
-    <code>DB_PATH_BACKUP</code>;</li>
   <li>i comandi per interrogare MariaDB nel container;</li>
   <li>
     <code>apache_sync_aliases</code>, che legge il <code>ServerName</code> di ogni virtual host, rigenera il file
@@ -694,6 +755,14 @@ env_get() {
     printf '%s' "$v"
 }
 
+# Il file .env è fornito con l'ambiente: se manca ci si ferma
+require_env() {
+    if [ ! -f "$LAMP_DIR/.env" ]; then
+        echo "ERRORE: file .env non trovato in $LAMP_DIR (è incluso nello zip dell'ambiente: ripristinalo)" &gt;&amp;2
+        exit 1
+    fi
+}
+
 # Carica le credenziali del database dal .env nelle variabili DB_USER, DB_PASS, DB_PORT
 lamp_load_db_config() {
     DB_USER="$(env_get DB_USER root)"
@@ -713,6 +782,12 @@ lamp_load_db_config() {
 # resolve_dir NOME_CHIAVE PERCORSO -&gt; stampa il percorso (senza "/" finale) dopo averlo creato
 resolve_dir() {
     local key="$1" p="$2"
+    # $HOME, ${HOME} o ~ all'inizio del percorso valgono la home dell'utente corrente
+    case "$p" in
+        '$HOME'|'$HOME/'*)     p="$HOME${p#\$HOME}" ;;
+        '${HOME}'|'${HOME}/'*) p="$HOME${p#\$\{HOME\}}" ;;
+        '~'|'~/'*)             p="$HOME${p#\~}" ;;
+    esac
     case "$p" in
         /*) ;;
         *) echo "ERRORE: $key nel file .env deve essere un percorso assoluto (valore: '$p')" &gt;&amp;2; return 1 ;;
@@ -724,7 +799,7 @@ resolve_dir() {
 }
 
 lamp_backup_dir() {
-    resolve_dir PATH_BACKUP "$(env_get PATH_BACKUP "$HOME/_backup/lamp")"
+    resolve_dir PATH_BACKUP "$(env_get PATH_BACKUP "$HOME/_backup")"
 }
 
 # Cartella dei backup di tutti i database: DB_PATH_BACKUP nel .env, altrimenti &lt;PATH_BACKUP&gt;/dbs
@@ -732,6 +807,13 @@ lamp_db_backup_dir() {
     local base
     base="$(lamp_backup_dir)" || return 1
     resolve_dir DB_PATH_BACKUP "$(env_get DB_PATH_BACKUP "$base/dbs")"
+}
+
+# Cartella dei backup di www e dei file conf di Apache: WWW_PATH_BACKUP nel .env, altrimenti &lt;PATH_BACKUP&gt;/www
+lamp_www_backup_dir() {
+    local base
+    base="$(lamp_backup_dir)" || return 1
+    resolve_dir WWW_PATH_BACKUP "$(env_get WWW_PATH_BACKUP "$base/www")"
 }
 
 lamp_wp_backup_dir() {
@@ -946,9 +1028,46 @@ vhosts_normalize_port() {
     done
     return 0
 }</code></pre>
+
+<h2 id="lo-script-di-gestione">Lo script di gestione</h2>
 <p>
-  Gli script <code>lamp_gestione.sh</code>, <code>backup_full.sh</code> e <code>restore_full.sh</code> non sono
-  riportati in questo articolo: la procedura che segue funziona anche senza.
+  Il file <code>lamp_gestione.sh</code> mostra un menu. Con <code>backup_full.sh</code> e
+  <code>restore_full.sh</code> non è riportato per intero in questo articolo: sono tutte operazioni che si possono
+  fare anche a mano, come descritto nelle altre sezioni. Le voci sono queste:
+</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Voci del menu di lamp_gestione.sh"><table>
+  <caption>Voci del menu di lamp_gestione.sh</caption>
+  <thead>
+    <tr><th scope="col">Voce</th><th scope="col">Cosa fa</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">1</th><td>Avvia i container</td></tr>
+    <tr><th scope="row">2</th><td>Ferma i container</td></tr>
+    <tr><th scope="row">3</th><td>Riavvia i container</td></tr>
+    <tr><th scope="row">4</th><td>Ricostruisce tutto da zero con le immagini aggiornate</td></tr>
+    <tr>
+      <th scope="row">5</th>
+      <td>Applica le modifiche ai file di configurazione, senza cancellare nulla</td>
+    </tr>
+    <tr>
+      <th scope="row">6</th>
+      <td>Nuovo sito: cartella, virtual host, riga nel file hosts e alias di rete</td>
+    </tr>
+    <tr><th scope="row">7</th><td>WordPress: crea, backup, restore e cancellazione di istanze</td></tr>
+    <tr><th scope="row">8</th><td>Sincronizza gli alias di rete con i virtual host</td></tr>
+    <tr><th scope="row">9</th><td>Backup di tutti i database, un file .sql completo per ciascuno</td></tr>
+    <tr><th scope="row">10</th><td>Mostra gli indirizzi di phpMyAdmin e dei siti</td></tr>
+    <tr><th scope="row">11</th><td>Backup di <code>www/</code> e dei file <code>.conf</code> di Apache</td></tr>
+    <tr>
+      <th scope="row">12</th>
+      <td>Rimuove un sito: cartella, database, conf, riga nel file hosts, alias e log</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>
+  I backup creano ogni volta una cartella con data e ora (<code>AAAA-MM-GG_HH-MM-SS</code>) dentro la cartella
+  indicata nel <code>.env</code>. I dump dei database sono completi: struttura, dati, routine, trigger ed eventi,
+  esclusi i database di sistema e quello di phpMyAdmin.
 </p>
 
 <h2 id="aggiungere-un-sito-a-mano">Aggiungere un sito a mano</h2>
@@ -1064,15 +1183,7 @@ vhosts_normalize_port() {
   del virtual host.
 </p>
 
-<h2 id="allegati">Allegati</h2>
-<p>
-  <a class="button" href="../../assets/blog-tecnico/00020/Lamp.zip" download="">
-    <span class="icon icon-download" aria-hidden="true"></span>
-    Scarica Lamp.zip
-  </a>
-</p>
-
-<h2 id="avvertenze">Avvertenze</h2>
+<h2 id="avvertenze-sull-ambiente-di-sviluppo">Avvertenze sull’ambiente di sviluppo</h2>
 <ul>
   <li>
     È un ambiente di sviluppo: <code>display_errors</code> è attivo e <code>info.php</code> espone la
@@ -1081,9 +1192,690 @@ vhosts_normalize_port() {
   <li>Cambia la password del database prima del primo avvio, perché poi vale quella del volume già creato.</li>
   <li>Dopo ogni cambio di <code>APACHE_PORT</code> serve <code>docker compose up -d --build</code>.</li>
 </ul>
-    </div>
+
+<h2 id="lamp-prod-la-versione-per-la-produzione">Lamp_prod: la versione per la produzione</h2>
+<p>
+  L’ambiente descritto fin qui è pensato per lo sviluppo locale: i siti sono su <code>http://dominio:8001</code>,
+  gli errori di PHP sono visibili e il dominio si risolve con il file hosts. Per un server online ho ricavato una
+  copia, <code>Lamp_prod</code>, con la stessa struttura e gli stessi script ma con HTTPS e impostazioni da
+  produzione. La versione di sviluppo resta com’è. Questa versione è più recente e va provata su un server reale
+  prima di affidarle siti importanti.
+</p>
+
+<h3 id="le-differenze-in-sintesi">Le differenze in sintesi</h3>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Differenze tra Lamp (sviluppo) e Lamp_prod (produzione)"><table>
+  <caption>Differenze tra Lamp (sviluppo) e Lamp_prod (produzione)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Aspetto</th>
+      <th scope="col">Lamp (sviluppo)</th>
+      <th scope="col">Lamp_prod (produzione)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Indirizzo dei siti</th>
+      <td><code>http://dominio:8001</code>, dominio nel file hosts</td>
+      <td><code>https://dominio</code>, dominio reale con record DNS verso il server</td>
+    </tr>
+    <tr>
+      <th scope="row">HTTPS</th>
+      <td>Assente</td>
+      <td>Proxy Caddy con certificati Let’s Encrypt automatici</td>
+    </tr>
+    <tr>
+      <th scope="row">Porte pubblicate</th>
+      <td>Apache (8001) e phpMyAdmin (8000) su tutte le interfacce</td>
+      <td>Solo 80 e 443 (proxy); phpMyAdmin solo su <code>127.0.0.1</code></td>
+    </tr>
+    <tr>
+      <th scope="row">Porta di Apache</th>
+      <td><code>APACHE_PORT</code>, uguale dentro e fuori il container</td>
+      <td>80 interna, nessuna porta pubblicata</td>
+    </tr>
+    <tr>
+      <th scope="row">Alias di rete</th>
+      <td>Sul servizio <code>apache</code></td>
+      <td>Sul servizio <code>proxy</code></td>
+    </tr>
+    <tr>
+      <th scope="row">File hosts</th>
+      <td>Modificato dagli script</td>
+      <td>Non usato</td>
+    </tr>
+    <tr>
+      <th scope="row">Errori PHP</th>
+      <td>Mostrati nella pagina</td>
+      <td>Solo nei log; <code>expose_php</code> spento, cookie di sessione sicuri</td>
+    </tr>
+    <tr>
+      <th scope="row">Immagine Apache</th>
+      <td>Con Node.js e Dart Sass</td>
+      <td>Senza, con il modulo <code>remoteip</code> e la configurazione di produzione</td>
+    </tr>
+    <tr>
+      <th scope="row">Virtual host di default</th>
+      <td>Mostra l’elenco delle cartelle di <code>www/</code></td>
+      <td>Risponde 403</td>
+    </tr>
+    <tr>
+      <th scope="row">Pagine di prova</th>
+      <td><code>info.php</code> e il sito <code>utenti</code></td>
+      <td>Nessuna</td>
+    </tr>
+    <tr>
+      <th scope="row">File .env</th>
+      <td>Password <code>root</code>, nessun obbligo</td>
+      <td>Password ed email da cambiare: gli script si fermano con i valori di esempio</td>
+    </tr>
+    <tr>
+      <th scope="row">Costanti WordPress</th>
+      <td>Revisioni limitate, aggiornamenti del core disattivati, upload non filtrati</td>
+      <td>Revisioni limitate e modifica dei file dal pannello disattivata</td>
+    </tr>
+    <tr>
+      <th scope="row">Nomi dei container</th>
+      <td><code>lamp_*</code></td>
+      <td><code>lamp_prod_*</code></td>
+    </tr>
+    <tr>
+      <th scope="row">Certificati</th>
+      <td>Non presenti</td>
+      <td>Cartella <code>proxy/data</code> sull’host, fuori dai backup</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3 id="il-proxy-https">Il proxy HTTPS</h3>
+<p>
+  Il servizio <code>proxy</code> usa Caddy ed è l’unico raggiungibile da internet. Ottiene e rinnova da solo i
+  certificati per i domini configurati e inoltra le richieste ad Apache sulla porta 80 interna. Apache e MariaDB
+  non hanno porte pubblicate, e phpMyAdmin è legato a <code>127.0.0.1</code>. I certificati stanno in
+  <code>proxy/data</code>, una cartella dell’host: così non si perdono se ricostruisci l’ambiente da zero.
+</p>
+<pre data-code-preview=""><code>x-logging: &amp;default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  # Proxy HTTPS: è l'unico servizio raggiungibile da internet (porte 80 e 443).
+  # Ottiene e rinnova da solo i certificati Let's Encrypt per i domini in proxy/sites/.
+  proxy:
+    image: caddy:2
+    container_name: lamp_prod_proxy
+    restart: unless-stopped
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?Imposta ACME_EMAIL nel file .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./proxy/sites:/etc/caddy/sites:ro
+      # Certificati e stato di Caddy: cartelle dell'host, così non si perdono ricostruendo l'ambiente
+      - ./proxy/data:/data
+      - ./proxy/config:/config
+    depends_on:
+      - apache
+    # Gli alias dei domini dei siti stanno in docker-compose.override.yml (generato dagli script)
+    networks:
+      lamp_network: {}
+    logging: *default-logging
+
+  # Apache + PHP: nessuna porta pubblicata, lo raggiunge solo il proxy sulla rete Docker (porta 80 interna)
+  apache:
+    build:
+      context: ./apache
+      dockerfile: Dockerfile
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.6}
+    container_name: lamp_prod_apache
+    restart: unless-stopped
+    env_file:
+      - ./apache/env.list
+    environment:
+      USER_UID: ${USER_UID}
+      USER_GID: ${USER_GID}
+    volumes:
+      - ./www:/var/www/html
+      - ./apache/vhosts:/etc/apache2/sites-enabled
+      # Log di Apache e PHP (uno per sito) salvati sull'host, restano anche se i container vengono cancellati
+      - ./logs:/var/log/apache2
+    depends_on:
+      - mariadb
+    networks:
+      - lamp_network
+    logging: *default-logging
+
+  # MariaDB: nessuna porta pubblicata, la raggiungono solo gli altri container
+  mariadb:
+    image: mariadb:latest
+    container_name: lamp_prod_mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:?Imposta DB_PASSWORD nel file .env}
+    # Porta di MariaDB nella rete Docker (DB_PORT nel file .env)
+    command: --port=${DB_PORT:-3306}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - lamp_network
+    logging: *default-logging
+
+  # phpMyAdmin: raggiungibile SOLO dal server stesso (127.0.0.1). Da fuori si usa un tunnel SSH.
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: lamp_prod_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: ${DB_PORT:-3306}
+      UPLOAD_LIMIT: 128M
+    ports:
+      - "127.0.0.1:${PHPMYADMIN_PORT:-8000}:80"
+    depends_on:
+      - mariadb
+    networks:
+      - lamp_network
+    logging: *default-logging
+
+networks:
+  lamp_network:
+    driver: bridge
+
+volumes:
+  mariadb_data:</code></pre>
+<p>
+  La configurazione del proxy è un file principale, con le impostazioni comuni, e un file per ogni sito nella
+  cartella <code>proxy/sites</code>. Il file <code>00-readme.caddy</code> contiene solo commenti: è un segnaposto, così
+  la direttiva <code>import</code> ha sempre almeno un file da leggere anche quando non ci sono siti.
+</p>
+<pre data-code-preview=""><code># Configurazione del proxy HTTPS (Caddy).
+# Un file per sito in proxy/sites/&lt;dominio&gt;.caddy (li crea lamp_gestione.sh).
+# Certificati Let's Encrypt automatici: l'email arriva da ACME_EMAIL nel file .env.
+
+{
+	email {$ACME_EMAIL}
+}
+
+# Impostazioni comuni a tutti i siti
+(common) {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}
+
+import /etc/caddy/sites/*.caddy</code></pre>
+<p>Questo è il file che gli script generano per un sito, qui con il dominio <code>miosito.it</code>:</p>
+<pre><code>miosito.it {
+	import common
+	reverse_proxy apache:80
+}</code></pre>
+<p>
+  Gli alias di rete stanno ora sul proxy. Quando WordPress controlla la propria REST API chiama
+  <code>https://miosito.it</code> dall’interno del container: con l’alias la richiesta resta nella rete Docker e
+  arriva al proxy, che presenta il certificato vero, senza dover uscire verso l’IP pubblico del server e rientrare.
+  Il file generato è questo:
+</p>
+<pre><code>services:
+  proxy:
+    networks:
+      lamp_network:
+        aliases:
+          - miosito.it</code></pre>
+
+<h3 id="apache-dietro-il-proxy">Apache dietro il proxy</h3>
+<p>
+  Il Dockerfile perde Node.js e Dart Sass, che servono allo sviluppo e non a servire siti, e abilita il modulo
+  <code>remoteip</code>. Apache ascolta sulla porta 80 predefinita, quindi la modifica di <code>ports.conf</code>
+  basata su <code>APACHE_PORT</code> non c’è più.
+</p>
+<pre data-code-preview=""><code>ARG PHP_VERSION=8.6
+FROM php:${PHP_VERSION}-apache
+
+# Un ARG dichiarato prima di FROM non è visibile dopo: lo ridichiaro nello stage
+ARG PHP_VERSION
+
+# --- Dipendenze di sistema per compilare le estensioni PHP ---
+# mariadb-client: fornisce i comandi mariadb, mariadb-dump, ecc.
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+    libzip-dev \
+    libicu-dev \
+    libpng-dev \
+    libjpeg62-turbo-dev \
+    libfreetype6-dev \
+    libwebp-dev \
+    libmagickwand-dev \
+    libonig-dev \
+    libxml2-dev \
+    unzip \
+    git \
+    mariadb-client \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+
+# --- Configurazione ed installazione estensioni PHP ---
+# Installiamo in gruppi piccoli e con -j1: compilare molte estensioni "pesanti"
+# (es. intl/ICU) in parallelo può esaurire la RAM durante la build
+# ("cp: cannot stat 'modules/*'").
+# (pdo_mysql e mysqli sono i nomi delle estensioni PHP: funzionano con MariaDB)
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp
+
+RUN docker-php-ext-install -j1 pdo_mysql
+RUN docker-php-ext-install -j1 mysqli
+RUN docker-php-ext-install -j1 intl
+RUN docker-php-ext-install -j1 zip
+RUN docker-php-ext-install -j1 gd
+RUN docker-php-ext-install -j1 exif
+# NOTA: OPcache è integrato nel core (da PHP 8.5): non va installato con
+# docker-php-ext-install. Si configura via php.ini-custom.
+RUN docker-php-ext-install -j1 bcmath
+RUN docker-php-ext-install -j1 soap
+# NOTA: da PHP 8.6 mbstring non è più compilato di default nell'immagine.
+RUN docker-php-ext-install -j1 mbstring
+RUN docker-php-ext-install -j1 xml
+
+# Imagick: da PHP 8.6 le immagini non hanno più pecl e non c'è una release
+# upstream verificata per 8.6. Si installa solo se pecl è disponibile (8.5).
+RUN if command -v pecl &gt;/dev/null 2&gt;&amp;1; then \
+        pecl install imagick &amp;&amp; docker-php-ext-enable imagick; \
+    else \
+        echo "&gt;&gt;&gt; pecl non disponibile (PHP ${PHP_VERSION}): Imagick saltato"; \
+    fi
+
+# --- Composer (ultima versione) ---
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+# Permette di lanciare composer anche come root (docker exec senza -u)
+ENV COMPOSER_ALLOW_SUPERUSER=1
+
+# --- Git: evita "dubious ownership" sui progetti montati dall'host ---
+RUN git config --system --add safe.directory '*'
+
+# --- Moduli Apache necessari per i permalink di WordPress e simili ---
+# remoteip: IP reale del visitatore (inoltrato dal proxy) nei log di Apache
+RUN a2enmod rewrite headers expires remoteip
+RUN echo "ServerName localhost" &gt;&gt; /etc/apache2/apache2.conf
+
+# --- Impostazioni di produzione di Apache (ServerTokens, RemoteIP, HTTPS dietro proxy) ---
+# Apache ascolta sulla porta 80 interna: la raggiunge solo il proxy, nessuna porta è pubblicata sull'host.
+COPY conf/zz-prod.conf /etc/apache2/conf-available/zz-prod.conf
+RUN a2enconf zz-prod
+
+# --- php.ini ottimizzato per WordPress / CMS moderni ---
+COPY php.ini-custom /usr/local/etc/php/conf.d/zz-custom.ini
+
+# --- Entrypoint per allineare UID/GID di www-data a quelli dell'host ---
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+WORKDIR /var/www/html
+
+ENTRYPOINT ["entrypoint.sh"]
+CMD ["apache2-foreground"]</code></pre>
+<p>
+  Il file <code>zz-prod.conf</code> è caricato per ultimo (da qui il prefisso <code>zz-</code>) in modo che i suoi
+  valori prevalgano su quelli predefiniti di Debian. Nasconde la versione di Apache, legge l’IP reale del visitatore
+  dall’header <code>X-Forwarded-For</code>, accettandolo solo dalle reti private di Docker, e segnala a PHP e a
+  WordPress che la richiesta originale era in HTTPS.
+</p>
+<pre data-code-preview=""><code># Impostazioni di produzione di Apache (caricato per ultimo: il prefisso zz- fa vincere questi valori)
+
+ServerTokens Prod
+ServerSignature Off
+TraceEnable Off
+
+# Apache è raggiungibile solo dal proxy: l'IP reale del visitatore arriva nell'header X-Forwarded-For
+# (usato nei log) e solo i proxy delle reti Docker/private sono considerati fidati.
+RemoteIPHeader X-Forwarded-For
+RemoteIPInternalProxy 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+
+# Il proxy termina HTTPS: avvisa PHP e WordPress che la richiesta originale era HTTPS
+SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on</code></pre>
+<p>
+  Il virtual host di default risponde a chi arriva con un nome non configurato e non serve nessun contenuto. Anche i
+  virtual host dei siti ascoltano sulla porta 80 interna:
+</p>
+<pre data-code-preview=""><code># Virtualhost di default: risponde alle richieste con un nome non configurato. Non serve nessun contenuto.
+&lt;VirtualHost *:80&gt;
+    ServerName localhost
+    DocumentRoot /var/www/html
+
+    &lt;Directory /var/www/html&gt;
+        Options -Indexes
+        Require all denied
+    &lt;/Directory&gt;
+
+    ErrorLog ${APACHE_LOG_DIR}/localhost-error.log
+    CustomLog ${APACHE_LOG_DIR}/localhost-access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+<pre data-code-preview=""><code>&lt;VirtualHost *:80&gt;
+    ServerName miosito.it
+    DocumentRoot /var/www/html/miosito
+    &lt;Directory /var/www/html/miosito&gt;
+        DirectoryIndex index.php index.html
+        Options FollowSymLinks
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+
+    ErrorLog ${APACHE_LOG_DIR}/miosito-error.log
+    CustomLog ${APACHE_LOG_DIR}/miosito-access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+
+<h3 id="php-in-produzione">PHP in produzione</h3>
+<p>
+  I limiti di caricamento restano quelli dello sviluppo. Cambiano gli errori, che non vengono più mostrati ai
+  visitatori ma scritti nel log, la cache OPcache, che ricontrolla i file ogni due secondi, e alcune impostazioni di
+  sicurezza.
+</p>
+<pre data-code-preview=""><code>; --- Limiti ---
+memory_limit = 256M
+upload_max_filesize = 128M
+post_max_size = 128M
+max_execution_time = 300
+max_input_time = 300
+max_input_vars = 3000
+date.timezone = Europe/Rome
+
+; --- OPcache (produzione: i file modificati vengono ricontrollati ogni 2 secondi) ---
+opcache.enable=1
+opcache.memory_consumption=192
+opcache.interned_strings_buffer=16
+opcache.max_accelerated_files=20000
+opcache.validate_timestamps=1
+opcache.revalidate_freq=2
+
+; --- Errori: mai mostrati ai visitatori, solo nel log ---
+error_reporting = E_ALL &amp; ~E_DEPRECATED
+display_errors = Off
+display_startup_errors = Off
+log_errors = On
+; error_log volutamente NON impostato: sotto Apache gli errori PHP vanno
+; nell'ErrorLog del vhost, cioè nel file logs/&lt;sito&gt;-error.log sull'host.
+
+; --- Sicurezza ---
+expose_php = Off
+zend.exception_ignore_args = On
+session.cookie_httponly = 1
+session.cookie_secure = 1
+session.cookie_samesite = Lax
+session.use_strict_mode = 1</code></pre>
+
+<h3 id="il-file-env-di-produzione">Il file .env di produzione</h3>
+<p>
+  Spariscono <code>APACHE_PORT</code> e le opzioni di accesso locale, e compaiono <code>ACME_EMAIL</code>, usata da
+  Let’s Encrypt, e una <code>DB_PASSWORD</code> di esempio. Gli script si rifiutano di partire finché password ed
+  email sono quelle di esempio.
+</p>
+<pre data-code-preview=""><code># =====================================================================
+# Configurazione dell'ambiente LAMP di PRODUZIONE. Unico punto in cui si definiscono
+# credenziali e parametri: li leggono docker compose e tutti gli script.
+# Formato: CHIAVE=valore (senza spazi attorno al "="). I commenti iniziano con "#".
+# NON usare sezioni [nome] né commenti ";" : docker compose non le accetta.
+# Nei valori evitare $ e # (e spazi senza virgolette); unica eccezione: $HOME all'inizio di PATH_BACKUP.
+# =====================================================================
+
+# ---- Utente del server (per i permessi dei file creati dai container) ----
+# Valori dell'utente che possiede la cartella www: id -u e id -g
+USER_UID=1000
+USER_GID=1000
+
+# ---- PHP ----
+PHP_VERSION=8.6
+
+# ---- HTTPS (proxy Caddy con certificati Let's Encrypt) ----
+# ACME_EMAIL: obbligatoria; è l'email per Let's Encrypt (avvisi di scadenza e problemi sui certificati).
+ACME_EMAIL=CAMBIA_QUESTA_EMAIL@esempio.it
+
+# ---- Porte ----
+# Pubblicate sul server solo la 80 e la 443 (proxy). Apache e MariaDB non hanno porte pubbliche.
+# PHPMYADMIN_PORT: porta di phpMyAdmin, raggiungibile SOLO da 127.0.0.1 del server (da fuori: tunnel SSH,
+# es. ssh -i /percorso/chiave_privata -L 8000:127.0.0.1:8000 utente@server, poi http://localhost:8000).
+PHPMYADMIN_PORT=8000
+
+# ---- [mariadb] ----
+# DB_USER: l'amministratore creato da MariaDB è sempre "root".
+# DB_PORT: porta di MariaDB nella rete Docker (usata da phpMyAdmin e dai siti WordPress).
+# DB_PASSWORD: obbligatoria e DA CAMBIARE (gli script si rifiutano di partire con il valore di esempio);
+#   vale al primo avvio, cioè quando il volume del database viene creato.
+#   Per cambiarla dopo: ./backup_full.sh, modificare DB_PASSWORD, docker compose down -v,
+#   ./lamp_gestione.sh opzione 1, poi ./restore_full.sh.
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=CAMBIA_QUESTA_PASSWORD
+
+# ---- [backup] ----
+# PATH_BACKUP: cartella radice di tutti i backup; percorso ASSOLUTO (all'inizio si può usare $HOME).
+# Se non esiste viene creata. Predefinito: $HOME/_backup. Le cartelle dei backup specifici qui sotto,
+# se lasciate vuote, sono sottocartelle di questa.
+PATH_BACKUP=$HOME/_backup
+# DB_PATH_BACKUP: percorso ASSOLUTO della cartella dei backup di tutti i database (lamp_gestione.sh,
+# opzione 9); se non esiste viene creata. Ogni backup crea al suo interno una cartella con data e ora.
+# Se vuoto: &lt;PATH_BACKUP&gt;/dbs
+DB_PATH_BACKUP=
+# WWW_PATH_BACKUP: percorso ASSOLUTO della cartella dei backup di www e dei file di configurazione
+# (lamp_gestione.sh, opzione 11); se non esiste viene creata. Ogni backup crea al suo interno una
+# cartella con data e ora. Se vuoto: &lt;PATH_BACKUP&gt;/www
+WWW_PATH_BACKUP=
+# Formato degli archivi: zip | bz2 | 7z
+BACKUP_FORMAT=bz2
+
+# ---- [wordpress] ----
+# Valori proposti quando si crea una nuova istanza WordPress.
+# WP_VERSION: latest oppure un numero di versione (es. 6.8.3)
+WP_VERSION=latest
+WP_LANGUAGE=en_US
+# WP_CONSTANTS: NOME=valore|NOME=valore, scritte in wp-config.php dopo la definizione di WP_DEBUG
+WP_CONSTANTS=WP_POST_REVISIONS=5|DISALLOW_FILE_EDIT=true
+# WP_PATH_BACKUP: percorso ASSOLUTO della cartella dei backup WordPress; se non esiste viene creata.
+# Se vuoto: &lt;PATH_BACKUP&gt;/wordpress
+WP_PATH_BACKUP=</code></pre>
+
+<h3 id="script-e-libreria">Script e libreria</h3>
+<p>Le voci del menu sono le stesse, ma alcune si comportano in modo diverso:</p>
+<ul>
+  <li>
+    <strong>Nuovo sito e WordPress (6 e 7):</strong> non toccano il file hosts. Creano il virtual host, il file del
+    sito in <code>proxy/sites</code> e l’alias di rete, poi ricaricano Apache e il proxy.
+  </li>
+  <li>
+    <strong>Applica modifiche (5):</strong> controlla anche la configurazione del proxy e la ricarica.
+  </li>
+  <li>
+    <strong>Sincronizza alias (8):</strong> rigenera gli alias sul proxy e ricarica la configurazione.
+  </li>
+  <li>
+    <strong>Mostra gli indirizzi (10):</strong> indica gli URL HTTPS dei siti e il comando per il tunnel verso
+    phpMyAdmin.
+  </li>
+  <li>
+    <strong>Backup (11) e backup completo:</strong> includono anche <code>proxy/Caddyfile</code> e
+    <code>proxy/sites</code>, ma non i certificati.
+  </li>
+  <li>
+    <strong>Rimuovi un sito (12):</strong> oltre a cartella, database, conf e log, toglie il file del sito dal proxy
+    e cancella la copia locale del certificato. Il certificato non viene revocato.
+  </li>
+</ul>
+<p>
+  Nella libreria cambiano i nomi dei container, la funzione degli alias (ora <code>proxy_sync_aliases</code>) e
+  compaiono le funzioni per il proxy, mostrate qui sotto insieme a <code>vhost_domains</code> e
+  <code>vhosts_normalize_port</code>, che ora riporta tutti i virtual host alla porta 80.
+</p>
+<pre data-code-preview=""><code># =============================================================
+# Proxy HTTPS (Caddy) e alias di rete dei siti
+# =============================================================
+
+# Domini dei siti = ServerName di apache/vhosts/*.conf (escluso localhost), uno per riga
+vhost_domains() {
+    local f
+    for f in "$LAMP_DIR"/apache/vhosts/*.conf; do
+        [ -f "$f" ] || continue
+        awk '/^[[:space:]]*ServerName[[:space:]]/ { print $2; exit }' "$f"
+    done | grep -v '^localhost$' | sort -u || true
+}
+
+# Rigenera docker-compose.override.yml con un alias di rete per ogni dominio sul servizio proxy e,
+# se gli alias sono cambiati, ricrea il container proxy (necessario per applicarli; i certificati sono
+# in proxy/data e non si perdono).
+# Gli alias servono perché i siti (es. WordPress Site Health) chiamano il proprio URL https://dominio
+# dall'interno del container: così la richiesta arriva al proxy invece di uscire verso l'IP pubblico.
+proxy_sync_aliases() {
+    local file="$LAMP_DIR/docker-compose.override.yml" tmp d
+    tmp="$(mktemp)"
+    {
+        echo "# Generato da lamp_gestione.sh / restore_full.sh: NON modificare a mano (viene riscritto)."
+        echo "# Un alias per ogni ServerName in apache/vhosts/*.conf."
+        echo "services:"
+        echo "  proxy:"
+        echo "    networks:"
+        echo "      lamp_network:"
+        if [ -n "$(vhost_domains)" ]; then
+            echo "        aliases:"
+            while IFS= read -r d; do
+                [ -n "$d" ] &amp;&amp; echo "          - ${d}"
+            done &lt; &lt;(vhost_domains)
+        else
+            echo "        aliases: []"
+        fi
+    } &gt; "$tmp"
+    if [ -f "$file" ] &amp;&amp; cmp -s "$tmp" "$file"; then
+        rm -f "$tmp"
+        return 0
+    fi
+    cat "$tmp" &gt; "$file" &amp;&amp; rm -f "$tmp" || { rm -f "$tmp"; echo "ERRORE: impossibile scrivere $file" &gt;&amp;2; return 1; }
+    echo "-&gt; Alias di rete aggiornati in docker-compose.override.yml"
+    if is_running "$PROXY_CONTAINER"; then
+        echo "-&gt; Ricreo il container proxy per applicare gli alias (pochi secondi di interruzione)..."
+        ( cd "$LAMP_DIR" &amp;&amp; docker compose up -d proxy ) \
+            || { echo "[ATTENZIONE] Ricreazione del proxy fallita: lancia 'docker compose up -d proxy'" &gt;&amp;2; return 1; }
+    fi
+}
+
+# Sito del proxy: proxy/sites/&lt;dominio&gt;.caddy (HTTPS automatico con Let's Encrypt, inoltro ad Apache)
+caddy_write_site() {
+    local domain="$1"
+    mkdir -p "$LAMP_DIR/proxy/sites" || return 1
+    cat &gt; "$LAMP_DIR/proxy/sites/${domain}.caddy" &lt;&lt;CONF
+${domain} {
+	import common
+	reverse_proxy apache:80
+}
+CONF
+}
+
+caddy_remove_site() {
+    rm -f "$LAMP_DIR/proxy/sites/${1}.caddy"
+}
+
+# Controlla e ricarica la configurazione del proxy senza interrompere le connessioni
+proxy_reload() {
+    if ! is_running "$PROXY_CONTAINER"; then
+        echo "-&gt; Il proxy non è in esecuzione: la configurazione sarà letta al prossimo avvio."
+        return 0
+    fi
+    if ! docker exec "$PROXY_CONTAINER" caddy validate --config /etc/caddy/Caddyfile &gt;/dev/null 2&gt;&amp;1; then
+        echo "[ATTENZIONE] Configurazione del proxy non valida: non la ricarico. Controlla proxy/Caddyfile e proxy/sites/" &gt;&amp;2
+        docker exec "$PROXY_CONTAINER" caddy validate --config /etc/caddy/Caddyfile &gt;&amp;2 || true
+        return 1
+    fi
+    if docker exec "$PROXY_CONTAINER" caddy reload --config /etc/caddy/Caddyfile &gt;/dev/null 2&gt;&amp;1; then
+        echo "-&gt; Proxy ricaricato"
+    else
+        echo "[ATTENZIONE] Reload del proxy non riuscito: prova 'docker compose restart proxy'" &gt;&amp;2
+        return 1
+    fi
+}
+
+# I virtualhost di Apache ascoltano sempre sulla porta 80 interna (la raggiunge solo il proxy).
+# Riporta a "*:80" eventuali virtualhost con altre porte (es. ripristinati da un backup dell'ambiente di sviluppo).
+vhosts_normalize_port() {
+    local f
+    for f in "$LAMP_DIR"/apache/vhosts/*.conf; do
+        [ -f "$f" ] || continue
+        sed -i -E 's/&lt;VirtualHost \*:[^&gt;]+&gt;/&lt;VirtualHost *:80&gt;/' "$f" || true
+    done
+    return 0
+}</code></pre>
+
+<h3 id="mettere-online-un-sito">Mettere online un sito</h3>
+<p>
+  Partendo da un server con Docker installato, le porte 80 e 443 aperte e un dominio che punta al server:
+</p>
+<ol>
+  <li>Decomprimi l’ambiente in una cartella a tua scelta, nella home dell’utente che gestirà i siti.</li>
+  <li>
+    Nel file <code>.env</code> imposta <code>USER_UID</code> e <code>USER_GID</code> (<code>id -u</code> e
+    <code>id -g</code>), <code>ACME_EMAIL</code> e <code>DB_PASSWORD</code>.
+  </li>
+  <li>
+    Avvia con la voce 1 del menu e controlla con <code>docker compose ps</code> che i quattro container siano in
+    esecuzione.
+  </li>
+  <li>Scegli la voce 6 e scrivi il dominio completo, per esempio <code>miosito.it</code>.</li>
+  <li>
+    Apri <code>https://miosito.it</code>. Se non risponde subito, guarda cosa dice il proxy con
+    <code>docker logs lamp_prod_proxy</code>.
+  </li>
+</ol>
+<p>
+  Per collegarti a phpMyAdmin dal tuo computer apri un tunnel SSH con la tua chiave privata, lascia la sessione
+  aperta e vai su <code>http://localhost:8000</code>:
+</p>
+<pre><code>ssh -i /percorso/chiave_privata -L 8000:127.0.0.1:8000 utente@IP_SERVER</code></pre>
+<p>
+  Per rimuovere il sito usa la voce 12: ti chiede cartella, database e file conf, poi cancella anche il file del
+  proxy, i log e il certificato locale. Prima fai un backup con le voci 9 e 11.
+</p>
+
+<h3 id="cose-da-tenere-presente">Cose da tenere presente</h3>
+<ul>
+  <li>
+    Il certificato può essere emesso solo se il dominio punta già al server: senza il record DNS corretto il sito non
+    è raggiungibile in HTTPS.
+  </li>
+  <li>
+    Il proxy aggiunge l’header HSTS con validità di un anno: i browser ricorderanno che il sito si apre solo in
+    HTTPS.
+  </li>
+  <li>
+    Ogni nuovo sito ricrea il container del proxy per applicare l’alias: c’è un’interruzione di pochi secondi su
+    tutti i siti.
+  </li>
+  <li>
+    I certificati non sono nei backup: Caddy li richiede di nuovo. Se rifai spesso l’ambiente da zero, conserva la
+    cartella <code>proxy/data</code>, perché Let’s Encrypt limita le richieste.
+  </li>
+  <li>
+    Un backup di WordPress preso dall’ambiente di sviluppo ha nel database indirizzi con
+    <code>http://dominio:8001</code>: <code>siteurl</code> e <code>home</code> vanno portati a
+    <code>https://dominio</code>.
+  </li>
+  <li>
+    Lamp e Lamp_prod sulla stessa macchina hanno nomi di container diversi, ma phpMyAdmin usa in entrambi la porta
+    8000 e la radice dei backup di default è la stessa, <code>$HOME/_backup</code>.
+  </li>
+</ul>
+
+
+<h2 id="allegati">Allegati</h2>
+<p>
+  <a class="button" href="../../assets/blog-tecnico/00020/Lamp.zip" download="">
+    <span class="icon icon-download" aria-hidden="true"></span>
+    Scarica Lamp.zip
+  </a>
+  <a class="button" href="../../assets/blog-tecnico/00020/Lamp_prod.zip" download="">
+    <span class="icon icon-download" aria-hidden="true"></span>
+    Scarica Lamp produzione.zip
+  </a>
+</p>    </div>
         </article>
-    </main>
+            </main>
     <footer class="site-footer">
     <div class="shell footer-inner">
         <div class="footer-columns">
