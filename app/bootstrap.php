@@ -5,7 +5,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/assets.php';
 require_once __DIR__ . '/sections.php';
 require_once __DIR__ . '/blog.php';
-require_once __DIR__ . '/projects.php';
 require_once __DIR__ . '/seo.php';
 require_once __DIR__ . '/services.php';
 require_once __DIR__ . '/site.php';

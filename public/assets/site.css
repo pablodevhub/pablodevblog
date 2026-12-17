@@ -288,12 +288,6 @@ h3 { font-size: 1.25rem; }
 .project-content h2 { margin: 0; }
 .project-content p { margin-block: .6rem 1rem; color: var(--muted); text-wrap: pretty; }
 .project-link { align-self: flex-start; margin-block-start: auto; }
-.project-detail .project-media {
-    inline-size: 100%;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-}
-.project-detail .button { margin-block-start: 1rem; }
 @media (max-width: 52rem) {
     .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -631,3 +625,11 @@ html:has(.image-viewer:modal) { overflow: hidden; }
     text-align: start;
 }
 .article-body thead { background: var(--surface); }
+
+.project-label {
+    display: inline-block;
+    margin-inline-end: .5rem;
+    color: var(--accent-strong);
+    font-size: .85rem;
+    font-weight: 600;
+}

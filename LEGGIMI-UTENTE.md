@@ -4,20 +4,22 @@
 
 Apri `gestione.bat` con un doppio clic.
 
-1. Il wizard chiede il messaggio, poi esegue `git add .`, `git commit -m` e `git push -u origin master`. Include tutte le modifiche, anche le bozze. Verifica prima di essere su master.
-2. Genera il sito e pubblica su GitHub Pages solo se la build riesce.
-3. Scegli la sezione e inserisci il titolo. Il wizard crea il file PHP, la cartella degli asset e la voce nel catalogo. Completa i testi, poi cambia `public_visible` da `false` a `true` nel catalogo per includere il contenuto nella prossima build.
-4. Genera solo `dist/`. Le date non valide, i link interni interrotti e le risorse mancanti bloccano la build. Titoli e descrizioni mancanti producono un avviso.
+- **1** Chiede il messaggio, poi esegue `git add .`, commit e push su `origin/master`. Include anche le bozze.
+- **2** Genera il sito e pubblica su GitHub Pages solo se la build riesce.
+- **4** Genera solo `dist/`. Date errate, link interrotti o risorse mancanti bloccano la build.
+- **0** Esce.
 
 Se sposti WAMP o cambi versione di PHP, aggiorna `PHP_EXE` in `gestione.ini` nella radice del progetto. Indica il percorso completo di `php.exe` senza virgolette e senza spazi attorno al segno di uguale.
 
 ## Flusso editoriale
 
-Per riprendere in una nuova conversazione nel progetto scrivi «Procediamo con il prossimo argomento». Le istruzioni in `AGENTS.md` rimandano al piano e allo storico in `storage/editoriale/`. Il file `inventario.json` viene rigenerato alla creazione di una bozza e dopo la build. Raccoglie i servizi e i contenuti non tecnici. La visibilità indica l'inclusione prevista nella build, senza confermare la pubblicazione.
+Per riprendere in una nuova conversazione nel progetto scrivi «Procediamo con il prossimo argomento». Le istruzioni in `AGENTS.md` rimandano al piano e allo storico in `storage/editoriale/`. Il file `inventario.json` viene rigenerato dopo la build. Raccoglie i servizi e i contenuti non tecnici. La visibilità indica l'inclusione prevista nella build, senza confermare la pubblicazione.
 
 `storage/` rimane locale, fuori da Git e da dist. Se sposti il progetto, copia anche questa cartella per conservare le ricerche, il piano e lo storico. Le prove e i file temporanei vanno in `storage/tmp/`.
 
-Nel comando 3 i tipi 5 e 6 creano rispettivamente uno strumento gratuito e una pagina commerciale specifica. Scegli il servizio principale e il titolo. Il wizard stampa l'URL di anteprima e crea la bozza con il collegamento al servizio. Per gli strumenti prepara anche `strumento.js`. Nel frammento PHP usa `<?= $asset('esempio.xlsx') ?>` per riferirti ai file della voce. Sono ammessi anche PDF e CSV. Per personalizzare l'invito finale usa la chiave facoltativa `call` nel catalogo.
+Per strumenti e pagine commerciali crea una voce nel rispettivo catalogo e indica il servizio in `service`.
+Nel frammento PHP usa `<?= $asset('esempio.xlsx') ?>` per i file della voce. Per personalizzare
+l'invito finale usa la chiave facoltativa `call`. Aggiungi `strumento.js` se lo strumento richiede JavaScript.
 
 Lo strumento compare in `/strumenti/<slug>/`. Il menu mostra Strumenti gratuiti quando almeno una voce è disponibile nella versione visualizzata. La pagina commerciale usa `/servizi/<slug>/` e si raggiunge dal servizio principale. Per entrambe puoi aggiungere `related` con i percorsi interni completi, slash finale incluso. Basta dichiarare ogni collegamento da un lato.
 
@@ -36,7 +38,7 @@ scripts\build.bat
 
 ## Home
 
-Per selezionare un progetto o uno strumento aggiungi `'home_order' => 1,` nel relativo record. La Home mostra fino a tre elementi per gruppo, dal numero più basso. Ometti la chiave per escludere una voce. Per il blog compaiono automaticamente gli ultimi tre articoli. Le sezioni vuote e le bozze non compaiono nella Home pubblica.
+Per selezionare un progetto o uno strumento aggiungi `'home_order' => 1,` nel relativo record. La Home mostra fino a tre elementi per gruppo, dal numero più basso. Ometti la chiave per escludere una voce. Per il blog compaiono automaticamente gli ultimi tre contenuti di categoria `article`. Le sezioni vuote e le bozze non compaiono nella Home pubblica.
 
 Nel `.env` usa `SITE_NAME` per il marchio e `HOME_INTRO` per il testo introduttivo. I tre servizi e i prezzi sono in `app/services.php`. `CONTACT_EMAIL` abilita i contatti e `YOUTUBE_URL` il canale nel footer. Per cambiare il colore primario del sito modifica `--accent` in `public/assets/site.css`.
 
@@ -46,20 +48,27 @@ Nel `.env` usa `SITE_NAME` per il marchio e `HOME_INTRO` per il testo introdutti
 | --- | --- | --- | --- |
 | Strumenti | `content/strumenti/_catalog.php` | `content/strumenti/<id>-<slug>.php` | `public/assets/strumenti/<id>/` |
 | Pagine commerciali | `content/soluzioni/_catalog.php` | `content/soluzioni/<id>-<slug>.php` | `public/assets/soluzioni/<id>/` |
-| Blog | `content/blog/_catalog.php` | `content/blog/<id>-<slug>.php` | `public/assets/blog/<id>/` |
-| Blog tecnico | `content/blog-tecnico/_catalog.php` | `content/blog-tecnico/<id>-<slug>.php` | `public/assets/blog-tecnico/<id>/` |
-| Progetti | `content/progetti/_catalog.php` | `content/progetti/<id>-<slug>.php` | `public/assets/progetti/<id>/` |
-| Progetti tecnici | `content/progetti-tecnici/_catalog.php` | `content/progetti-tecnici/<id>-<slug>.php` | `public/assets/progetti-tecnici/<id>/` |
+| Tutti gli articoli | `content/blog/_catalog.php` | `content/blog/<id>-<slug>.php` | `public/assets/blog/<id>/` |
 
-Ogni catalogo ha una numerazione indipendente. Per una nuova voce usa il numero successivo all’ID più alto del catalogo della sezione e scrivilo come stringa di cinque cifre, per esempio `'00002'`. Lo stesso ID può comparire in sezioni diverse. Il nome del file combina l’ID e lo slug. Per esempio, `content/blog/00002-nuovo-articolo.php` corrisponde all’URL `/blog/nuovo-articolo/`.
+### Un catalogo per articoli e progetti
 
-Per i progetti commerciali usa `content/progetti/00001-progetto-di-test.php` come modello. Compila `description`, `problem`, `solution` e `features`. Puoi aggiungere `screenshots` (nome file associato alla didascalia), `video` (URL), `url` e `linkLabel` per la demo. Per i progetti tecnici usa il modello `content/progetti-tecnici/00001-zampgui.php`.
+Ogni voce del blog richiede una sola `category`. Il corpo è sempre HTML libero in un file PHP.
 
-Nel catalogo di un progetto puoi sostituire `'media' => 'tools'` con `'media' => 'screen', 'image' => 'anteprima.webp', 'imageAlt' => 'Descrizione'`. Per collegare articoli e progetti aggiungi a una sola voce `'related' => ['/blog/slug-articolo/']`. Il collegamento è reciproco. Per collegare un servizio usa `'service' => 'applicazioni-web-su-misura'`, `realizzazione-siti-web` o `integrazione-intelligenza-artificiale`. I collegamenti alle bozze restano locali.
+| Categoria | Dove compare | Indirizzo della pagina |
+| --- | --- | --- |
+| `article` | Blog | `/blog/<slug>/` |
+| `technical` | Articoli tecnici nel footer | `/blog-tecnico/<slug>/` |
+| `project` | Blog e Progetti | `/blog/<slug>/` |
 
-Registra lo slug come chiave in `_catalog.php` della stessa sezione e indica ID, titolo e data. Per gli articoli usa `featuredImage`, per i progetti usa `media`. Usa `date` nel formato `YYYY-MM-DD` per l’ordinamento. `BLOG_PER_PAGE` imposta quante voci mostrare per pagina negli elenchi paginati.
+Per presentare un sito o un'app che hai realizzato scegli `project`. Per una guida destinata ai programmatori
+scegli `technical`. Tra `article` e `project` puoi cambiare categoria senza cambiare URL.
+I progetti hanno un invito al contatto automatico se hai configurato l'email.
 
-L’articolo e il progetto di test si vedono nell’anteprima PHP. La build li esclude da `dist/`.
+La pagina **Progetti tecnici** usa l'elenco in `app/technical-projects.php`. Per aggiungere una scheda
+copia una voce sostituendo la chiave, il titolo, la descrizione, l'URL esterno e il testo del pulsante.
+Con `media` impostato a `tools` basta l'icona predefinita. Con `screen` o `icon` aggiungi `image`
+(percorso relativo a `public/assets/`) e `imageAlt`. I tre indirizzi storici rimandano alle schede.
+Per una nuova scheda non occorrono un articolo, un ID o una pagina di dettaglio.
 
 ## SEO e sitemap
 
@@ -73,34 +82,20 @@ Per personalizzare il titolo o la descrizione SEO di un articolo o progetto, agg
 
 Quando aggiorni in modo significativo un articolo o un progetto, aggiungi o modifica `'updated' => 'YYYY-MM-DD'` nel relativo catalogo. La sitemap usa quel valore come `<lastmod>` e in assenza di `updated` usa la data `date`. Per la Home aggiorna `lastModified` in `app/site.php`. Gli elenchi restano nella sitemap senza `<lastmod>`.
 
-## Aggiungere un articolo
+## Aggiungere un articolo o un progetto
 
-1. Salva il corpo come `<id>-<slug>.php` in `content/blog/` o `content/blog-tecnico/`, come frammento HTML in UTF-8. Il sito genera il titolo `h1`, l'indice dagli `h2` (anche dagli `h3` se abilitati nel `.env`) e il pulsante di copia sui blocchi `<pre><code>`.
-2. Nel file `_catalog.php` della stessa cartella aggiungi il record qui sotto. Usa il prossimo ID della sezione e riporta come chiave lo slug che segue il prefisso numerico nel nome del file. Lo slug può usare lettere minuscole ASCII, numeri e trattini tra le parole. La data determina l’ordine del blog.
-3. Apri [l'anteprima locale dell'articolo](http://devblog_public.local:8002/blog/nuovo-articolo/) sostituendo sezione e slug con quelli effettivi. Controlla indice, immagini, link e copia del codice. Se usi la modalità compatta, verifica anche la modale e la copia da entrambi i punti.
-4. Dal Prompt dei comandi, nella radice del progetto, committa i sorgenti, fai il push e poi pubblica. Il deploy parte quando la build riesce.
-
-```php
-'nuovo-articolo' => [
-    'id' => '00002',
-    'title' => 'Titolo dell’articolo',
-    'description' => 'Breve descrizione per il Blog e la SEO.',
-    'date' => 'YYYY-MM-DD',
-    'featuredImage' => [
-        'file' => 'cover.webp',
-        'alt' => '',
-    ],
-],
-```
-
-```bat
-git add .
-git commit -m "Aggiunge nuovo articolo"
-git push
-scripts\build.bat && scripts\deploy-github.bat
-```
-
-Per un articolo del Blog con ID `00002`, salva immagini e download in `public/assets/blog/00002/`. Un articolo del Blog tecnico con lo stesso ID usa `public/assets/blog-tecnico/00002/`. Nel corpo usa `<?= $asset('schema.webp') ?>` negli attributi `src` e `href`. La radice comune è la costante `ASSET_ROOT` in `app/assets.php`. Mantieni lo stesso ID quando aggiorni l’articolo. Per conservare il link a una sezione anche se cambi il testo del titolo, assegna un attributo HTML `id` esplicito al titolo.
+1. Apri `content/blog/_catalog.php`. Prendi l'ID più alto, incluse le bozze, e aggiungi uno.
+   Usa cinque cifre. Dopo `00038` viene `00039`. Gli ID sono condivisi fra le tre categorie.
+2. Inserisci la voce in cima al catalogo. Usa la data di creazione in formato `YYYY-MM-DD`.
+   A parità di data l'ID maggiore indica il contenuto più recente. Per le revisioni conserva ID e data
+   e usa `updated`. Il sito controlla che gli ID seguano l'ordine cronologico.
+3. Scegli uno slug unico con lettere minuscole ASCII, cifre e trattini. Salva il corpo in UTF-8 senza BOM.
+   Per esempio, con ID `00039` e slug `agenda-condivisa` il file è `content/blog/00039-agenda-condivisa.php`.
+4. Copia copertina e allegati in `public/assets/blog/00039/`. Nel corpo usa `<?= $asset('nome-file.webp') ?>`.
+   Il sito genera H1, indice e pulsanti di copia. Per conservare un'ancora assegna un `id` stabile al titolo.
+5. Se opportuno aggiungi `service` con `applicazioni-web-su-misura`, `realizzazione-siti-web`
+   o `integrazione-intelligenza-artificiale`. Un solo `'related' => ['/blog/altro-slug/']` collega le due
+   pagine in entrambe le direzioni. Usa solo indirizzi esistenti. `BLOG_PER_PAGE` regola gli elenchi.
 
 Per tenere un articolo o progetto solo nell’anteprima locale, aggiungi `'public_visible' => false` al suo record in `_catalog.php`. La build esclude la pagina, la sua voce nell’elenco e nella sitemap e la sua cartella numerata degli asset. Le voci senza questa chiave sono pubbliche.
 
@@ -120,80 +115,70 @@ Per cambiare la foto della Home, aggiorna `public/assets/profilo.webp` e, se cam
 
 ### Prompt per scrivere un articolo con un LLM
 
-Incolla il prompt nella conversazione in cui hai svolto il lavoro. Per il Blog tecnico sostituisci “articolo” con “articolo tecnico” nella prima frase.
+Incolla il prompt nella conversazione in cui hai svolto il lavoro. Per una guida tecnica sostituisci
+`article` con `technical` nella voce PHP prima di inviarlo.
 
 ```text
-Ora scrivi un articolo per il mio sito. L’articolo parlerà di [argomento].
-Usa il lavoro fatto in questa conversazione. Scrivi in italiano semplice e concreto,
-senza ripetizioni, dati privati o risultati inventati. Per un articolo tecnico includi
-prerequisiti, passaggi, codice completo dei file pertinenti e verifiche.
+Ora scrivi un articolo per il mio sito su [argomento]. Usa il lavoro fatto in questa conversazione.
+Scrivi in italiano semplice, senza frasi fatte, ripetizioni, dati privati o esperienze inventate.
+Per article rivolgiti a professionisti e piccole imprese. Per technical spiega prerequisiti, passaggi,
+codice completo dei file pertinenti e verifiche. Aggiungi un punto di vista personale solo se utile.
 
 Restituisci tre blocchi separati.
-
-1. Voce PHP del catalogo. Proponi uno slug minuscolo con trattini, titolo e descrizione.
-   'slug-articolo' => [
-       'id' => 'ID_ARTICOLO', 'date' => 'YYYY-MM-DD', 'public_visible' => false,
+1. Una voce per content/blog/_catalog.php. Sostituisci slug, titolo, descrizione e alt.
+   Lascia ID e data come segnaposto. Usa PHP valido, proteggi gli apostrofi.
+   'slug-breve' => [
+       'id' => 'ID', 'category' => 'article', 'date' => 'YYYY-MM-DD', 'public_visible' => false,
        'title' => '...', 'description' => '...',
        'featuredImage' => ['file' => 'copertina.webp', 'alt' => '...'],
    ],
+2. Prompt in inglese per una copertina vettoriale minimale senza testo né indicazioni di formato.
+3. Corpo HTML libero per il file PHP, senza H1, indice, CSS o JavaScript. Usa h2, h3, p, liste o tabelle
+   quando servono. Per immagini e allegati disponibili usa <?= $asset('nome-file.ext') ?> in src o href.
+   Per il codice usa <pre><code> o <pre data-code-preview><code> con &, < e > codificati come entità HTML.
 
-2. Prompt in inglese per una copertina vettoriale minimale, senza testo.
-   Non indicare le proporzioni nel prompt.
-
-3. Articolo in HTML, senza h1, indice, CSS o JavaScript. Usa p, h2, h3, liste e tabelle.
-   Per il codice usa <pre><code> oppure <pre data-code-preview><code> per i file lunghi.
-   Conserva i rientri e codifica &, < e > come &amp;, &lt; e &gt; nel codice.
-   Per immagini e allegati disponibili usa <?= $asset('nome-file.ext') ?> in src o href.
-
-Lascia ID e data come segnaposto. Usa sintassi PHP valida e proteggi gli apostrofi.
-Ogni riga del sorgente deve avere al massimo 120 caratteri, rientri compresi.
-Vai a capo tra le parole o tra gli attributi HTML. In PHP dividi i testi lunghi in stringhe
-concatenate con il punto, conservando gli spazi. Solo gli esempi di codice nel contenuto
-sono esclusi dal limite e mantengono le righe originali.
+Massimo 120 caratteri per riga, rientri inclusi. Vai a capo tra parole o attributi.
+In PHP concatena le stringhe lunghe con il punto. Solo il codice mostrato negli esempi è escluso dal limite.
 ```
 
 ### Prompt per scrivere un progetto con un LLM
 
-Incolla il prompt nella conversazione in cui il modello ha realizzato il progetto. Per Progetti tecnici sostituisci “scheda progetto” con “scheda progetto tecnico” nella prima frase.
+Copia il testo nella chat in cui il modello ha realizzato il sito o l'applicazione.
 
 ```text
-Ora prepara la scheda progetto per il mio sito. Basati su ciò che hai appena realizzato
-in questa conversazione. Scrivi in italiano semplice e concreto. Descrivi solo le funzioni
-realizzate, specifica se è una demo e ometti dati privati e credenziali.
+Ora scrivi per il mio sito un articolo sul progetto che hai appena realizzato in questa conversazione.
+Spiega perché è nato e come si usa con un esempio concreto. Scegli liberamente la struttura.
+Scrivi in prima persona, in italiano semplice per chi non programma. Evita frasi fatte e ripetizioni.
+Descrivi solo funzioni realizzate, indica se è una demo e ometti dati privati e credenziali.
+Inserisci nel testo solo link pubblici noti. Il sito aggiunge già l'invito al contatto.
 
-Restituisci due blocchi PHP. Usa testo semplice, senza HTML o Markdown nei valori.
-
-1. Voce del catalogo. Proponi uno slug minuscolo con trattini e inserisci il titolo.
-   'slug-progetto' => [
-       'id' => 'ID_PROGETTO', 'date' => 'YYYY-MM-DD', 'public_visible' => false,
-       'title' => '...', 'media' => 'tools',
+Restituisci tre blocchi separati.
+1. Una voce per content/blog/_catalog.php. Sostituisci slug, titolo, descrizione e alt.
+   Lascia ID e data come segnaposto. Usa PHP valido, proteggi gli apostrofi.
+   'slug-breve' => [
+       'id' => 'ID', 'category' => 'project', 'date' => 'YYYY-MM-DD', 'public_visible' => false,
+       'title' => '...', 'description' => '...',
+       'featuredImage' => ['file' => 'copertina.webp', 'alt' => '...'],
    ],
+2. Prompt in inglese per una copertina vettoriale minimale senza testo né indicazioni di formato.
+3. Corpo HTML libero per il file PHP, senza H1, indice, CSS o JavaScript. Usa h2, h3, p, liste o tabelle
+   quando servono. Per immagini e allegati disponibili usa <?= $asset('nome-file.ext') ?> in src o href.
+   Per il codice usa <pre><code> o <pre data-code-preview><code> con &, < e > codificati come entità HTML.
 
-2. File PHP completo della scheda.
-   <?php
-   return [
-       'description' => '...',
-       'problem' => '...',
-       'solution' => '...',
-       'features' => ['...', '...'],
-   ];
-
-Per una scheda progetto tecnico mantieni description e sostituisci problem, solution
-e features con 'details' => ['...', '...'], un paragrafo per elemento su requisiti e uso.
-Se conosci il link pubblico, aggiungi url e linkLabel nel secondo blocco.
-Lascia ID e data come segnaposto. Usa sintassi PHP valida e proteggi gli apostrofi.
-Ogni riga del sorgente deve avere al massimo 120 caratteri, rientri compresi.
-Vai a capo tra le parole o tra gli attributi HTML. In PHP dividi i testi lunghi in stringhe
-concatenate con il punto, conservando gli spazi. Solo gli esempi di codice nel contenuto
-sono esclusi dal limite e mantengono le righe originali.
+Massimo 120 caratteri per riga, rientri inclusi. Vai a capo tra parole o attributi.
+In PHP concatena le stringhe lunghe con il punto. Solo il codice mostrato negli esempi è escluso dal limite.
 ```
 
 ### Come inserire e verificare il risultato
 
-1. Crea la bozza con la voce 3 di `gestione.bat`. Conserva ID, slug, data, visibilità ed eventuali opzioni e collegamenti già presenti. Sostituisci i segnaposto del modello con i valori della bozza. Aggiorna la sola voce in `content/<sezione>/_catalog.php` e il contenuto del relativo file `<id>-<slug>.php`. Se aggiorni una voce esistente, mantieni i suoi riferimenti. Salva i file PHP in UTF-8 senza BOM.
-2. Copia le risorse in `public/assets/<sezione>/<id>/`. Per gli articoli crea la copertina e attiva `featuredImage` quando il file esiste. Il sito controlla le copertine anche per le bozze. Senza questa chiave usa l’immagine predefinita.
-3. Controlla i due file con `scripts\php.bat -l percorso-del-file.php`. Apri `http://devblog_public.local:8002/<sezione>/<slug>/` e verifica anche la scheda nell’elenco, le immagini, i download e i collegamenti.
-4. Per includere la voce nella build imposta `'public_visible' => true` e lancia `scripts\build.bat`. Con `false` la voce resta in anteprima locale. La build non esegue il deploy.
+1. Sostituisci i segnaposto della voce PHP e salva il corpo HTML nel file indicato sopra.
+   Se aggiorni una pagina mantieni lo slug, gli altri metadati e la visibilità esistente.
+2. Genera la copertina in 16:9 e salvala come `copertina.webp`. Anche le bozze richiedono i file dichiarati.
+3. Verifica catalogo e corpo con `scripts\php.bat -l percorso-del-file.php`.
+   Apri [l'anteprima locale](http://devblog_public.local:8002/) e controlla elenchi, indice, immagini,
+   link, download ed eventuali esempi di codice.
+4. Per includere il contenuto in `dist/` imposta `'public_visible' => true` ed esegui `scripts\build.bat`.
+   La build non pubblica il sito.
 
 ## Pubblicazione
 

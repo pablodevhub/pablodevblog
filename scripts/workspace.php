@@ -31,13 +31,13 @@ function updateInventory(?array $entries = null): void
             $inventory[servicePath($slug)] = ['title' => $service['title'], 'section' => 'servizi'];
         }
         foreach ($entries as $entry) {
-            if (in_array($entry['section'], ['blog-tecnico', 'progetti-tecnici'], true)) {
+            if (($entry['category'] ?? '') === 'technical') {
                 continue;
             }
             $inventory[entryPath($entry)] = [
                 'public_visible' => $entry['public_visible'] ?? true,
                 'file' => 'content/' . $entry['section'] . '/' . basename($entry['file']),
-            ] + array_intersect_key($entry, array_flip(['section', 'title', 'date', 'updated', 'service', 'related', 'home_order']));
+            ] + array_intersect_key($entry, array_flip(['section', 'category', 'title', 'date', 'updated', 'service', 'related', 'home_order']));
         }
         $json = json_encode($inventory, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . PHP_EOL;
         if (!is_dir(dirname($target)) && !mkdir(dirname($target), 0777, true)) {

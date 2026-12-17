@@ -27,6 +27,10 @@ try {
         header('Location: ' . $route, true, 308);
         exit;
     }
+    if (($page['view'] ?? '') === 'redirect') {
+        header('Location: ' . $page['target'], true, 301);
+        exit;
+    }
     if ($page === null) {
         http_response_code(404);
         $page = notFoundPage(isset($pages['/strumenti/']));

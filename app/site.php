@@ -9,7 +9,7 @@ function escape(string $value): string
 
 function siteEntries(): array
 {
-    return [...blogArticles(), ...projectEntries(), ...sectionEntries('strumenti'), ...sectionEntries('soluzioni')];
+    return [...blogArticles(), ...sectionEntries('strumenti'), ...sectionEntries('soluzioni')];
 }
 
 function siteMenus(bool $hasTools): array
@@ -24,7 +24,7 @@ function siteMenus(bool $hasTools): array
         ],
         'technical' => [
             sectionPath('blog-tecnico') => SECTIONS['blog-tecnico']['title'],
-            sectionPath('progetti-tecnici') => SECTIONS['progetti-tecnici']['title'],
+            '/progetti-tecnici/' => 'Progetti tecnici',
         ],
     ];
 }
@@ -35,7 +35,7 @@ function sitePages(array $config, ?array $entries = null): array
         '/' => [
             'view' => 'home',
             'title' => $config['name'],
-            'lastModified' => '2026-12-15',
+            'lastModified' => '2026-12-17',
         ],
         '/chi-sono/' => [
             'view' => 'about',
@@ -61,14 +61,32 @@ function sitePages(array $config, ?array $entries = null): array
             'seoTitle' => $service['seoTitle'], 'lastModified' => $service['lastModified'] ?? '2026-12-13',
         ];
     }
+    $pages['/progetti-tecnici/'] = [
+        'view' => 'technical-projects',
+        'title' => 'Progetti tecnici',
+        'description' => 'Strumenti per lo sviluppo in locale, le immagini e il lavoro nel browser.',
+        'items' => require __DIR__ . '/technical-projects.php',
+    ];
+    foreach (['zampgui', 'pixogui', 'dev-utilities'] as $slug) {
+        $pages["/progetti-tecnici/$slug/"] = [
+            'view' => 'redirect',
+            'noindex' => true,
+            'target' => "/progetti-tecnici/#$slug",
+        ];
+    }
     $entries ??= siteEntries();
     $pages += sectionPages($entries, $config['perPage']);
     $highlights = [];
     foreach ($entries as $entry) {
         $source = entryPath($entry);
-        if ($entry['section'] === 'blog' || (in_array($entry['section'], ['strumenti', 'progetti'], true)
-            && !empty($entry['home_order']))) {
-            $highlights[$entry['section']][] = $entry;
+        if (($entry['category'] ?? null) === 'article') {
+            $highlights['blog'][] = $entry;
+        } elseif (!empty($entry['home_order'])) {
+            if (($entry['category'] ?? null) === 'project') {
+                $highlights['progetti'][] = $entry;
+            } elseif ($entry['section'] === 'strumenti') {
+                $highlights['strumenti'][] = $entry;
+            }
         }
         $targets = $entry['related'] ?? [];
         if (!empty($entry['service'])) {
@@ -112,6 +130,12 @@ function renderPage(string $path, array $page, array $config): string
     $depth = substr_count($path, '/') - 1;
     $base = $page['view'] === 'not-found' ? rtrim(parse_url($config['url'], PHP_URL_PATH) ?? '', '/') . '/' : str_repeat('../', $depth);
     $link = static fn(string $target): string => escape(($base . ltrim($target, '/')) ?: './');
+    if ($page['view'] === 'redirect') {
+        $to = $link($page['target']);
+        return '<!doctype html><html lang="it"><meta charset="utf-8"><title>Progetti tecnici</title>'
+            . '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=' . $to . '">'
+            . '<a href="' . $to . '">Vai al progetto</a></html>';
+    }
     $assetLink = static fn(string $file): string => $link(assetPath($file));
     $menus = siteMenus($page['hasTools']);
     $seo = pageSeo($path, $page, $config);

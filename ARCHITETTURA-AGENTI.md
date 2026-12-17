@@ -11,12 +11,16 @@ Usare il Prompt dei comandi di Windows e la sintassi CMD/BAT per i comandi e gli
 - `app/site.php` collega route, menu e rendering. `app/sections.php` definisce le sezioni, ordina le voci per data e genera gli elenchi paginati e i dettagli. `app/views/listing.php` riusa la paginazione per i diversi layout.
 - I link creati da `$link()` dipendono dalla profondità della route per funzionare anche sotto il percorso di un repository GitHub Pages. Testi della Home, email e canale YouTube sono configurabili nel `.env`.
 - `sectionEntries()` in `app/sections.php` carica `content/<sezione>/_catalog.php` e risolve i sorgenti come `content/<sezione>/<id>-<slug>.php`. Convalida gli ID a cinque cifre e controlla i duplicati nel singolo catalogo. `entryPath()` usa lo slug del catalogo per l’URL.
-- `blogArticles()` in `app/blog.php` carica i cataloghi `blog` e `blog-tecnico`. Il parser dei frammenti HTML assegna le ancore, genera l’indice e avvolge le tabelle per lo scorrimento. `projectEntries()` in `app/projects.php` carica i cataloghi `progetti` e `progetti-tecnici`. I file dei singoli progetti restituiscono le descrizioni, i paragrafi e i link esterni.
+- `blogArticles()` legge solo `content/blog/_catalog.php`. ID globali crescenti per data di creazione.
+  `category` è obbligatoria. `article` e `project` condividono /blog/, `technical` usa /blog-tecnico/.
+  /progetti/ filtra i progetti prima della paginazione. Ogni corpo è un frammento HTML libero in PHP.
+- `app/technical-projects.php` alimenta la pagina autonoma /progetti-tecnici/ con collegamenti esterni.
+  Per i tre URL storici `app/site.php` genera redirect statici esclusi dalla sitemap. In anteprima PHP usa 301.
 - `app/seo.php` usa i metadati per vista e quelli definiti in `seo` nel record di ogni voce. I canonical e i tag Open Graph richiedono `SITE_URL`. La build genera `robots.txt` e, con `SITE_URL`, `sitemap.xml` dalle stesse route pubblicate.
-- `ASSET_ROOT` in `app/assets.php` definisce la radice comune. Articoli e progetti usano `public/assets/<sezione>/<id>/`. Per immagini e download nei frammenti usa `<?= $asset('file.webp') ?>`. Il renderer ricava la cartella della voce e la profondità del link.
+- `ASSET_ROOT` in `app/assets.php` definisce la radice comune. Articoli e progetti usano `public/assets/blog/<id>/`. Per immagini e download nei frammenti usa `<?= $asset('file.webp') ?>`. Il renderer ricava la cartella della voce e la profondità del link.
 - `featuredImage.file` contiene il nome della copertina nella cartella dell’articolo. Senza una copertina specifica viene usata `cover-default.webp` dalla radice comune.
 - `app/views/layout.php` contiene header e metadati. Il footer e le voci dei menu sono parziali riutilizzabili. Il JavaScript aggiunge i controlli di copia ai blocchi `pre > code`.
-- `articleMarkup()` rileva immagini collegate in `.article-image` e `.article-gallery`. Solo gli articoli che le usano caricano `article-images.js` e la modale condivisa `app/views/image-viewer.php`. Formule e sezioni espandibili usano MathML e `details/summary` nativi. Il markup di esempio è in `content/blog-tecnico/00015-layout-php-riutilizzabile.php`.
+- `articleMarkup()` rileva immagini collegate in `.article-image` e `.article-gallery`. Solo gli articoli che le usano caricano `article-images.js` e la modale condivisa `app/views/image-viewer.php`. Formule e sezioni espandibili usano MathML e `details/summary` nativi. Il markup di esempio è in `content/blog/00015-layout-php-riutilizzabile.php`.
 - `public/index.php` serve l'anteprima. Poiché WAMP usa la cartella del progetto come document root, `.htaccess` consente solo le route del sito e i file statici in `public/`. `scripts/build.php` esclude le voci con `public_visible` a `false` prima di calcolare gli elenchi e la sitemap. Esclude anche le cartelle dei relativi asset.
 
 ## Estendere
@@ -30,5 +34,5 @@ Usare il Prompt dei comandi di Windows e la sintassi CMD/BAT per i comandi e gli
 
 - Eseguire `php -l` sui file modificati. Su WAMP lo script `scripts/build.bat` esegue la build con il PHP indicato in `gestione.ini`.
 - Verificare le sezioni, una pagina di dettaglio per ciascuna e i relativi asset su Apache e in `dist/`. Per le modifiche alla paginazione provare anche una pagina interna con più di cinque pagine nel catalogo.
-- Controllare che `/.env`, `/app/bootstrap.php` e `/content/blog-tecnico/00015-layout-php-riutilizzabile.php` siano inaccessibili da Apache. Verificare la copia del codice su HTTPS e sull'anteprima HTTP se si modifica lo script.
+- Controllare che `/.env`, `/app/bootstrap.php` e `/content/blog/00015-layout-php-riutilizzabile.php` siano inaccessibili da Apache. Verificare la copia del codice su HTTPS e sull'anteprima HTTP se si modifica lo script.
 - Per le pratiche frontend consultare [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance).

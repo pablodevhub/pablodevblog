@@ -12,18 +12,13 @@ const SECTIONS = [
     'progetti' => [
         'title' => 'Progetti',
         'seoTitle' => 'Esempi di applicazioni web, siti e automazioni AI',
-        'type' => 'projects',
+        'type' => 'blog',
         'description' => 'Siti web, applicazioni dimostrative e integrazioni AI pensati per risolvere problemi concreti.',
     ],
     'blog-tecnico' => [
-        'title' => 'Blog tecnico',
+        'title' => 'Articoli tecnici',
         'type' => 'blog',
         'description' => 'Guide pratiche su PHP, Linux, sviluppo web e pubblicazione di siti statici.',
-    ],
-    'progetti-tecnici' => [
-        'title' => 'Progetti tecnici',
-        'type' => 'projects',
-        'description' => 'ZampGUI, PixoGUI e Dev Utilities. Strumenti per lo sviluppo in locale, le immagini e il lavoro nel browser.',
     ],
     'strumenti' => [
         'title' => 'Strumenti gratuiti',
@@ -38,7 +33,7 @@ const SECTIONS = [
 
 function sectionEntries(string $section): array
 {
-    if (!isset(SECTIONS[$section])) {
+    if (!in_array($section, ['blog', 'strumenti', 'soluzioni'], true)) {
         throw new RuntimeException("Unknown section: $section.");
     }
 
@@ -77,9 +72,7 @@ function sectionEntries(string $section): array
         if (in_array($section, ['soluzioni', 'strumenti'], true) && !isset(SERVICES[$entry['service'] ?? ''])) {
             throw new RuntimeException("Servizio principale mancante o non valido per $section/$slug.");
         }
-        if (SECTIONS[$section]['type'] !== 'projects') {
-            $entry['description'] ??= '';
-        }
+        $entry['description'] ??= '';
         $entries[] = ['slug' => $slug, 'section' => $section, 'file' => $file] + $entry;
     }
     return $entries;
@@ -116,6 +109,9 @@ function sectionPages(array $entries, int $perPage): array
             throw new RuntimeException("Invalid section or slug for {$entry['slug']}.");
         }
         $bySection[$section][] = $entry;
+        if (($entry['category'] ?? '') === 'project') {
+            $bySection['progetti'][] = $entry;
+        }
     }
 
     $pages = [];
@@ -141,6 +137,10 @@ function sectionPages(array $entries, int $perPage): array
                 'lastPage' => count($chunks),
             ];
         }
+        // Projects already have a single detail page under /blog/.
+        if ($section === 'progetti') {
+            continue;
+        }
         foreach ($entries as $entry) {
             $path = entryPath($entry);
             if (isset($pages[$path])) {
@@ -149,7 +149,6 @@ function sectionPages(array $entries, int $perPage): array
             $pages[$path] = [
                 'view' => match ($definition['type']) {
                     'blog' => 'article',
-                    'projects' => 'project',
                     'tools' => 'tool',
                     'solution' => 'solution',
                 },

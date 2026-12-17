@@ -1,12 +1,19 @@
 <?php
 $article = $page['entry'];
+$project = $article['category'] === 'project';
+$parent = $project ? 'progetti' : $page['section'];
 $inlineOutline = $config['tocIncludesH3']
     ? $markup['outline']
     : array_filter($markup['outline'], static fn(array $heading): bool => $heading['level'] === 2);
 ?>
 <article class="reading-column">
-    <a class="back-link" href="<?= $link(sectionPath($page['section'])) ?>">
-        <span class="icon icon-arrow-left" aria-hidden="true"></span> Torna al <?= escape(mb_strtolower(SECTIONS[$page['section']]['title'], 'UTF-8')) ?>
+    <a class="back-link" href="<?= $link(sectionPath($parent)) ?>">
+        <span class="icon icon-arrow-left" aria-hidden="true"></span>
+        <?= match ($parent) {
+            'progetti' => 'Torna ai progetti',
+            'blog-tecnico' => 'Torna agli articoli tecnici',
+            default => 'Torna al blog',
+        } ?>
     </a>
     <header class="article-header">
         <h1><?= escape($page['title']) ?></h1>
@@ -44,4 +51,11 @@ $inlineOutline = $config['tocIncludesH3']
         <?php require __DIR__ . '/image-viewer.php'; ?>
     <?php endif; ?>
     <?php require __DIR__ . '/related.php'; ?>
+    <?php if ($project && $config['email'] !== ''): ?>
+        <section class="service-call">
+            <h2>Parliamo del tuo progetto</h2>
+            <p>Se ti serve una soluzione simile, raccontami come lavori oggi e cosa vorresti semplificare.</p>
+            <?php require __DIR__ . '/call-button.php'; ?>
+        </section>
+    <?php endif; ?>
 </article>

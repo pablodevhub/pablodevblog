@@ -5,7 +5,16 @@ declare(strict_types=1);
 function blogArticles(): array
 {
     $articles = [];
-    foreach ([...sectionEntries('blog'), ...sectionEntries('blog-tecnico')] as $article) {
+    $dates = [];
+    foreach (sectionEntries('blog') as $article) {
+        if (!in_array($article['category'] ?? null, ['article', 'technical', 'project'], true)) {
+            throw new RuntimeException("Categoria mancante o non valida per {$article['slug']}.");
+        }
+        if ($article['category'] === 'technical') {
+            $article['section'] = 'blog-tecnico';
+        }
+        $dates[$article['id']] = $article['date'] ?? '';
+
         if (array_key_exists('sticky_toc', $article) && !is_bool($article['sticky_toc'])) {
             throw new RuntimeException("sticky_toc must be a boolean for {$article['slug']}.");
         }
@@ -24,6 +33,14 @@ function blogArticles(): array
         $articles[] = $article;
     }
 
+    ksort($dates, SORT_NUMERIC);
+    $previous = '';
+    foreach ($dates as $id => $date) {
+        if ($date < $previous) {
+            throw new RuntimeException("ID $id fuori ordine rispetto alla data di creazione.");
+        }
+        $previous = $date;
+    }
     return $articles;
 }
 

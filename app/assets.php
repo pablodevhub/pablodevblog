@@ -16,7 +16,8 @@ function assetFile(string $file): string
 
 function contentAssetDirectory(array $entry): string
 {
-    return $entry['section'] . '/' . $entry['id'];
+    $folder = $entry['section'] === 'blog-tecnico' ? 'blog' : $entry['section'];
+    return $folder . '/' . $entry['id'];
 }
 
 function contentAsset(array $entry, string $file): string

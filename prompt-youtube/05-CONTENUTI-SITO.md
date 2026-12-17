@@ -4,7 +4,7 @@
 
 - Scheda video, resoconto o contenuto da elaborare, se manca nella chat —
 - Scelta facoltativa — articolo, progetto, entrambi o decidi tu
-- Dati disponibili per ciascuna voce — titolo, ID, slug, data, eventuale record già creato con gestione.bat
+- Dati disponibili per ciascuna voce — titolo, ID, slug, data, eventuale record già presente nel catalogo
 - Risorse facoltative — URL del video e della demo, articoli collegati, immagini con nomi e dimensioni, materiali scaricabili o loro contenuto
 
 ## Compito
@@ -17,21 +17,21 @@ Se non ho scelto, usa il suggerimento della scheda o decidi autonomamente. Scriv
 
 ## Consegna per ogni voce
 
-Indica il percorso relativo e restituisci blocchi di codice completi, separati e copiabili. Usa soltanto le sezioni commerciali `blog` e `progetti`. Non generare un sito intero, file della cartella dist o comandi di deploy.
+Indica il percorso relativo e restituisci blocchi di codice completi, separati e copiabili. Usa soltanto le categorie `article` e `project`. Non generare un sito intero, file della cartella dist o comandi di deploy.
 
-1. Una singola voce da inserire o sostituire in `content/SEZIONE/_catalog.php`, senza `<?php` né `return` esterno. Conserva ID, slug e personalizzazioni già esistenti, salvo mie indicazioni.
-2. Il contenuto completo di `content/SEZIONE/ID-slug.php`, secondo le regole specifiche sotto.
-3. Solo se necessari, elenco dei file da copiare in `public/assets/SEZIONE/ID/`, dimensioni note, scopo e materiali pronti da salvare.
+1. Una singola voce da inserire o sostituire in `content/blog/_catalog.php`, senza `<?php` né `return` esterno. Conserva ID, slug e personalizzazioni già esistenti, salvo mie indicazioni.
+2. Il contenuto completo di `content/blog/ID-slug.php`, secondo le regole specifiche sotto.
+3. Solo se necessari, elenco dei file da copiare in `public/assets/blog/ID/`, dimensioni note, scopo e materiali pronti da salvare.
 
 ### Cataloghi
 
-Usa slug brevi in minuscolo ASCII, cifre e trattini singoli. ID come stringa di cinque cifre da 00001 a 99999, indipendente per sezione. Non indovinare il prossimo ID. Se non conosco ID o data, lascia rispettivamente `ID_ARTICOLO` o `ID_PROGETTO` e `YYYY-MM-DD`, evidenziando prima dei blocchi che vanno sostituiti con i dati della bozza locale. La data del video non determina quella del sito.
+Usa slug brevi in minuscolo ASCII, cifre e trattini singoli. ID come stringa di cinque cifre da 00001 a 99999, condivisa con gli articoli tecnici e le bozze, in ordine di creazione. Non indovinare il prossimo ID. Se non conosco ID o data, lascia rispettivamente `ID_ARTICOLO` o `ID_PROGETTO` e `YYYY-MM-DD`, evidenziando prima dei blocchi che vanno sostituiti con i dati della bozza locale. La data del video non determina quella del sito.
 
 Lascia `public_visible` a false per le nuove bozze. Mantieni lo stato di una voce esistente. Per PHP usa stringhe con apici singoli e proteggi correttamente apostrofi e barre inverse. Esempi di struttura con dati dimostrativi da sostituire:
 
 ```php
 'come-seguire-i-preventivi' => [
-    'id' => '00002',
+    'id' => 'ID_ARTICOLO', 'category' => 'article',
     'title' => 'Come seguire i preventivi inviati ai clienti',
     'description' => 'Organizza scadenze e prossimi contatti in un registro condiviso.',
     'date' => '2026-12-14',
@@ -42,11 +42,11 @@ Lascia `public_visible` a false per le nuove bozze. Mantieni lo stato di una voc
 
 ```php
 'registro-preventivi' => [
-    'id' => '00002',
+    'id' => 'ID_PROGETTO', 'category' => 'project',
     'title' => 'Un registro per i preventivi in sospeso',
     'date' => '2026-12-14',
     'public_visible' => false,
-    'media' => 'tools',
+    'description' => 'Demo di un registro condiviso per le richieste di preventivo.',
     'service' => 'applicazioni-web-su-misura',
     'related' => ['/blog/come-seguire-i-preventivi/'],
 ],
@@ -54,20 +54,24 @@ Lascia `public_visible` a false per le nuove bozze. Mantieni lo stato di una voc
 
 - In `service` usa un solo slug pertinente fra `applicazioni-web-su-misura`, `realizzazione-siti-web` e `integrazione-intelligenza-artificiale`. Se il collegamento è forzato ometti il campo.
 - In `related` usa solo percorsi esistenti o generati insieme, con slash iniziale e finale. Per collegare due voci basta un verso, preferibilmente dal progetto all’articolo. Il sito crea il collegamento inverso.
-- Titolo e descrizione devono essere specifici per ciascuna pagina. Se serve un testo diverso per i motori di ricerca, aggiungi `'seo' => ['title' => '...', 'description' => '...']`. La descrizione del progetto si trova nel file di dettaglio.
-- Per la copertina dell’articolo usa `'featuredImage' => ['file' => 'cover.webp', 'alt' => '...']` solo se disponibile. Altrimenti ometti il campo per usare quella predefinita. Se utile proponi separatamente un breve prompt in inglese per un’illustrazione vettoriale minimale senza scritte, destinata al formato 16:9.
-- Per un progetto con anteprima disponibile usa `'media' => 'screen'` insieme a `'image' => 'anteprima.webp'` e `'imageAlt' => '...'`. Altrimenti usa `'media' => 'tools'`.
+- Titolo e descrizione devono essere specifici per ciascuna pagina. Se serve un testo diverso per i motori di ricerca, aggiungi `'seo' => ['title' => '...', 'description' => '...']`.
+- Proponi per entrambe le categorie una copertina originale 16:9 e un prompt inglese minimale senza scritte.
+  Aggiungi `featuredImage` con `file` e `alt` quando il file esiste.
 
-## Articolo
+## Corpo HTML per entrambe le categorie
+
+Per un progetto racconta il lavoro realizzato e il suo utilizzo con una struttura libera.
+Inserisci demo, video e schermate disponibili nel testo. Il sito aggiunge il contatto finale.
+Per un articolo segui queste indicazioni.
 
 Scrivi una guida autonoma utile anche senza vedere il video. Parti dal problema, mostra la soluzione passo dopo passo e aggiungi un esempio, un limite o un criterio di scelta. Inserisci il video e i materiali nel punto in cui servono. Fornisci integralmente prompt o dati da riutilizzare quando disponibili. Non promettere download mancanti.
 
-Restituisci un frammento HTML senza H1, indice, html, head, body, CSS o JavaScript. Il sito genera titolo e indice. PHP consentito solo per `$asset()`. Righe fino a 120 caratteri inclusi i rientri, salvo blocchi di codice, URL e valori indivisibili. Vai a capo tra parole o attributi.
+Restituisci un frammento HTML senza H1, indice, html, head, body, CSS o JavaScript. Il sito genera titolo e indice. PHP consentito solo per `$asset()`. Righe fino a 120 caratteri inclusi i rientri, salvo blocchi di codice. Vai a capo tra parole o attributi.
 
 - Usa di norma `h2 h3 p strong em ul ol li a`. Se necessari sono ammessi anche `div span b i mark small sub sup br hr blockquote dl dt dd details summary`.
 - Tabelle con `table caption thead tbody tfoot tr th td` e `scope="col"` o `scope="row"` nelle intestazioni.
 - Testo copiabile con `<pre><code>…</code></pre>`. Per esempi lunghi usa `<pre data-code-preview><code>…</code></pre>`. Mantieni il contenuto completo e i rientri. Codifica &, < e > nel codice come entità HTML. Sono ammessi anche `kbd` e `samp`.
-- Usa nomi file semplici senza spazi o cartelle. Per immagini e download richiama solo file disponibili. Per fogli Excel o CSV da scaricare prevedi uno ZIP, poiché la build non copia direttamente xlsx o csv. Se l’archivio non è pronto, segnala come prepararlo fuori dal frammento e non inserire un link rotto.
+- Usa nomi file semplici senza spazi o cartelle. Per immagini e download richiama solo file disponibili. La build accetta XLSX e CSV.
 - Per immagini usa dimensioni originali verificate, alt significativo e il modello sotto. Se mancano dati, fornisci l’indicazione di inserimento separatamente. Per una galleria usa `<div class="article-gallery" role="group" aria-label="…">` con più figure senza la classe individuale.
 
 ```html
@@ -80,26 +84,6 @@ Restituisci un frammento HTML senza H1, indice, html, head, body, CSS o JavaScri
 <p><a href="<?= $asset('materiali.zip') ?>">Scarica i materiali della prova</a></p>
 ```
 
-## Progetto commerciale
-
-Restituisci il file PHP completo. Descrivi il problema operativo, la soluzione realizzata e cosa può fare l’utente. Il sito genera intestazioni, collegamenti e invito finale al contatto. Usa testo semplice nei valori. Esempio minimo:
-
-```php
-<?php
-
-return [
-    'description' => 'Demo di un registro condiviso per le richieste di preventivo.',
-    'problem' => 'Le richieste arrivano da più canali e diventa difficile capire chi ricontattare.',
-    'solution' => 'Ho raccolto in una schermata stato, referente e prossima azione.',
-    'features' => [
-        'Assegnazione della richiesta a un collaboratore.',
-        'Filtro per stato e ordinamento per scadenza.',
-    ],
-];
-```
-
-Aggiungi solo se disponibili `'screenshots' => ['file.webp' => 'Didascalia']`, `'video'` con URL YouTube e la coppia `'url'` e `'linkLabel'` per la demo. Se mancano screenshot, suggerisci fuori dal codice quali schermate catturare. Non attribuire al progetto funzionalità solo previste.
-
 ## Chiusura
 
-Controlla sintassi, campi, percorsi e disponibilità dei materiali. Riassumi le sole operazioni manuali residue. Se serve, ricorda di creare la bozza con `gestione.bat` opzione 3, riusare i dati assegnati, provare in locale e rendere pubblica la voce solo quando pronta. Se l’articolo raccoglie risorse, indica il link da aggiungere a YouTube dopo averlo pubblicato, nel formato `https://pabloserviziweb.com/blog/slug/`. Qui termina il flusso. Per un nuovo video usa `01-WIZARD-YOUTUBE.md`.
+Controlla sintassi, campi, percorsi e disponibilità dei materiali. Riassumi le sole operazioni manuali residue. Ricorda di sostituire i segnaposto, verificare in locale e rendere pubblica la voce solo quando pronta. Se l’articolo raccoglie risorse, indica il link da aggiungere a YouTube dopo averlo pubblicato, nel formato `https://pabloserviziweb.com/blog/slug/`. Qui termina il flusso. Per un nuovo video usa `01-WIZARD-YOUTUBE.md`.

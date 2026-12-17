@@ -4,7 +4,9 @@
         <p class="listing-intro"><?= escape($page['description']) ?></p>
     <?php endif; ?>
     <?php if ($page['items'] === []): ?>
-        <p><?= $page['type'] === 'blog' ? 'Non ci sono ancora articoli.' : 'Non ci sono ancora progetti.' ?></p>
+        <p><?= $page['section'] === 'progetti'
+            ? 'Non ci sono ancora progetti.'
+            : 'Non ci sono ancora articoli.' ?></p>
     <?php else: ?>
         <?php require __DIR__ . '/' . $page['type'] . '.php'; ?>
     <?php endif; ?>
