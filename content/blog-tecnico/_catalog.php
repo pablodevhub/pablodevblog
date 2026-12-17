@@ -1,6 +1,21 @@
 <?php
 
 return [
+    'creare-sito-wordpress-ai-locale' => [
+        'id' => '00021',
+        'date' => '2026-12-17',
+        'public_visible' => true,
+        'title' => 'Creare un sito WordPress con AI in locale senza dipendenze',
+        'description' => 'Procedura ripetibile e parametrica per creare un sito vetrina ' .
+            'WordPress in locale con un agente AI, partendo da un tema classico ' .
+            'vuoto su LocalWP con Secure Custom Fields, Application Password e ' .
+            'prompt pronti all\'uso fino al deploy.',
+        'featuredImage' => [
+            'file' => 'copertina.webp',
+            'alt' => 'Illustrazione vettoriale minimale di un flusso di sviluppo ' .
+                'WordPress in locale assistito da intelligenza artificiale',
+        ],
+    ],
     'ambiente-lamp-docker-linux-php-mariadb-backup' => [
         'id' => '00020',
         'title' => 'Ambiente LAMP locale con Docker su Linux: PHP, MariaDB, phpMyAdmin e backup con script',
