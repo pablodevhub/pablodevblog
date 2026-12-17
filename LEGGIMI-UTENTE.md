@@ -57,7 +57,7 @@ Per i progetti commerciali usa `content/progetti/00001-progetto-di-test.php` com
 
 Nel catalogo di un progetto puoi sostituire `'media' => 'tools'` con `'media' => 'screen', 'image' => 'anteprima.webp', 'imageAlt' => 'Descrizione'`. Per collegare articoli e progetti aggiungi a una sola voce `'related' => ['/blog/slug-articolo/']`. Il collegamento è reciproco. Per collegare un servizio usa `'service' => 'applicazioni-web-su-misura'`, `realizzazione-siti-web` o `integrazione-intelligenza-artificiale`. I collegamenti alle bozze restano locali.
 
-Registra lo stesso slug come chiave in `_catalog.php` della stessa sezione e indica ID, titolo, data e dati della copertina. Usa `date` nel formato `YYYY-MM-DD` per l’ordinamento. `BLOG_PER_PAGE` imposta quante voci mostrare per pagina negli elenchi paginati.
+Registra lo slug come chiave in `_catalog.php` della stessa sezione e indica ID, titolo e data. Per gli articoli usa `featuredImage`, per i progetti usa `media`. Usa `date` nel formato `YYYY-MM-DD` per l’ordinamento. `BLOG_PER_PAGE` imposta quante voci mostrare per pagina negli elenchi paginati.
 
 L’articolo e il progetto di test si vedono nell’anteprima PHP. La build li esclude da `dist/`.
 
@@ -120,42 +120,80 @@ Per cambiare la foto della Home, aggiorna `public/assets/profilo.webp` e, se cam
 
 ### Prompt per scrivere un articolo con un LLM
 
+Incolla il prompt nella conversazione in cui hai svolto il lavoro. Per il Blog tecnico sostituisci “articolo” con “articolo tecnico” nella prima frase.
+
 ```text
-Scrivi ora un articolo pratico in italiano che spiega appunto ......
-Mantieni un approccio pratico e anonimizza eventuali credenziali, indirizzi privati e dati personali.
-Scrivi il codice dei files per intero e non solo a blocchi, usando il controllo code opportuno
+Ora scrivi un articolo per il mio sito. L’articolo parlerà di [argomento].
+Usa il lavoro fatto in questa conversazione. Scrivi in italiano semplice e concreto,
+senza ripetizioni, dati privati o risultati inventati. Per un articolo tecnico includi
+prerequisiti, passaggi, codice completo dei file pertinenti e verifiche.
 
-Restituisci due blocchi separati:
-1. Una voce per il catalogo PHP nel formato:
+Restituisci tre blocchi separati.
+
+1. Voce PHP del catalogo. Proponi uno slug minuscolo con trattini, titolo e descrizione.
    'slug-articolo' => [
-       'id' => 'ID_ARTICOLO',
-       'title' => 'Titolo dell’articolo',
-       'description' => 'Breve descrizione per il blog e i motori di ricerca.',
-       'date' => 'YYYY-MM-DD',
-       'featuredImage' => [
-            'file' => 'cover.webp',
-            'alt' => '',
-        ],
+       'id' => 'ID_ARTICOLO', 'date' => 'YYYY-MM-DD', 'public_visible' => false,
+       'title' => '...', 'description' => '...',
+       'featuredImage' => ['file' => 'copertina.webp', 'alt' => '...'],
    ],
-   Usa la sezione e l’ID di cinque cifre indicati. Usa uno slug con lettere minuscole ASCII, numeri e trattini. Se l’ID o la data non sono forniti, lascia ID_ARTICOLO o YYYY-MM-DD.
-2. un prompt in inglese che utilizzerò per creare la cover per l'articolo. La cover sarà in 16:9 (non specificare aspect ratio nel prompt) e scrivi il prompt in inglese. L'immagine avrà uno stile minimale e vettoriale
-3. Il corpo dell’articolo come frammento HTML. Ometti h1, indice, html, head, body, JavaScript e CSS. Usa PHP solo per le chiamate a $asset().
-   Tieni le righe del sorgente HTML entro 120 caratteri, rientro compreso.
-   I blocchi <pre><code> e <pre data-code-preview><code> sono esclusi da questo limite.
-   Conserva nei blocchi di codice la formattazione originale, inclusi rientri e ritorni a capo.
-   Vai a capo tra le parole del testo e, per i tag lunghi, tra un attributo e l’altro.
-   Mantieni interi gli URL e i valori degli attributi.
 
-Tag ammessi per la pubblicazione:
-- Testo e struttura: p, div, span, h2, h3, strong, em, b, i, mark, small, sub, sup, br, hr, a, blockquote.
-- Liste: ul, ol, li, dl, dt, dd.
-- Icone: usa <span class="icon icon-download" aria-hidden="true"></span> per un download e mantieni un testo visibile sul link.
-- Tabelle: table, caption, thead, tbody, tfoot, tr, th, td. Usa scope="col" o scope="row" per le intestazioni.
-- Codice: pre, code, kbd, samp. Usa <pre><code>…</code></pre> per mostrare tutto il blocco con il pulsante di copia. Per gli esempi lunghi usa <pre data-code-preview><code>…</code></pre> e inserisci comunque tutto il codice nel tag code. Oltre 8 righe il sito mostra le prime 8 e aggiunge le icone per copiare tutto e aprire il codice completo in una modale. La modale ha le icone per copiare e chiudere. In entrambe le modalità scrivi &, < e > nel codice come &amp;, &lt; e &gt;.
-- Immagini: figure, figcaption, img, a, div. Usa file disponibili in public/assets/SEZIONE/ID_ARTICOLO/ con alt e dimensioni originali. Per una singola immagine a tutta larghezza con modale, usa <figure class="article-image"><a href="<?= $asset('nome.webp') ?>"><img src="<?= $asset('nome.webp') ?>" width="..." height="..." alt="..."></a><figcaption>...</figcaption></figure>. Per una galleria, inserisci più figure con lo stesso schema (senza la classe article-image) dentro <div class="article-gallery" role="group" aria-label="...">. Per un download, usa $asset() nell'attributo href. Il sito crea i controlli della modale.
-- Formule MathML: math, mrow, mi, mn, mo, mtext, mfrac, msqrt, mroot, msup, msub, msubsup, munder, mover, munderover, mtable, mtr, mtd. Per le formule in linea usa <math>. Per le formule in blocco usa <div class="math-display" tabindex="0" role="group" aria-label="Formula"><math display="block">…</math></div>.
-- Sezioni espandibili: details, summary. Esempio: <details><summary>Testo della sezione</summary><p>Contenuto.</p></details>. Aggiungi open a details solo se la sezione deve partire aperta.
+2. Prompt in inglese per una copertina vettoriale minimale, senza testo.
+   Non indicare le proporzioni nel prompt.
+
+3. Articolo in HTML, senza h1, indice, CSS o JavaScript. Usa p, h2, h3, liste e tabelle.
+   Per il codice usa <pre><code> oppure <pre data-code-preview><code> per i file lunghi.
+   Conserva i rientri e codifica &, < e > come &amp;, &lt; e &gt; nel codice.
+   Per immagini e allegati disponibili usa <?= $asset('nome-file.ext') ?> in src o href.
+
+Lascia ID e data come segnaposto. Usa sintassi PHP valida e proteggi gli apostrofi.
+Ogni riga del sorgente deve avere al massimo 120 caratteri, rientri compresi.
+Vai a capo tra le parole o tra gli attributi HTML. In PHP dividi i testi lunghi in stringhe
+concatenate con il punto, conservando gli spazi. Solo gli esempi di codice nel contenuto
+sono esclusi dal limite e mantengono le righe originali.
 ```
+
+### Prompt per scrivere un progetto con un LLM
+
+Incolla il prompt nella conversazione in cui il modello ha realizzato il progetto. Per Progetti tecnici sostituisci “scheda progetto” con “scheda progetto tecnico” nella prima frase.
+
+```text
+Ora prepara la scheda progetto per il mio sito. Basati su ciò che hai appena realizzato
+in questa conversazione. Scrivi in italiano semplice e concreto. Descrivi solo le funzioni
+realizzate, specifica se è una demo e ometti dati privati e credenziali.
+
+Restituisci due blocchi PHP. Usa testo semplice, senza HTML o Markdown nei valori.
+
+1. Voce del catalogo. Proponi uno slug minuscolo con trattini e inserisci il titolo.
+   'slug-progetto' => [
+       'id' => 'ID_PROGETTO', 'date' => 'YYYY-MM-DD', 'public_visible' => false,
+       'title' => '...', 'media' => 'tools',
+   ],
+
+2. File PHP completo della scheda.
+   <?php
+   return [
+       'description' => '...',
+       'problem' => '...',
+       'solution' => '...',
+       'features' => ['...', '...'],
+   ];
+
+Per una scheda progetto tecnico mantieni description e sostituisci problem, solution
+e features con 'details' => ['...', '...'], un paragrafo per elemento su requisiti e uso.
+Se conosci il link pubblico, aggiungi url e linkLabel nel secondo blocco.
+Lascia ID e data come segnaposto. Usa sintassi PHP valida e proteggi gli apostrofi.
+Ogni riga del sorgente deve avere al massimo 120 caratteri, rientri compresi.
+Vai a capo tra le parole o tra gli attributi HTML. In PHP dividi i testi lunghi in stringhe
+concatenate con il punto, conservando gli spazi. Solo gli esempi di codice nel contenuto
+sono esclusi dal limite e mantengono le righe originali.
+```
+
+### Come inserire e verificare il risultato
+
+1. Crea la bozza con la voce 3 di `gestione.bat`. Conserva ID, slug, data, visibilità ed eventuali opzioni e collegamenti già presenti. Sostituisci i segnaposto del modello con i valori della bozza. Aggiorna la sola voce in `content/<sezione>/_catalog.php` e il contenuto del relativo file `<id>-<slug>.php`. Se aggiorni una voce esistente, mantieni i suoi riferimenti. Salva i file PHP in UTF-8 senza BOM.
+2. Copia le risorse in `public/assets/<sezione>/<id>/`. Per gli articoli crea la copertina e attiva `featuredImage` quando il file esiste. Il sito controlla le copertine anche per le bozze. Senza questa chiave usa l’immagine predefinita.
+3. Controlla i due file con `scripts\php.bat -l percorso-del-file.php`. Apri `http://devblog_public.local:8002/<sezione>/<slug>/` e verifica anche la scheda nell’elenco, le immagini, i download e i collegamenti.
+4. Per includere la voce nella build imposta `'public_visible' => true` e lancia `scripts\build.bat`. Con `false` la voce resta in anteprima locale. La build non esegue il deploy.
 
 ## Pubblicazione
 
