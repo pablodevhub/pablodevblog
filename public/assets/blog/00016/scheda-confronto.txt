@@ -1,0 +1,45 @@
+CONFRONTO SULLA STESSA COMMESSA
+
+Usa una commessa conclusa, senza dati identificativi. Compila una copia per soluzione.
+Segna accanto a ogni valore se è misurato o stimato. Lascia un punto interrogativo per i dati mancanti.
+
+Lavoro scelto __________________________________________
+Numero di lavori simili in un anno _____________________
+Persone coinvolte ______________________________________
+Soluzione    [ ] Excel    [ ] Gestionale pronto    [ ] Su misura
+
+1. PROVA
+[ ] Registra le ore del primo addetto. Come riconosci il rapporto mancante?
+[ ] Aggiungi il secondo rapporto e un materiale extra. Verifica il costo.
+[ ] Prepara il riepilogo e, se serve, il file per il cliente.
+[ ] Correggi le ore dopo l'esportazione. Quali documenti devi rifare?
+[ ] Esporta i dati necessari per poterli riutilizzare in un altro programma.
+
+Passaggi rimasti manuali ________________________________
+Errori che riesci a intercettare _________________________
+Chi deve intervenire in caso di correzione ______________
+
+2. TEMPI PER COMMESSA
+Somma i minuti di tutte le persone, compresi quelli di chi lavora fuori sede.
+Raccolta e inserimento ______ min
+Verifiche e solleciti _______ min
+Riepilogo ed esportazione ___ min
+Totale ordinario ____________ min
+
+Minuti aggiuntivi per una correzione ______
+Correzioni previste in un anno ____________
+Ore annue = (minuti ordinari × lavori annui + minuti per correzione × correzioni annue) / 60
+
+3. COSTI
+Avvio, configurazione, eventuale sviluppo e formazione __________ €
+Canoni, licenze, hosting e assistenza per dodici mesi __________ €
+Altri costi previsti nei dodici mesi ___________________________ €
+Totale primo anno ______________________________________________ €
+Tempo interno di avvio ______ ore       Tempo operativo annuo ______ ore
+
+Conta una sola volta le voci già comprese in un canone o preventivo.
+Annota cosa è escluso, chi segue gli aggiornamenti e quali costi restano dal secondo anno.
+
+4. DECISIONE
+Quale ostacolo risolve questa soluzione? ________________________
+Cosa resta da verificare prima di scegliere? ____________________

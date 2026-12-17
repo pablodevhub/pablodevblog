@@ -1,6 +1,90 @@
 <?php
 
 return [
+    'excel-gestionale-pronto-o-su-misura' => [
+        'id' => '00016',
+        'title' => 'Excel, gestionale pronto o su misura? Come scegliere per la tua attività',
+        'date' => '2026-12-17',
+        'public_visible' => true,
+        'description' => 'Confronta tre modi di gestire la stessa commessa. Scarica la scheda per valutare '
+            . 'tempi, costi e correzioni prima di cambiare programma.',
+        'featuredImage' => [
+            'file' => 'copertina.webp',
+            'alt' => 'Un foglio di calcolo, un gestionale sul portatile e pezzi di un puzzle con una chiave inglese',
+        ],
+        'service' => 'applicazioni-web-su-misura',
+        'related' => ['/blog/consuntivo-commessa-excel/'],
+    ],
+    'ai-richieste-preventivo-email' => [
+        'id' => '00015',
+        'title' => 'Come usare l’AI per capire cosa manca in una richiesta di preventivo via email',
+        'date' => '2026-12-17',
+        'public_visible' => true,
+        'description' => 'Prova il prompt con due email di esempio. Confronta le modifiche del cliente '
+            . 'e prepara una risposta che chieda solo i dati mancanti.',
+        'featuredImage' => [
+            'file' => 'copertina.webp',
+            'alt' => 'Due email sul noleggio di biciclette e una lente che evidenzia una voce da completare',
+        ],
+        'service' => 'integrazione-intelligenza-artificiale',
+        'related' => ['/blog/richieste-preventivo-sito-web/'],
+    ],
+    'ordini-fornitori-piu-sedi-excel' => [
+        'id' => '00014',
+        'title' => 'Come riunire in Excel le richieste di più sedi in un ordine per fornitore',
+        'date' => '2026-12-17',
+        'public_visible' => true,
+        'description' => 'Scarica il modello Excel per raccogliere le richieste di tre punti vendita, '
+            . 'calcolare i cartoni da acquistare e preparare due ordini separati.',
+        'featuredImage' => [
+            'file' => 'copertina.webp',
+            'alt' => 'Tre negozi, una lista degli acquisti e cartoni di passata accanto a un sacco di farina',
+        ],
+        'service' => 'applicazioni-web-su-misura',
+        'related' => ['/blog/ordine-proforma-excel/'],
+    ],
+    'consuntivo-commessa-excel' => [
+        'id' => '00013',
+        'title' => 'Consuntivo di commessa in Excel: come confrontare ore e materiali previsti con quelli effettivi',
+        'date' => '2026-12-17',
+        'public_visible' => true,
+        'description' => 'Scarica il modello Excel e confronta ore, materiali e costi unitari per capire '
+            . 'perché il costo della commessa è passato da 415 a 465 €.',
+        'featuredImage' => [
+            'file' => 'copertina.webp',
+            'alt' => 'Scaffali da archivio, fissaggi e un orologio accanto al confronto tra costi stimati e reali',
+        ],
+        'service' => 'applicazioni-web-su-misura',
+        'related' => ['/blog/modello-preventivo-excel/', '/blog/rapportino-intervento-excel/'],
+    ],
+    'richieste-preventivo-sito-web' => [
+        'id' => '00012',
+        'title' => 'Come ricevere richieste di preventivo più complete dal proprio sito web',
+        'date' => '2026-12-17',
+        'public_visible' => true,
+        'description' => 'Prova due moduli di contatto e confronta i messaggi che riceveresti. '
+            . 'Scopri quali domande fare subito e quali lasciare per dopo.',
+        'featuredImage' => [
+            'file' => 'copertina.webp',
+            'alt' => 'Una bicicletta fra due buste, una con un punto interrogativo e una con i dettagli del noleggio',
+        ],
+        'service' => 'realizzazione-siti-web',
+        'related' => ['/blog/gestione-noleggi-excel/'],
+    ],
+    'collegare-ecommerce-gestionale' => [
+        'id' => '00011',
+        'title' => 'Come collegare l’e-commerce al gestionale senza duplicare gli ordini',
+        'date' => '2026-12-17',
+        'public_visible' => true,
+        'description' => 'Simula una notifica di pagamento duplicata e un rimborso parziale. '
+            . 'Scopri cosa verificare prima di scegliere un collegamento.',
+        'featuredImage' => [
+            'file' => 'copertina.webp',
+            'alt' => 'Un pacco passa dal negozio online al registro degli ordini e una moneta torna indietro',
+        ],
+        'service' => 'applicazioni-web-su-misura',
+        'related' => ['/blog/ordine-proforma-excel/'],
+    ],
     'estrarre-dati-rapportini-pdf-excel' => [
         'id' => '00010',
         'title' => 'Come estrarre dati da più PDF e organizzarli in Excel con l’intelligenza artificiale',

@@ -1,0 +1,48 @@
+#ordine-demo {
+    padding: clamp(.85rem, 3vw, 1.5rem);
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+}
+#ordine-demo .ord-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .6rem;
+}
+#ordine-demo .ord-totals, #ordine-demo .ord-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: .7rem;
+}
+#ordine-demo .ord-totals {
+    margin: 1rem 0;
+    padding: 1rem 0;
+    border-block: 1px solid var(--line);
+    font-size: .9rem;
+    color: var(--muted);
+}
+#ordine-demo .ord-totals strong {
+    display: block;
+    font-size: 1.35rem;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+#ordine-demo .ord-totals span:last-child strong { color: var(--accent-strong); }
+#ordine-demo button {
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+    font-size: .9rem;
+    line-height: 1.4;
+    padding: .6rem;
+    border: 1px solid var(--accent);
+    border-radius: .45rem;
+    cursor: pointer;
+    min-height: 44px;
+}
+#ordine-demo button:enabled:hover { background: var(--primary-dark); color: white; }
+#ordine-demo button:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
+#ordine-demo button:disabled { color: var(--muted); border-color: var(--line); cursor: default; }
+#ordine-demo #ord-status { margin: 1rem 0 0; }

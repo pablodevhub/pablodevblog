@@ -1,0 +1,38 @@
+#richiesta {
+    padding: clamp(.85rem, 3vw, 1.5rem);
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+}
+#richiesta .rq-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: .75rem 1rem;
+}
+#richiesta fieldset {
+    margin: 1.5rem 0 1rem;
+    padding: 0;
+    min-width: 0;
+    border: 0;
+}
+#richiesta legend { padding: 0; margin-bottom: .6rem; font-weight: 700; }
+#richiesta label:not([hidden]) { display: grid; min-width: 0; gap: .3rem; font-size: .92rem; }
+#richiesta .rq-pair + label { margin-top: .75rem; }
+#richiesta :is(input, select, textarea, button) {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    font: inherit;
+    font-size: 1rem;
+    padding: .5rem;
+    border: 1px solid #808080;
+    border-radius: .4rem;
+    color: var(--text);
+    background: var(--background);
+}
+#richiesta textarea { resize: vertical; }
+#richiesta button { width: auto; cursor: pointer; border-color: var(--accent); }
+#richiesta button:hover { color: var(--accent-strong); }
+#richiesta :focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+#richiesta .rq-preview { margin-top: 1rem; color: var(--accent-strong); font-size: .9rem; }
+#richiesta .rq-preview p { margin: .25rem 0; white-space: pre-line; color: var(--text); }
